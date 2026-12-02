@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Teeth whitening local SEO + conversion (AR+EN). No new pages.
 
-1. Whitening page titles/meta/OG name both 6th of October and Sheikh Zayed.
+1. Whitening page titles/meta/OG name both 6th of October and Sheikh Zayed;
+   laser whitening and the starting price (3,000 EGP, owner-confirmed) added.
 2. The clinic's own consented whitening before/after photo (case-2) is shown
    on the whitening pages (it was only in the gallery).
 3. A short 'visiting the clinic' block (same pattern as implants/veneers/root
@@ -41,7 +42,7 @@ GOLD = 'style="color:var(--gold)"'
 PAGES = {
     "teeth-whitening.html": dict(
         title="تبييض الأسنان في 6 أكتوبر والشيخ زايد | إنهانسد",
-        desc="تبييض الأسنان في العيادة تحت إشراف الدكتور مع حماية اللثة، في ويست جيت بيزنس هب، 6 أكتوبر، قريب من الشيخ زايد. شوف حالة قبل وبعد حقيقية واحجز على واتساب.",
+        desc="تبييض الأسنان بالليزر في العيادة تحت إشراف الدكتور، يبدأ من 3,000 جنيه. ويست جيت بيزنس هب، 6 أكتوبر، قريب من الشيخ زايد. شوف حالة قبل وبعد واحجز على واتساب.",
         before="<h2>تبييض في العيادة ولا في البيت؟</h2>",
         figure=('<figure style="margin:8px 0 36px;max-width:440px">'
                 '<picture><source type="image/webp" srcset="assets/img/case-2.webp">'
@@ -56,6 +57,10 @@ PAGES = {
                '<li>مفتوحين يوميًا من 2 الظهر لـ 10 بالليل. ابعتلنا على واتساب على 010 33522085 وهنقولك أقرب ميعاد.</li>'
                '<li>اقرا تقييمات المرضى على <a href="' + MAPS + '" target="_blank" rel="noopener" ' + GOLD + '>جوجل ماب</a>، '
                'وشوف <a href="dentist-sheikh-zayed.html" ' + GOLD + '>إزاي توصل من الشيخ زايد</a>.</li></ul>'),
+        repl=[("وضع مادة التبييض الطبية على مراحل تحت متابعة الدكتور.", "وضع مادة التبييض الطبية على مراحل وتنشيطها بالليزر تحت متابعة الدكتور."),
+              ("<strong>تبييض في العيادة:</strong>", "<strong>تبييض في العيادة بالليزر:</strong>"),
+              ("السعر بيتحدد بعد الكشف، لأنه", "تبييض الأسنان في العيادة بيبدأ من 3,000 جنيه. السعر النهائي بيتحدد بعد الكشف، لأنه")],
+        alt_name="تبييض الأسنان بالليزر",
         svc_name="تبييض الأسنان",
         svc_desc="تبييض الأسنان في العيادة تحت إشراف الدكتور مع حماية اللثة، لمرضى 6 أكتوبر والشيخ زايد.",
         img_alt="قبل وبعد تبييض الأسنان في عيادة إنهانسد",
@@ -63,7 +68,7 @@ PAGES = {
     ),
     "en/teeth-whitening.html": dict(
         title="Teeth Whitening in 6th of October &amp; Sheikh Zayed | Enhanced",
-        desc="In-clinic teeth whitening supervised by the dentist, gums protected. Westgate Business Hub, 6th of October, near Sheikh Zayed. See a real before and after.",
+        desc="In-clinic laser teeth whitening from EGP 3,000, supervised by the dentist. Westgate Business Hub, 6th of October, near Sheikh Zayed. See a real before and after.",
         before="<h2>In-clinic or at-home whitening?</h2>",
         figure=('<figure style="margin:8px 0 36px;max-width:440px">'
                 '<picture><source type="image/webp" srcset="../assets/img/case-2.webp">'
@@ -78,6 +83,10 @@ PAGES = {
                '<li>Open daily from 2 PM to 10 PM. Message us on WhatsApp at +20 10 33522085 for the next available slot.</li>'
                '<li>Read patient reviews on <a href="' + MAPS + '" target="_blank" rel="noopener" ' + GOLD + '>Google Maps</a>, '
                'or see <a href="dentist-sheikh-zayed.html" ' + GOLD + '>how to reach us from Sheikh Zayed</a>.</li></ul>'),
+        repl=[("The professional whitening gel is applied and refreshed in cycles while the dentist monitors.", "The professional whitening gel is applied in cycles and activated with a laser while the dentist monitors."),
+              ("<strong>In-clinic whitening:</strong>", "<strong>In-clinic laser whitening:</strong>"),
+              ("The price is confirmed after a quick check, because", "In-clinic whitening starts from EGP 3,000. The final price is confirmed after a quick check, because")],
+        alt_name="Laser teeth whitening",
         svc_name="Teeth Whitening",
         svc_desc="In-clinic teeth whitening supervised by the dentist with gum protection, for patients in 6th of October and Sheikh Zayed.",
         img_alt="Before and after teeth whitening at Enhanced Dental Clinic",
@@ -100,6 +109,8 @@ for page, c in PAGES.items():
     # keep MedicalWebPage name in step with the title
     h = re.sub(r'("@type": "MedicalWebPage", "url": "[^"]*", "name": ")[^"]*(")',
                lambda m: m.group(1) + c["title"].replace("&amp;", "&") + m.group(2), h, count=1)
+    for a, b in c["repl"]:
+        h = h.replace(a, b)
     if c["before"] in h:
         h = h.replace(c["before"], c["figure"] + c["before"], 1)
     if c["faq"] in h:
@@ -109,11 +120,14 @@ for page, c in PAGES.items():
         "@type": "Service",
         "@id": url + "#service",
         "name": c["svc_name"],
+        "alternateName": c["alt_name"],
         "serviceType": "Teeth Whitening",
         "description": c["svc_desc"],
         "url": url,
         "inLanguage": c["lang"],
         "provider": {"@id": BASE + "#clinic"},
+        "offers": {"@type": "Offer", "priceCurrency": "EGP",
+                   "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3000, "priceCurrency": "EGP"}},
         "areaServed": [
             {"@type": "City", "name": "6th of October City"},
             {"@type": "City", "name": "Sheikh Zayed City"},
