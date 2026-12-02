@@ -14,6 +14,7 @@ R=[
 ("يوميًا 2–10م","السبت–الخميس 2–10م"),
 ("مفتوحين كل يوم","مفتوحين من السبت للخميس"),
 ("مفتوحين يوميًا","مفتوحين من السبت للخميس"),
+("</strong>Open daily</div>","</strong>Open Sat – Thu</div>"),
 ("Daily · 2:00 PM – 10:00 PM","Sat–Thu · 2:00 PM – 10:00 PM"),
 ("Open daily 2:00 PM – 10:00 PM","Open Saturday–Thursday 2:00 PM – 10:00 PM (closed Friday)"),
 ("Open daily from 2 PM to 10 PM","Open Saturday to Thursday, 2 PM to 10 PM"),
