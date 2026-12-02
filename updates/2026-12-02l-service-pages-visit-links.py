@@ -38,6 +38,7 @@ PAGES = {
  "gum-treatment.html": ["scaling-and-polishing.html", "bleeding-gums.html"],
 }
 MARK = "<!--local-section-->"
+SKIP_VISIT = {"teeth-whitening.html"}  # 02l-whitening-seo adds its own visit block
 
 def short_title(path):
     s = open(path, encoding="utf-8").read()
@@ -51,7 +52,7 @@ for base, links in PAGES.items():
             continue
         d = os.path.dirname(p)
         s = open(p, encoding="utf-8").read()
-        if MARK not in s and FAQ[lang] in s:
+        if base not in SKIP_VISIT and MARK not in s and FAQ[lang] in s:
             m = re.search(r'>((?:مين بيعالجك|Who treats you):\s*)([^<]+)</a>', s)
             if m:
                 who = ("الدكتور المعالج: " if lang == "ar" else "Your dentist: ") + m.group(2).strip()
