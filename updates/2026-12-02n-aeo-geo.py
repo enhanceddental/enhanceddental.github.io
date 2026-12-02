@@ -80,8 +80,8 @@ S = {
    {"price": 5000, "unit": "per tooth"}),
  "dental-implants": ("Dental Implants", "Dental implant",
    "Dr. Mahmoud Atef, oral surgeon & implantologist", "د. محمود عاطف، جراح فم وأخصائي زراعة",
-   'Implant from EGP 6,000 (Egyptian), 11,000 (Korean), 13,000 (Swiss) (<a href="dental-implant-cost.html" style="color:var(--gold)">price details</a>)',
-   'الزرعة من 6,000 جنيه (مصري)، 11,000 (كوري)، 13,000 (سويسري) (<a href="dental-implant-cost.html" style="color:var(--gold)">تفاصيل السعر</a>)',
+   'Implant from EGP 6,000 (Egyptian), 11,000 (Korean), 13,000 (Swiss), plus EGP 6,500 for the German zirconia crown (<a href="dental-implant-cost.html" style="color:var(--gold)">price details</a>)',
+   'الزرعة من 6,000 جنيه (مصري)، 11,000 (كوري)، 13,000 (سويسري)، والطربوش الزيركون الألماني 6,500 جنيه (<a href="dental-implant-cost.html" style="color:var(--gold)">تفاصيل السعر</a>)',
    "Implant placed in one visit; the final crown follows after a few months of healing", "الزرعة في زيارة، والتركيبة النهائية بعد كام شهر من الالتئام",
    {"min": 6000, "max": 13000}),
  "root-canal-treatment": ("Root Canal Treatment", "Root canal treatment",
@@ -101,7 +101,7 @@ S = {
    {"min": 1500, "unit": "per tooth"}),
  "dental-crowns": ("Dental Crowns and Bridges", "Dental crown",
    "Dr. Shada Gamal, prosthodontist & aesthetic specialist", "د. شذى جمال، أخصائية التركيبات وتجميل الأسنان",
-   "EGP 5,400 per crown (German material) or EGP 3,400 (Korean material)", "5,400 جنيه للطربوش (خامة ألماني) أو 3,400 جنيه (خامة كوري)",
+   "On a natural tooth: EGP 5,400 (German material) or EGP 3,400 (Korean material). Crown on an implant: EGP 6,500", "على سنة طبيعية: 5,400 جنيه (خامة ألماني) أو 3,400 جنيه (خامة كوري). طربوش على زرعة: 6,500 جنيه",
    "Usually two visits", "غالبًا زيارتين",
    {"min": 3400, "max": 5400, "unit": "per crown"}),
  "orthodontics": ("Orthodontics (Braces)", "Orthodontic treatment",
@@ -305,8 +305,9 @@ PRICE_ROWS = {
   ('<a href="scaling-and-polishing.html" style="color:var(--gold)">Scaling and polishing</a>', "EGP 700–1,000", "Depends on the amount of tartar"),
   ('<a href="cosmetic-fillings.html" style="color:var(--gold)">Tooth-coloured filling</a>', "From EGP 1,500 per tooth", "Depends on size and depth"),
   ('<a href="root-canal-treatment.html" style="color:var(--gold)">Root canal treatment</a>', "From EGP 3,000", "Depends on the tooth and number of canals"),
-  ('<a href="dental-crowns.html" style="color:var(--gold)">Crown</a> (Korean material)', "EGP 3,400 per crown", ""),
-  ('<a href="dental-crowns.html" style="color:var(--gold)">Crown</a> (German material)', "EGP 5,400 per crown", ""),
+  ('<a href="dental-crowns.html" style="color:var(--gold)">Crown</a> (Korean material) on a natural tooth', "EGP 3,400 per crown", ""),
+  ('<a href="dental-crowns.html" style="color:var(--gold)">Crown</a> (German material) on a natural tooth', "EGP 5,400 per crown", ""),
+  ('<a href="dental-implant-cost.html" style="color:var(--gold)">Crown on an implant</a> (German zirconia)', "EGP 6,500 per crown", "Added to the implant price"),
   ('<a href="veneers-cost.html" style="color:var(--gold)">Veneers</a>', "EGP 5,000 per tooth", "Total depends on the number of teeth"),
   ('<a href="dental-implant-cost.html" style="color:var(--gold)">Dental implant</a> (Egyptian)', "EGP 6,000", "Implant only; crown priced separately"),
   ('<a href="dental-implant-cost.html" style="color:var(--gold)">Dental implant</a> (Korean)', "EGP 11,000", "Implant only; crown priced separately"),
@@ -318,8 +319,9 @@ PRICE_ROWS = {
   ('<a href="scaling-and-polishing.html" style="color:var(--gold)">تنظيف الجير والتلميع</a>', "من 700 لـ 1,000 جنيه", "حسب كمية الجير"),
   ('<a href="cosmetic-fillings.html" style="color:var(--gold)">حشو تجميلي بلون السنة</a>', "من 1,500 جنيه للسنة", "حسب حجم وعمق التسوس"),
   ('<a href="root-canal-treatment.html" style="color:var(--gold)">حشو العصب</a>', "من 3,000 جنيه", "حسب السنة وعدد القنوات"),
-  ('<a href="dental-crowns.html" style="color:var(--gold)">طربوش</a> (خامة كوري)', "3,400 جنيه للطربوش", ""),
-  ('<a href="dental-crowns.html" style="color:var(--gold)">طربوش</a> (خامة ألماني)', "5,400 جنيه للطربوش", ""),
+  ('<a href="dental-crowns.html" style="color:var(--gold)">طربوش</a> (خامة كوري) على سنة طبيعية', "3,400 جنيه للطربوش", ""),
+  ('<a href="dental-crowns.html" style="color:var(--gold)">طربوش</a> (خامة ألماني) على سنة طبيعية', "5,400 جنيه للطربوش", ""),
+  ('<a href="dental-implant-cost.html" style="color:var(--gold)">طربوش على زرعة</a> (زيركون ألماني)', "6,500 جنيه للطربوش", "بيتضاف لسعر الزرعة"),
   ('<a href="veneers-cost.html" style="color:var(--gold)">الفينير</a>', "5,000 جنيه للسنة", "الإجمالي حسب عدد الأسنان"),
   ('<a href="dental-implant-cost.html" style="color:var(--gold)">زراعة الأسنان</a> (مصري)', "6,000 جنيه", "الزرعة فقط، والتركيبة بسعر منفصل"),
   ('<a href="dental-implant-cost.html" style="color:var(--gold)">زراعة الأسنان</a> (كوري)', "11,000 جنيه", "الزرعة فقط، والتركيبة بسعر منفصل"),
@@ -343,7 +345,7 @@ PAGES = {
      "<p>Questions about your case? Message us on WhatsApp with a photo or X-ray if you have one, and we will tell you what to expect. Clinic: Westgate Business Hub, 2nd floor, Clinic 317, 1st District, 6th of October City, open daily 2–10 PM.</p>",
    "faqs": [
     ("Is the examination price included?", "Ask us on WhatsApp when you book; we tell you the examination fee upfront, and the treatment price is given in writing after the examination."),
-    ("Do the prices include the crown on an implant?", "No. The implant prices are for the implant itself. The crown on top is priced separately, and your written plan shows both."),
+    ("Do the prices include the crown on an implant?", "No. The implant prices are for the implant itself. The German zirconia crown on top is EGP 6,500, and your written plan shows both."),
     ("Can I pay in instalments?", "Ask us when you book. Payment options depend on the treatment plan."),
     ("Are these prices final?", "They are our current prices (December 2026). Your exact price depends on your case and is confirmed in writing after the examination."),
    ],
@@ -361,7 +363,7 @@ PAGES = {
      "<p>عندك سؤال عن حالتك؟ ابعتلنا على واتساب صورة أو أشعة لو معاك، وهنقولك تتوقع إيه. العيادة: ويست جيت بيزنس هب، الدور التاني، عيادة 317، الحي الأول، 6 أكتوبر، مفتوحين يوميًا من 2 لـ 10 م.</p>",
    "faqs": [
     ("سعر الكشف داخل في الأسعار دي؟", "اسألنا على واتساب وإنت بتحجز، وهنقولك سعر الكشف من الأول، وسعر العلاج بتاخده مكتوب بعد الكشف."),
-    ("أسعار الزراعة شاملة التركيبة؟", "لا. أسعار الزراعة للزرعة نفسها، والتركيبة اللي فوقها بسعر منفصل، والخطة المكتوبة بتوضح الاتنين."),
+    ("أسعار الزراعة شاملة التركيبة؟", "لا. أسعار الزراعة للزرعة نفسها، والطربوش الزيركون الألماني اللي فوقها بـ 6,500 جنيه، والخطة المكتوبة بتوضح الاتنين."),
     ("ينفع أدفع بالتقسيط؟", "اسألنا وإنت بتحجز، طرق الدفع بتعتمد على خطة العلاج."),
     ("الأسعار دي نهائية؟", "دي أسعارنا الحالية (ديسمبر 2026). سعرك بالظبط بيعتمد على حالتك وبيتأكد مكتوب بعد الكشف."),
    ],
@@ -472,7 +474,7 @@ HOME_FAQ = {
  "en": ("Questions people ask <i class=\"lat-accent\">before their first visit.</i>", [
   ("Where is Enhanced Dental Clinic?", 'At Westgate Business Hub, 2nd floor, Clinic 317, 1st District, 6th of October City, Giza, close to Sheikh Zayed. <a href="contact.html">Directions and map</a>.'),
   ("What are your opening hours?", "Open every day from 2 PM to 10 PM. For dental emergencies there is a 24/7 line by phone or WhatsApp on 010 33522085."),
-  ("How much do treatments cost?", 'Whitening from EGP 3,000, scaling EGP 700–1,000, fillings from EGP 1,500, root canal from EGP 3,000, crowns EGP 3,400–5,400, veneers EGP 5,000 per tooth and implants from EGP 6,000. See the <a href="dental-prices.html">price list</a>; your exact price is given in writing after the examination.'),
+  ("How much do treatments cost?", 'Whitening from EGP 3,000, scaling EGP 700–1,000, fillings from EGP 1,500, root canal from EGP 3,000, crowns EGP 3,400–5,400 (6,500 on an implant), veneers EGP 5,000 per tooth and implants from EGP 6,000. See the <a href="dental-prices.html">price list</a>; your exact price is given in writing after the examination.'),
   ("Who are the dentists?", 'A team of specialists: Dr. Ahmed Nasser (restorative dentistry, founder), Dr. Momen Gabr (root canals), Dr. Mahmoud Atef (oral surgery and implants), Dr. Shada Gamal (prosthodontics and cosmetic), Dr. Fatma Hesham (children), and Dr. Ramy Mohamed and Dr. Assem Sharabash (orthodontics). <a href="doctors.html">Meet the team</a>.'),
   ("Which treatments do you offer?", 'General dentistry, teeth whitening, E.max veneers and Hollywood smile, dental implants, root canal treatment, scaling and polishing, fillings, crowns and bridges, braces and clear aligners, children\'s dentistry, gum treatment, extractions and emergency care. <a href="treatments.html">All treatments</a>.'),
   ("How do I book?", 'Message us on WhatsApp or call 010 33522085, and we will confirm a time with you. You can also use the <a href="book.html">booking page</a>.'),
@@ -480,7 +482,7 @@ HOME_FAQ = {
  "ar": ("أسئلة بتتسأل… <span class=\"gold-text\">قبل أول زيارة</span>", [
   ("عيادة إنهانسد فين؟", 'في ويست جيت بيزنس هب، الدور التاني، عيادة 317، الحي الأول، 6 أكتوبر، الجيزة، قريب من الشيخ زايد. <a href="contact.html">الخريطة والوصول</a>.'),
   ("مواعيد العيادة إيه؟", "مفتوحين كل يوم من 2 الضهر لـ 10 بالليل. ولطوارئ الأسنان فيه خط 24 ساعة بالتليفون أو واتساب على 010 33522085."),
-  ("الأسعار عاملة إزاي؟", 'التبييض من 3,000 جنيه، تنظيف الجير من 700 لـ 1,000، الحشو من 1,500، حشو العصب من 3,000، الطربوش من 3,400 لـ 5,400، الفينير 5,000 للسنة، والزراعة من 6,000 جنيه. شوف <a href="dental-prices.html">قائمة الأسعار</a>، وسعر حالتك بتاخده مكتوب بعد الكشف.'),
+  ("الأسعار عاملة إزاي؟", 'التبييض من 3,000 جنيه، تنظيف الجير من 700 لـ 1,000، الحشو من 1,500، حشو العصب من 3,000، الطربوش من 3,400 لـ 5,400 (و6,500 على الزرعة)، الفينير 5,000 للسنة، والزراعة من 6,000 جنيه. شوف <a href="dental-prices.html">قائمة الأسعار</a>، وسعر حالتك بتاخده مكتوب بعد الكشف.'),
   ("مين الدكاترة؟", 'فريق أخصائيين: د. أحمد ناصر (طب الأسنان الترميمي، المؤسس)، د. مؤمن جبر (علاج الجذور)، د. محمود عاطف (جراحة الفم والزراعة)، د. شذى جمال (التركيبات والتجميل)، د. فاطمة هشام (الأطفال)، ود. رامي محمد ود. عاصم شرباش (التقويم). <a href="doctors.html">اتعرف على الفريق</a>.'),
   ("بتقدموا علاجات إيه؟", 'طب الأسنان العام، تبييض، فينير إيماكس وابتسامة هوليود، زراعة، حشو عصب، تنظيف جير، حشو تجميلي، طرابيش وكباري، تقويم معدني وشفاف، أسنان أطفال، علاج اللثة، خلع، وطوارئ. <a href="treatments.html">كل العلاجات</a>.'),
   ("أحجز إزاي؟", 'ابعتلنا على واتساب أو كلمنا على 010 33522085، وهنأكد معاك الميعاد. أو استخدم <a href="book.html">صفحة الحجز</a>.'),
@@ -518,7 +520,8 @@ Exact price for each case is confirmed in writing after the examination. Full li
 - Scaling and polishing: 700–1,000
 - Tooth-coloured filling: from 1,500 per tooth
 - Root canal treatment: from 3,000
-- Crown: 3,400 (Korean material) or 5,400 (German material)
+- Crown on a natural tooth: 3,400 (Korean material) or 5,400 (German material)
+- Crown on an implant (German zirconia): 6,500
 - Veneers: 5,000 per tooth
 - Dental implant (implant only): 6,000 Egyptian, 11,000 Korean, 13,000 Swiss
 - Braces and clear aligners: depends on the case
