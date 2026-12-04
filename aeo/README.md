@@ -20,12 +20,12 @@ Goal: get Enhanced **named and recommended** when patients ask ChatGPT, Google A
 |---|---|
 | 0. Brand + competitors | Done. Competitors from owner: Shiny White, Whity, Dentolashen |
 | 1. Prompt set | v1 approved by owner (4 Dec 2026) |
-| 2. Collect answers | Not started. Needs ~1 hour per engine by hand; Claude can be automated |
-| 3. Score (`score_answers.py`) | After step 2 |
-| 4. Accuracy check (branded prompts) | After step 2 |
+| 2. Collect answers | Claude done (29 answers, 4 Dec). ChatGPT + Google AI Mode: owner, by hand |
+| 3. Score | Claude scored: `results.json` |
+| 4. Accuracy check | Done for Claude: see `report.md` §9 |
 | 5. Why competitors win | Started: see "First findings" |
 | 6. Site check | Done |
-| 8–9. Report + fixes | After step 3 |
+| 8–9. Report + fixes | `report.md`; fix 01 drafted in `fixes/` |
 | 10. Measurement (GA4 AI referrals) | To do |
 | 11. Re-run monthly | Same prompts, same way, into `answers-<date>/` |
 

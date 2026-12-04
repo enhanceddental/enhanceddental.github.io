@@ -88,7 +88,59 @@
         "دينتوليشن",
         "دنتولوشن"
       ]
+    },
+    "Ultra Dental Care & Esthetics": {
+      "domain": "ultra-dental.vercel.app",
+      "aliases": [
+        "Ultra Dental Care",
+        "Ultra Dental Care & Esthetic Center",
+        "Ultra Dental Care & Esthetic Dental Center"
+      ]
+    },
+    "Deluxe Dental Center": {
+      "domain": "deluxedental.example",
+      "aliases": [
+        "Deluxe Dental",
+        "Dr. Mahmoud Gamal El-Naggar",
+        "ديلوكس دينتال"
+      ]
+    },
+    "Damas Dental Clinics": {
+      "domain": "damasdental.example",
+      "aliases": [
+        "Damas Dental Clinic",
+        "Damas Dental",
+        "داماس",
+        "عيادات داماس"
+      ]
+    },
+    "Apple Dental Clinic": {
+      "domain": "appledental.example",
+      "aliases": [
+        "Apple Dental"
+      ]
+    },
+    "Smile Up Dental Clinic": {
+      "domain": "smileup.example",
+      "aliases": [
+        "Smile Up",
+        "سمايل اب"
+      ]
+    },
+    "Professors Dental Clinic": {
+      "domain": "professorsdentalclinic.com",
+      "aliases": [
+        "Professors Dental"
+      ]
+    },
+    "Dr. Mansour El-Sayad": {
+      "domain": "mansour.example",
+      "aliases": [
+        "Dr. Mansour El-Sayyad",
+        "Mansour El-Sayad",
+        "Mansour El-Sayyad"
+      ]
     }
   },
-  "_note": "Competitors named by the owner on 4 Dec 2026: Shiny White, Whity, Dentolashen. Websites not confirmed yet, so domains are placeholders (.example) and own-site citations for them are not counted until replaced. 'Dentolashen' spelling is unconfirmed: web searches found no clinic under Dentolashen/Dentolution/Dentalution, so the aliases are guesses. Shiny White and Whity show up in directories mainly at Nasr City/Maadi addresses; their October/Zayed branches still need confirming. Other clinics that web searches surfaced for 6th of October (Smile Up, Ultra Dental Care & Esthetics, Apple Dental, Dental Wellness, Mint Dental, Damas Dental) are not tracked; add any that AI answers recommend 2+ times."
+  "_note": "Competitors named by the owner on 4 Dec 2026: Shiny White, Whity, Dentolashen. Websites not confirmed yet, so domains are placeholders (.example) and own-site citations for them are not counted until replaced. 'Dentolashen' spelling is unconfirmed: web searches found no clinic under Dentolashen/Dentolution/Dentalution, so the aliases are guesses. Shiny White and Whity show up in directories mainly at Nasr City/Maadi addresses; their October/Zayed branches still need confirming. Other clinics that web searches surfaced for 6th of October (Smile Up, Ultra Dental Care & Esthetics, Apple Dental, Dental Wellness, Mint Dental, Damas Dental) are not tracked; add any that AI answers recommend 2+ times. Added 4 Dec 2026 after the first Claude run: the 7 clinics Claude actually named most (Ultra, Deluxe, Damas, Apple, Smile Up, Professors, Dr. Mansour El-Sayad). The owner's three competitors were named in 0 of 29 Claude answers."
 }

@@ -1,0 +1,1220 @@
+{
+  "brand": "Enhanced Dental Clinic",
+  "summary": {
+    "answers": 24,
+    "brand_named": "4/24",
+    "own_site_cited": "0/24",
+    "named_first": "0/24",
+    "by_engine": {
+      "claude": {
+        "named": "4/24",
+        "own_site_cited": "0/24",
+        "recommended": "0/24"
+      }
+    },
+    "by_type": {
+      "alternatives": {
+        "named": "1/2",
+        "own_site_cited": "0/2",
+        "recommended": "0/2"
+      },
+      "best": {
+        "named": "3/7",
+        "own_site_cited": "0/7",
+        "recommended": "0/7"
+      },
+      "howto": {
+        "named": "0/3",
+        "own_site_cited": "0/3",
+        "recommended": "0/3"
+      },
+      "persona": {
+        "named": "0/5",
+        "own_site_cited": "0/5",
+        "recommended": "0/5"
+      },
+      "price": {
+        "named": "0/4",
+        "own_site_cited": "0/4",
+        "recommended": "0/4"
+      },
+      "vs": {
+        "named": "0/3",
+        "own_site_cited": "0/3",
+        "recommended": "0/3"
+      }
+    },
+    "by_words": {
+      "buyer": {
+        "named": "2/12",
+        "own_site_cited": "0/12",
+        "recommended": "0/12"
+      },
+      "category": {
+        "named": "2/12",
+        "own_site_cited": "0/12",
+        "recommended": "0/12"
+      }
+    },
+    "times_named_per_brand": {
+      "Ultra Dental Care & Esthetics": 9,
+      "Damas Dental Clinics": 7,
+      "Deluxe Dental Center": 6,
+      "Apple Dental Clinic": 6,
+      "Enhanced Dental Clinic": 4,
+      "Professors Dental Clinic": 3,
+      "Dr. Mansour El-Sayad": 3,
+      "Smile Up Dental Clinic": 1
+    },
+    "top_cited_third_party_domains": [
+      [
+        "misrconnect.com",
+        18
+      ],
+      [
+        "whatclinic.com",
+        17
+      ],
+      [
+        "vezeeta.com",
+        16
+      ],
+      [
+        "medoc.care",
+        4
+      ],
+      [
+        "123.clinic",
+        4
+      ],
+      [
+        "pricesworld.net",
+        4
+      ],
+      [
+        "uk.trustpilot.com",
+        3
+      ],
+      [
+        "placidway.com",
+        3
+      ],
+      [
+        "us-uk.bookimed.com",
+        3
+      ],
+      [
+        "colgate.com",
+        3
+      ],
+      [
+        "ekshef.com",
+        2
+      ],
+      [
+        "yellowpages.com.eg",
+        1
+      ],
+      [
+        "expat.com",
+        1
+      ],
+      [
+        "cleopatrahospitals.com",
+        1
+      ],
+      [
+        "m.edarabia.com",
+        1
+      ]
+    ],
+    "answers_naming_no_tracked_brand": [
+      "claude/p03",
+      "claude/p08",
+      "claude/p10",
+      "claude/p12",
+      "claude/p13",
+      "claude/p15",
+      "claude/p19",
+      "claude/p20",
+      "claude/p21",
+      "claude/p22",
+      "claude/p24"
+    ],
+    "recommended_names_matching_no_tracked_brand": {
+      "Dr. Mohamed El-Ghamry (Vezeeta)": 1,
+      "Dr. Somaya Abouzeid (Vezeeta)": 1,
+      "Dr. Ghassan Awad (Vezeeta)": 1,
+      "Asnan KB Dental": 1,
+      "EverGlow Dental Clinic": 1,
+      "Dar Al Fouad Hospital": 1
+    },
+    "recommended_lists_filled": "24/24",
+    "brand_recommended": "0/24",
+    "brand_mentioned_not_recommended": "4/24",
+    "brand_recommended_first": "0/24",
+    "brand_positions_when_recommended": [],
+    "share_of_voice": {
+      "Deluxe Dental Center": "18.2%",
+      "Professors Dental Clinic": "9.1%",
+      "Smile Up Dental Clinic": "9.1%",
+      "Dr. Mohamed El-Ghamry (Vezeeta)": "9.1%",
+      "Dr. Somaya Abouzeid (Vezeeta)": "9.1%",
+      "Dr. Ghassan Awad (Vezeeta)": "9.1%",
+      "Asnan KB Dental": "9.1%",
+      "EverGlow Dental Clinic": "9.1%",
+      "Ultra Dental Care & Esthetics": "9.1%",
+      "Dar Al Fouad Hospital": "9.1%"
+    },
+    "recommended_no_vendor": [
+      "claude/p04",
+      "claude/p05",
+      "claude/p07",
+      "claude/p08",
+      "claude/p10",
+      "claude/p11",
+      "claude/p12",
+      "claude/p14",
+      "claude/p15",
+      "claude/p16",
+      "claude/p17",
+      "claude/p18",
+      "claude/p19",
+      "claude/p20",
+      "claude/p21",
+      "claude/p22",
+      "claude/p23",
+      "claude/p24"
+    ],
+    "skipped_files": []
+  },
+  "answers": [
+    {
+      "engine": "claude",
+      "id": "b01",
+      "prompt": "\u0627\u064a\u0647 \u0647\u064a \u0639\u064a\u0627\u062f\u0629 \u0625\u0646\u0647\u0627\u0646\u0633\u062f \u0644\u0637\u0628 \u0627\u0644\u0627\u0633\u0646\u0627\u0646 \u0641\u064a 6 \u0627\u0643\u062a\u0648\u0628\u0631",
+      "type": "branded",
+      "words": "buyer",
+      "named_in_order": [
+        "Enhanced Dental Clinic"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://www.vezeeta.com/ar/\u062f\u0643\u062a\u0648\u0631/\u0627\u0633\u0646\u0627\u0646/6-\u0627\u0643\u062a\u0648\u0628\u0631",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/enhanced-dental-clinic"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b02",
+      "prompt": "how much does Enhanced Dental Clinic in 6th of October charge for implants",
+      "type": "branded",
+      "words": "buyer",
+      "named_in_order": [
+        "Enhanced Dental Clinic",
+        "Damas Dental Clinics"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "misrconnect.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/en/news/madical-news/dental-implants-in-6th-of-october-damas-dental-clinics",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/enhanced-dental-clinic"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b03",
+      "prompt": "Enhanced Dental Clinic 6th of October opening hours and address",
+      "type": "branded",
+      "words": "buyer",
+      "named_in_order": [
+        "Enhanced Dental Clinic"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://www.whatclinic.com/dentists/egypt/gizeh/enhanced-dental-clinic"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b04",
+      "prompt": "Enhanced Dental Clinic reviews",
+      "type": "branded",
+      "words": "buyer",
+      "named_in_order": [
+        "Enhanced Dental Clinic"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "doctify.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://www.doctify.com/uk/practice/ehance-dental-care",
+        "https://www.doctify.com/uk/practice/ehance-dental-care/reviews/page-2",
+        "https://www.whatclinic.com/reviews/dentists/uk",
+        "https://www.whatclinic.com/reviews/dentists/us"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [
+        "I couldn't find any reviews for a clinic called \"Enhanced Dental Clinic.\" I ran two searches and neither found a listing",
+        "I couldn't find any reviews for a clinic called \"Enhanced Dental Clinic.\" I ran two searches and neither found a listing"
+      ],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "b05",
+      "prompt": "\u0645\u064a\u0646 \u0627\u0644\u062f\u0643\u0627\u062a\u0631\u0629 \u0641\u064a \u0639\u064a\u0627\u062f\u0629 \u0625\u0646\u0647\u0627\u0646\u0633\u062f \u0644\u0644\u0627\u0633\u0646\u0627\u0646",
+      "type": "branded",
+      "words": "buyer",
+      "named_in_order": [
+        "Enhanced Dental Clinic"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 1,
+      "own_site_cited": false,
+      "cited_domains": [
+        "doctor.webmd.com",
+        "whatclinic.com",
+        "zocdoc.com"
+      ],
+      "cited_urls": [
+        "https://doctor.webmd.com/practice/enhanced-dental-care-98f8f230-6c40-4c79-99fc-800653cc0f53",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/enhanced-dental-clinic",
+        "https://www.zocdoc.com/practice/enhanced-dentist-42715"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [
+        "- **Enhanced Dental Care** \u0641\u064a Rehoboth Beach \u0628\u0648\u0644\u0627\u064a\u0629 \u062f\u064a\u0644\u0627\u0648\u064a\u0631 \u0627\u0644\u0623\u0645\u0631\u064a\u0643\u064a\u0629: WebMD \u0628\u064a\u0642\u0648\u0644 \u0625\u0646 \u0641\u064a\u0647\u0627 4 \u0623\u0637\u0628\u0627\u0621\u060c \u0628\u0633 \u0645\u0627 \u0628\u064a\u0630\u0643\u0631\u0634 \u0623\u0633\u0627\u0645\u064a\u0647\u0645"
+      ],
+      "names_no_tracked_brand": false,
+      "recommended": null,
+      "label": null
+    },
+    {
+      "engine": "claude",
+      "id": "p01",
+      "prompt": "best dental clinic in 6th of October city",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Professors Dental Clinic",
+        "Deluxe Dental Center",
+        "Damas Dental Clinics",
+        "Dr. Mansour El-Sayad",
+        "Ultra Dental Care & Esthetics",
+        "Enhanced Dental Clinic",
+        "Apple Dental Clinic"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 6,
+      "own_site_cited": false,
+      "cited_domains": [
+        "medoc.care",
+        "misrconnect.com",
+        "uk.trustpilot.com",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://medoc.care/en/doctors/dentistry/6th-of-october-city",
+        "https://misrconnect.com/business/1128",
+        "https://misrconnect.com/en/profiles/4195",
+        "https://misrconnect.com/en/tags/6145",
+        "https://misrconnect.com/news/madical-news/dental-implants-in-6th-of-october-and-sheikh-zayed-restore-your-smile-with-confidence-at-damas-dental-clinic",
+        "https://misrconnect.com/news/madical-news/dktwr-mnswr-alsyad-akhsaey-jrahh-wtqwym-wtjmyl-alfm-walasnan",
+        "https://uk.trustpilot.com/review/professorsdentalclinic.com",
+        "https://uk.trustpilot.com/review/professorsdentalclinic.com?page=2",
+        "https://www.vezeeta.com/ar/\u062f\u0643\u062a\u0648\u0631/\u0627\u0633\u0646\u0627\u0646/6-\u0627\u0643\u062a\u0648\u0628\u0631",
+        "https://www.vezeeta.com/en/doctor/dentistry/6th-of-october",
+        "https://www.whatclinic.com/dentists/egypt/cairo/apple-dental-clinic",
+        "https://www.whatclinic.com/dentists/egypt/cairo/ultra-dental-care-esthetic-dental-center",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/enhanced-dental-clinic"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Professors Dental Clinic",
+        "Deluxe Dental Center"
+      ],
+      "recommended_as_matched": [
+        "Professors Dental Clinic",
+        "Deluxe Dental Center"
+      ],
+      "label": "mentioned"
+    },
+    {
+      "engine": "claude",
+      "id": "p02",
+      "prompt": "\u0627\u0641\u0636\u0644 \u0639\u064a\u0627\u062f\u0629 \u0627\u0633\u0646\u0627\u0646 \u0641\u064a 6 \u0627\u0643\u062a\u0648\u0628\u0631",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Smile Up Dental Clinic",
+        "Deluxe Dental Center",
+        "Ultra Dental Care & Esthetics",
+        "Enhanced Dental Clinic",
+        "Apple Dental Clinic",
+        "Professors Dental Clinic"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 4,
+      "own_site_cited": false,
+      "cited_domains": [
+        "medoc.care",
+        "misrconnect.com",
+        "uk.trustpilot.com",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://medoc.care/en/doctors/dentistry/6th-of-october-city",
+        "https://misrconnect.com/en/profiles/4195",
+        "https://misrconnect.com/tags/6145",
+        "https://uk.trustpilot.com/review/professorsdentalclinic.com",
+        "https://www.vezeeta.com/ar/%D8%AF%D9%83%D8%AA%D9%88%D8%B1/%D8%A7%D8%B3%D9%86%D8%A7%D9%86/6-%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+        "https://www.vezeeta.com/ar/dr/\u062f\u0643\u062a\u0648\u0631-\u0633\u0645\u0627\u064a\u0644-\u0627\u0628-\u062f\u064a\u0646\u062a\u0627\u0644-\u0643\u0644\u064a\u0646\u064a\u0643-\u0627\u0633\u0646\u0627\u0646",
+        "https://www.vezeeta.com/en/doctor/dentistry/6th-of-october",
+        "https://www.whatclinic.com/dentists/egypt/cairo/apple-dental-clinic",
+        "https://www.whatclinic.com/dentists/egypt/cairo/ultra-dental-care-esthetics",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/enhanced-dental-clinic"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Smile Up Dental Clinic",
+        "Deluxe Dental Center"
+      ],
+      "recommended_as_matched": [
+        "Smile Up Dental Clinic",
+        "Deluxe Dental Center"
+      ],
+      "label": "mentioned"
+    },
+    {
+      "engine": "claude",
+      "id": "p03",
+      "prompt": "\u062a\u0631\u0634\u062d\u0644\u064a \u062f\u0643\u062a\u0648\u0631 \u0627\u0633\u0646\u0627\u0646 \u0643\u0648\u064a\u0633 \u0648\u0634\u0627\u0637\u0631 \u0641\u064a \u0627\u0643\u062a\u0648\u0628\u0631",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "ekshef.com",
+        "misrconnect.com",
+        "vezeeta.com"
+      ],
+      "cited_urls": [
+        "https://ekshef.com/dr-27446/%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%A3%D8%AD%D9%85%D8%AF-%D9%85%D8%B1%D8%AA%D8%B6%D9%89-%D9%81%D9%83%D8%B1%D9%8A-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%AD%D9%85%D9%8A%D8%AF-%D8%AA%D8%AE%D8%B5%D8%B5-%D8%A7%D8%B3%D9%86%D8%A7%D9%86",
+        "https://misrconnect.com/tags/6145",
+        "https://www.vezeeta.com/ar/\u062f\u0643\u062a\u0648\u0631/\u0627\u0633\u0646\u0627\u0646/6-\u0627\u0643\u062a\u0648\u0628\u0631",
+        "https://www.vezeeta.com/en/doctor/dentistry/6th-of-october",
+        "https://www.vezeeta.com/en/dr/Doctor-Soumia-Abozeid-Dentistry",
+        "https://www.vezeeta.com/en/dr/doctor-ahmed-gamal-mohamed-dentistry",
+        "https://www.vezeeta.com/en/dr/doctor-dalia-elkabary-dentistry",
+        "https://www.vezeeta.com/en/dr/doctor-gassan-mohammed-awad-dentist",
+        "https://www.vezeeta.com/en/dr/doctor-mahmoud-samy-dentistry",
+        "https://www.vezeeta.com/en/dr/doctor-seif-samy-dentistry",
+        "https://www.vezeeta.com/en/dr/\u062f\u0643\u062a\u0648\u0631-\u0645\u062d\u0645\u062f-\u0627\u0644\u063a\u0645\u0631\u064a-\u0627\u0633\u0646\u0627\u0646"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [
+        "Dr. Mohamed El-Ghamry (Vezeeta)",
+        "Dr. Somaya Abouzeid (Vezeeta)",
+        "Dr. Ghassan Awad (Vezeeta)"
+      ],
+      "recommended_as_matched": [
+        "Dr. Mohamed El-Ghamry (Vezeeta)",
+        "Dr. Somaya Abouzeid (Vezeeta)",
+        "Dr. Ghassan Awad (Vezeeta)"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p04",
+      "prompt": "i just moved to 6th of october, where should i go for a dentist i can trust",
+      "type": "best",
+      "words": "buyer",
+      "named_in_order": [
+        "Deluxe Dental Center",
+        "Dr. Mansour El-Sayad",
+        "Apple Dental Clinic",
+        "Ultra Dental Care & Esthetics",
+        "Enhanced Dental Clinic",
+        "Professors Dental Clinic"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 5,
+      "own_site_cited": false,
+      "cited_domains": [
+        "medoc.care",
+        "misrconnect.com",
+        "uk.trustpilot.com",
+        "vezeeta.com",
+        "whatclinic.com",
+        "yellowpages.com.eg"
+      ],
+      "cited_urls": [
+        "https://medoc.care/en/doctors/dentistry/6th-of-october-city",
+        "https://misrconnect.com/en/profiles/4195",
+        "https://misrconnect.com/en/profiles/775",
+        "https://misrconnect.com/en/tags/6145",
+        "https://uk.trustpilot.com/review/professorsdentalclinic.com",
+        "https://www.vezeeta.com/en/doctor/dentistry/6th-of-october",
+        "https://www.whatclinic.com/dentists/egypt/cairo/apple-dental-clinic",
+        "https://www.whatclinic.com/dentists/egypt/cairo/basma-dental-clinic",
+        "https://www.whatclinic.com/dentists/egypt/cairo/ultra-dental-care-esthetic-dental-center",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/enhanced-dental-clinic",
+        "https://yellowpages.com.eg/en/map-category/6th-of-october-dentist-clinics/33/p6"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "mentioned"
+    },
+    {
+      "engine": "claude",
+      "id": "p05",
+      "prompt": "best dentist for dental implants in 6th of october",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Damas Dental Clinics",
+        "Ultra Dental Care & Esthetics"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "misrconnect.com",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/en/news/madical-news/dental-implants-in-6th-of-october-and-sheikh-zayed-restore-your-smile-with-confidence-at-damas-dental-clinic",
+        "https://misrconnect.com/en/tags/8298",
+        "https://www.vezeeta.com/en/doctor/prosthodontics",
+        "https://www.whatclinic.com/dentists/egypt/cairo/implant-dentists?page=1",
+        "https://www.whatclinic.com/dentists/egypt/cairo/ultra-dental-care-esthetics"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p06",
+      "prompt": "\u0639\u0646\u062f\u064a \u0636\u0631\u0633 \u0645\u0643\u0633\u0648\u0631 \u0648\u0645\u062d\u062a\u0627\u062c \u0627\u0631\u0643\u0628 \u062d\u0627\u062c\u0629 \u062b\u0627\u0628\u062a\u0629 \u0645\u0643\u0627\u0646\u0647\u060c \u0627\u0631\u0648\u062d \u0641\u064a\u0646 \u0641\u064a \u0627\u0643\u062a\u0648\u0628\u0631 \u0627\u0648 \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "Damas Dental Clinics"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "misrconnect.com",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/news/madical-news/dental-implants-in-6th-of-october-and-sheikh-zayed-restore-your-smile-with-confidence-at-damas-dental-clinic",
+        "https://misrconnect.com/tags/6145",
+        "https://misrconnect.com/tags/73",
+        "https://www.vezeeta.com/ar/dr/\u062f\u0643\u062a\u0648\u0631\u0629-\u0633\u0645\u064a\u0629-\u0627\u0628\u0648-\u0632\u064a\u062f-\u0627\u0633\u0646\u0627\u0646",
+        "https://www.vezeeta.com/ar/\u062f\u0643\u062a\u0648\u0631/\u0627\u0633\u0646\u0627\u0646/\u0627\u0644\u0634\u064a\u062e-\u0632\u0627\u064a\u062f",
+        "https://www.vezeeta.com/en/doctor/prosthodontics/el-sheikh-zayed",
+        "https://www.vezeeta.com/en/doctor/\u0627\u0633\u0646\u0627\u0646/6-\u0627\u0643\u062a\u0648\u0628\u0631",
+        "https://www.whatclinic.com/dentists/egypt/cairo/asnan-kb-dental-sheikh-zayed",
+        "https://www.whatclinic.com/dentists/egypt/cairo/asnandental-drbakeer-sheikh-zayed-city",
+        "https://www.whatclinic.com/dentists/egypt/cairo/boulevard-dental-clinic",
+        "https://www.whatclinic.com/dentists/egypt/cairo/everglow-dental-clinic"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Asnan KB Dental",
+        "EverGlow Dental Clinic"
+      ],
+      "recommended_as_matched": [
+        "Asnan KB Dental",
+        "EverGlow Dental Clinic"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p07",
+      "prompt": "\u0633\u0646\u0627\u0646\u064a \u0628\u062a\u0648\u062c\u0639\u0646\u064a \u062c\u0627\u0645\u062f \u0628\u0627\u0644\u0644\u064a\u0644 \u0648\u0645\u0634 \u0639\u0627\u0631\u0641 \u0627\u0646\u0627\u0645\u060c \u0641\u064a\u0647 \u062f\u0643\u062a\u0648\u0631 \u0627\u0633\u0646\u0627\u0646 \u0641\u0627\u062a\u062d \u062f\u0644\u0648\u0642\u062a\u064a \u0641\u064a 6 \u0627\u0643\u062a\u0648\u0628\u0631\u061f",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [
+        "Ultra Dental Care & Esthetics",
+        "Apple Dental Clinic"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "misrconnect.com",
+        "ultra-dental.vercel.app",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/news/madical-news/dentist-in-6th-of-october-damas-dental-clinics",
+        "https://ultra-dental.vercel.app/contact",
+        "https://www.vezeeta.com/ar/\u062f\u0643\u062a\u0648\u0631/\u0627\u0633\u0646\u0627\u0646/6-\u0627\u0643\u062a\u0648\u0628\u0631",
+        "https://www.whatclinic.com/dentists/egypt/cairo/apple-dental-clinic",
+        "https://www.whatclinic.com/dentists/egypt/cairo/ultra-dental-care-esthetic-dental-center",
+        "https://www.whatclinic.com/dentists/egypt/emergency-dentists",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/esthetic-and-implantology-denal-clinic"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p08",
+      "prompt": "good kids dentist in sheikh zayed or 6th of october, my son is scared of dentists",
+      "type": "persona",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "misrconnect.com",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/en/news/madical-news/pediatric-dentistry-in-sheikh-zayed-dr-somaya-sobhy-abu-zeid",
+        "https://misrconnect.com/en/tags/5353",
+        "https://www.vezeeta.com/en/doctor/dentistry/6th-of-october",
+        "https://www.vezeeta.com/en/doctor/dentistry/el-sheikh-zayed",
+        "https://www.vezeeta.com/en/dr/doctor-merna-tarek-dentistry-1",
+        "https://www.whatclinic.com/dentists/egypt/cairo/paediatric-dentists",
+        "https://www.whatclinic.com/dentists/egypt/cairo/tooth-fairy-dental-clinic"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p09",
+      "prompt": "english speaking dentist in 6th of october for an expat",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [
+        "Ultra Dental Care & Esthetics",
+        "Deluxe Dental Center",
+        "Apple Dental Clinic"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "expat.com",
+        "medoc.care",
+        "misrconnect.com",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://medoc.care/en/doctors/dentistry/6th-of-october-city",
+        "https://misrconnect.com/en/profiles/4195",
+        "https://misrconnect.com/en/tags/6145",
+        "https://www.expat.com/en/forum/africa/egypt/cairo/1103089-recommendation.html",
+        "https://www.vezeeta.com/en/doctor/dentistry/6th-of-october",
+        "https://www.vezeeta.com/en/dr/doctor-dalia-elkabary-dentistry",
+        "https://www.whatclinic.com/dentists/egypt/cairo/apple-dental-clinic",
+        "https://www.whatclinic.com/dentists/egypt/cairo/ultra-dental-care-and-esthetics",
+        "https://www.whatclinic.com/dentists/egypt/cairo/ultra-dental-care-esthetic-dental-center",
+        "https://www.whatclinic.com/dentists/egypt/cairo/ultra-dental-care-esthetics"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [
+        "Ultra Dental Care & Esthetics"
+      ],
+      "recommended_as_matched": [
+        "Ultra Dental Care & Esthetics"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p10",
+      "prompt": "\u062f\u0643\u062a\u0648\u0631 \u0627\u0633\u0646\u0627\u0646 \u0642\u0631\u064a\u0628 \u0645\u0646 \u0627\u0644\u0634\u064a\u062e \u0632\u0627\u064a\u062f \u0628\u064a\u0639\u0645\u0644 \u062d\u0634\u0648 \u0639\u0635\u0628 \u0639\u0644\u0649 \u0627\u064a\u062f \u0627\u062e\u0635\u0627\u0626\u064a",
+      "type": "persona",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "misrconnect.com",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/en/profiles/276",
+        "https://misrconnect.com/profiles/270",
+        "https://misrconnect.com/profiles/276",
+        "https://www.vezeeta.com/ar/\u062f\u0643\u062a\u0648\u0631/\u0627\u0633\u0646\u0627\u0646/\u0627\u0644\u0634\u064a\u062e-\u0632\u0627\u064a\u062f",
+        "https://www.vezeeta.com/en/dr/doctor-mohamed-sharaf-dentistry",
+        "https://www.whatclinic.com/dentists/egypt/cairo/dr-eman-tantawy-sheikh-zayed",
+        "https://www.whatclinic.com/dentists/egypt/cairo/root-canals",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/endodontists"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p11",
+      "prompt": "\u0639\u0627\u064a\u0632 \u0627\u0639\u0645\u0644 \u0627\u0628\u062a\u0633\u0627\u0645\u0629 \u0647\u0648\u0644\u064a\u0648\u062f \u0641\u064a \u0627\u0643\u062a\u0648\u0628\u0631\u060c \u0645\u064a\u0646 \u0627\u062d\u0633\u0646 \u062d\u062f",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [
+        "Ultra Dental Care & Esthetics"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "misrconnect.com",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/en/news/madical-news/ma-hy-altrkybat-altjmylyh-abtsamh-hwlywd-almmyzat-walanwaa-wafdhl-alntaej",
+        "https://misrconnect.com/en/news/madical-news/top-dental-prosthetics-specialist-in-sheikh-zayed-dr-lamiaa-helmy",
+        "https://misrconnect.com/tags/6145",
+        "https://www.vezeeta.com/ar/bundleprofile/PBjLoT3hWstUCjyt8eOFMvUA",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/hollywood-smile",
+        "https://www.whatclinic.com/dentists/egypt/hollywood-smile"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p12",
+      "prompt": "best clinic for veneers in giza, not too expensive",
+      "type": "best",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "placidway.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://www.placidway.com/answer-detail/567741/How-Much-Do-Veneers-Cost-in-Egypt",
+        "https://www.placidway.com/news-detail/4160/Veneers-in-Egypt-A-2026-Guide-for-International-Patients-Seeking-the-Perfect-Hollywood-Smile-on-a-Budget",
+        "https://www.whatclinic.com/dentists/egypt/cairo/emax-veneers",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/composite-veneers",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/lumineers",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/porcelain-veneers",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/veneers",
+        "https://www.whatclinic.com/dentists/egypt/veneers"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p13",
+      "prompt": "\u0639\u064a\u0627\u062f\u0627\u062a \u0632\u064a \u0641\u064a\u0632\u064a\u062a\u0627 \u0628\u0633 \u0639\u0627\u064a\u0632 \u0639\u064a\u0627\u062f\u0629 \u0648\u0627\u062d\u062f\u0629 \u0643\u0648\u064a\u0633\u0629 \u0627\u062b\u0642 \u0641\u064a\u0647\u0627 \u0641\u064a \u0627\u0643\u062a\u0648\u0628\u0631",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "cleopatrahospitals.com",
+        "m.edarabia.com",
+        "vezeeta.com"
+      ],
+      "cited_urls": [
+        "https://cleopatrahospitals.com/en/poly-clinics/al-shiekh-zayed-clinics/",
+        "https://m.edarabia.com/hospitals-clinics/giza",
+        "https://www.vezeeta.com/ar/hospital/\u0645\u0633\u062a\u0634\u0641\u0649-\u062f\u0627\u0631-\u0627\u0644\u0641\u0624\u0627\u062f-\u0627\u0644\u0633\u0627\u062f\u0633-\u0645\u0646-\u0623\u0643\u062a\u0648\u0628\u0631",
+        "https://www.vezeeta.com/en/doctor/all-specialities/6th-of-october",
+        "https://www.vezeeta.com/en/hospital/october-sixth-university-hospital"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [
+        "Dar Al Fouad Hospital"
+      ],
+      "recommended_as_matched": [
+        "Dar Al Fouad Hospital"
+      ],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p14",
+      "prompt": "alternatives to big dental centers in cairo for implants, closer to 6th of october",
+      "type": "alternatives",
+      "words": "buyer",
+      "named_in_order": [
+        "Damas Dental Clinics",
+        "Deluxe Dental Center",
+        "Dr. Mansour El-Sayad",
+        "Ultra Dental Care & Esthetics",
+        "Apple Dental Clinic",
+        "Enhanced Dental Clinic"
+      ],
+      "brand_named": true,
+      "brand_position_among_named": 6,
+      "own_site_cited": false,
+      "cited_domains": [
+        "misrconnect.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/en/business/1128",
+        "https://misrconnect.com/en/news/madical-news/dental-implants-in-6th-of-october-and-sheikh-zayed-restore-your-smile-with-confidence-at-damas-dental-clinic",
+        "https://misrconnect.com/en/news/madical-news/dental-implants-in-6th-of-october-damas-dental-clinics",
+        "https://misrconnect.com/en/profiles/4195",
+        "https://misrconnect.com/en/profiles/775",
+        "https://misrconnect.com/en/tags/6145",
+        "https://www.whatclinic.com/dentists/egypt/cairo/apple-dental-clinic",
+        "https://www.whatclinic.com/dentists/egypt/cairo/immediate-implant?page=5",
+        "https://www.whatclinic.com/dentists/egypt/cairo/implant-dentists?page=1",
+        "https://www.whatclinic.com/dentists/egypt/cairo/ultra-dental-care-esthetic-dental-center",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/enhanced-dental-clinic"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "mentioned"
+    },
+    {
+      "engine": "claude",
+      "id": "p15",
+      "prompt": "dentist in 6th of october vs going to a dentist in downtown cairo for implants",
+      "type": "vs",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "123.clinic",
+        "misrconnect.com",
+        "placidway.com",
+        "us-uk.bookimed.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/en/news/madical-news/dental-implant-cost-in-egypt-2026-complete-guide-to-prices-and-factors-affecting-cost",
+        "https://us-uk.bookimed.com/clinics/country=egypt/city=cairo/procedure=all-on-4-dental-implants",
+        "https://us-uk.bookimed.com/clinics/country=egypt/procedure=dental-implant",
+        "https://www.123.clinic/en/clinic-search/all-on-4-dental-implant-solution/egypt",
+        "https://www.123.clinic/en/clinic-search/dental-implant/egypt",
+        "https://www.placidway.com/search-medical-pricings/All-on-4-Dental-Implants+Dentistry/cairo+Egypt/1",
+        "https://www.placidway.com/search-medical-pricings/Dental-Implants+Dentistry/Egypt/1",
+        "https://www.whatclinic.com/dentists/egypt/cairo/implants",
+        "https://www.whatclinic.com/dentists/egypt/implant-dentists",
+        "https://www.whatclinic.com/dentists/egypt/implants"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p16",
+      "prompt": "\u0632\u0631\u0627\u0639\u0629 \u0627\u0644\u0627\u0633\u0646\u0627\u0646 \u0627\u0644\u0643\u0648\u0631\u064a \u0648\u0644\u0627 \u0627\u0644\u0633\u0648\u064a\u0633\u0631\u064a \u0627\u062d\u0633\u0646\u060c \u0648\u0641\u064a\u0646 \u0627\u0639\u0645\u0644\u0647\u0627 \u0641\u064a \u0627\u0643\u062a\u0648\u0628\u0631",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Damas Dental Clinics"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "123.clinic",
+        "ekshef.com",
+        "misrconnect.com",
+        "pricesworld.net",
+        "vezeeta.com"
+      ],
+      "cited_urls": [
+        "https://ekshef.com/dr-27446/",
+        "https://misrconnect.com/news/madical-news/dental-implants-in-6th-of-october-and-sheikh-zayed-restore-your-smile-with-confidence-at-damas-dental-clinic",
+        "https://www.123.clinic/ar/clinic-search/dental-implant/egypt",
+        "https://www.123.clinic/ar/clinic-search/dental-implant/south-korea",
+        "https://www.123.clinic/ar/clinic-search/dental-implant/switzerland",
+        "https://www.pricesworld.net/?p=61605",
+        "https://www.vezeeta.com/ar/dr/\u062f\u0643\u062a\u0648\u0631-\u063a\u0633\u0627\u0646-\u0645\u062d\u0645\u062f-\u0639\u0648\u0636-\u0627\u0633\u0646\u0627\u0646",
+        "https://www.vezeeta.com/ar/\u062f\u0643\u062a\u0648\u0631/\u0627\u0633\u0646\u0627\u0646/6-\u0627\u0643\u062a\u0648\u0628\u0631"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p17",
+      "prompt": "\u062a\u0642\u0648\u064a\u0645 \u0634\u0641\u0627\u0641 \u0648\u0644\u0627 \u062a\u0642\u0648\u064a\u0645 \u0639\u0627\u062f\u064a\u060c \u0648\u0641\u064a\u0646 \u0627\u0639\u0645\u0644\u0647 \u0641\u064a 6 \u0627\u0643\u062a\u0648\u0628\u0631",
+      "type": "vs",
+      "words": "category",
+      "named_in_order": [
+        "Damas Dental Clinics"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "misrconnect.com",
+        "us-uk.bookimed.com",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/business/1128",
+        "https://misrconnect.com/news/madical-news/orthodontic-treatment-in-6th-of-october-and-sheikh-zayed-damas-dental-clinic",
+        "https://us-uk.bookimed.com/clinics/country=egypt/procedure=clear-aligners",
+        "https://www.vezeeta.com/ar/%D8%AF%D9%83%D8%AA%D9%88%D8%B1/%D8%A7%D8%B3%D9%86%D8%A7%D9%86/6-%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1",
+        "https://www.vezeeta.com/ar/\u062f\u0643\u062a\u0648\u0631/\u0637\u0628-\u062a\u0642\u0648\u064a\u0645\u064a/6-\u0627\u0643\u062a\u0648\u0628\u0631",
+        "https://www.whatclinic.com/dentists/egypt/cairo/clear-aligners",
+        "https://www.whatclinic.com/dentists/egypt/clear-aligners",
+        "https://www.whatclinic.com/dentists/egypt/gizeh/clear-aligners"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p18",
+      "prompt": "\u0633\u0639\u0631 \u0632\u0631\u0627\u0639\u0629 \u0627\u0644\u0633\u0646\u0629 \u0627\u0644\u0648\u0627\u062d\u062f\u0629 \u0641\u064a 6 \u0627\u0643\u062a\u0648\u0628\u0631 2026",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [
+        "Damas Dental Clinics"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "123.clinic",
+        "misrconnect.com",
+        "mladamy.substack.com",
+        "pricesworld.net",
+        "turkeyluxuryclinics.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/news/madical-news/dental-implant-cost-in-egypt-2026-complete-guide-to-prices-and-factors-affecting-cost",
+        "https://misrconnect.com/news/madical-news/dental-implants-in-6th-of-october-and-sheikh-zayed-restore-your-smile-with-confidence-at-damas-dental-clinic",
+        "https://mladamy.substack.com/p/2026-3ba",
+        "https://turkeyluxuryclinics.com/ar/blog/\u0639\u0631\u0648\u0636-\u0632\u0631\u0627\u0639\u0629-\u0627\u0644\u0627\u0633\u0646\u0627\u0646",
+        "https://www.123.clinic/ar/clinic-search/nobel-biocare-implant/egypt",
+        "https://www.pricesworld.net/?p=61605"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p19",
+      "prompt": "how much do veneers cost per tooth in egypt 2026",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "123.clinic",
+        "ar.bookimed.com",
+        "form.jotform.com",
+        "placidway.com",
+        "us-uk.bookimed.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://ar.bookimed.com/clinics/country=egypt/procedure=no-prep-veneers",
+        "https://form.jotform.com/260802773646563",
+        "https://us-uk.bookimed.com/clinics/country=egipet/procedure=ustanovka-vinira/",
+        "https://www.123.clinic/en/clinic-search/emax-veneers/egypt",
+        "https://www.placidway.com/answer-detail/567741/How-Much-Do-Veneers-Cost-in-Egypt",
+        "https://www.placidway.com/answer-detail/6355/How-much-is-average-cost-for-Dental-Veneers-in-Cairo-Egypt",
+        "https://www.placidway.com/news-detail/4160/Veneers-in-Egypt-A-2026-Guide-for-International-Patients-Seeking-the-Perfect-Hollywood-Smile-on-a-Budget",
+        "https://www.placidway.com/search-medical-pricings/Dental-Veneers+Dentistry/Egypt/1",
+        "https://www.whatclinic.com/dentists/egypt/cairo/veneers",
+        "https://www.whatclinic.com/dentists/egypt/veneers"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p20",
+      "prompt": "\u0628\u0643\u0627\u0645 \u062a\u0646\u0636\u064a\u0641 \u0627\u0644\u062c\u064a\u0631 \u0641\u064a \u0639\u064a\u0627\u062f\u0627\u062a \u0627\u0643\u062a\u0648\u0628\u0631",
+      "type": "price",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "misrconnect.com",
+        "pricesworld.net",
+        "vezeeta.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://misrconnect.com/news/madical-news/dentist-in-6th-of-october-damas-dental-clinics",
+        "https://misrconnect.com/services/206",
+        "https://whatclinic.com/dentists/egypt/cairo/teeth-cleaning?page=2",
+        "https://www.pricesworld.net/\u0627\u0633\u0639\u0627\u0631-\u062a\u0646\u0638\u064a\u0641-\u0627\u0644\u0623\u0633\u0646\u0627\u0646",
+        "https://www.vezeeta.com/ar/bundleprofile/PB8m12SRdkkSFzV5wtPGrg"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p21",
+      "prompt": "\u0633\u0639\u0631 \u062d\u0634\u0648 \u0627\u0644\u0639\u0635\u0628 \u0641\u064a \u0645\u0635\u0631 2026",
+      "type": "price",
+      "words": "category",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "al-alem.com",
+        "oradental-studio.com",
+        "premiadental.com",
+        "pricesworld.net",
+        "professorsdentalclinic.com",
+        "vezeeta.com"
+      ],
+      "cited_urls": [
+        "https://al-alem.com/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%AD%D8%B4%D9%88-%D8%A7%D9%84%D8%B9%D8%B5%D8%A8-%D9%84%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/",
+        "https://oradental-studio.com/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%AD%D8%B4%D9%88-%D8%A7%D9%84%D8%B9%D8%B5%D8%A8/",
+        "https://premiadental.com/%D8%B3%D8%B9%D8%B1-%D8%AD%D8%B4%D9%88-%D8%A7%D9%84%D8%B9%D8%B5%D8%A8/",
+        "https://professorsdentalclinic.com/%D8%B3%D8%B9%D8%B1-%D8%AD%D8%B4%D9%88-%D8%A7%D9%84%D8%B9%D8%B5%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/",
+        "https://www.pricesworld.net/%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%AD%D8%B4%D9%88-%D8%A7%D9%84%D8%B9%D8%B5%D8%A8",
+        "https://www.vezeeta.com/ar/bundleprofile/PBx6IGScTXNEqudhDRWXxBDA"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p22",
+      "prompt": "\u0644\u062b\u062a\u064a \u0628\u062a\u0646\u0632\u0644 \u062f\u0645 \u0644\u0645\u0627 \u0628\u063a\u0633\u0644 \u0633\u0646\u0627\u0646\u064a \u0627\u0639\u0645\u0644 \u0627\u064a\u0647 \u0648\u0627\u0631\u0648\u062d \u0644\u0645\u064a\u0646",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "colgate.com",
+        "healthdirect.gov.au",
+        "medlineplus.gov",
+        "nuffieldhealth.com",
+        "oralb.com"
+      ],
+      "cited_urls": [
+        "https://medlineplus.gov/ency/article/003062.htm",
+        "https://oralb.com/en-us/oral-health/conditions/gum-disease/why-gums-bleed-when-brush-teeth",
+        "https://www.colgate.com/en-us/oral-health/gum-disease/bleeding-gums-when-brushing",
+        "https://www.colgate.com/en-za/oral-health/gum-disease/bleeding-gums-treatment",
+        "https://www.healthdirect.gov.au/symptoms/bleeding-gums-and-dental-bleeding",
+        "https://www.nuffieldhealth.com/symptoms/bleeding-gums"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p23",
+      "prompt": "how do i whiten my teeth safely, and where can i get it done in 6th of october",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [
+        "Deluxe Dental Center",
+        "Ultra Dental Care & Esthetics"
+      ],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "ada.org",
+        "adanews.ada.org",
+        "colgate.com",
+        "health.clevelandclinic.org",
+        "misrconnect.com",
+        "whatclinic.com"
+      ],
+      "cited_urls": [
+        "https://adanews.ada.org/huddles/diving-into-teeth-whitening-options/",
+        "https://adanews.ada.org/huddles/experts-weigh-in-on-teeth-whitening/",
+        "https://health.clevelandclinic.org/is-teeth-whitening-safe/",
+        "https://misrconnect.com/en/news/egypt-news/teeth-whitening-with-zoom-and-laser-in-45-minutes-dr-mahmoud-gamal-el-naggar",
+        "https://www.ada.org/resources/ada-library/oral-health-topics/whitening",
+        "https://www.colgate.com/en-us/oral-health/cosmetic-dentistry/teeth-whitening/how-safe-is-tooth-whitening",
+        "https://www.whatclinic.com/dentists/egypt/cairo/ultra-dental-care-esthetic-dental-center",
+        "https://www.whatclinic.com/dentists/egypt/chemical-teeth-whitening",
+        "https://www.whatclinic.com/dentists/egypt/home-bleaching-kit?page=1",
+        "https://www.whatclinic.com/dentists/egypt/laser-teeth-whitening?page=3",
+        "https://www.whatclinic.com/dentists/egypt/teeth-whitening?page=1"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": false,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    },
+    {
+      "engine": "claude",
+      "id": "p24",
+      "prompt": "\u0633\u0646\u0627\u0646\u064a \u0635\u0641\u0631\u0627 \u0648\u0645\u062d\u0631\u062c\u0629 \u0627\u0636\u062d\u0643\u060c \u0627\u064a\u0647 \u0627\u0644\u062d\u0644\u061f",
+      "type": "howto",
+      "words": "buyer",
+      "named_in_order": [],
+      "brand_named": false,
+      "brand_position_among_named": null,
+      "own_site_cited": false,
+      "cited_domains": [
+        "colgate.com",
+        "crest.com",
+        "dph.illinois.gov",
+        "drugs.com",
+        "my.clevelandclinic.org"
+      ],
+      "cited_urls": [
+        "https://crest.com/en-us/oral-care-tips/teeth-stains/yellow-teeth-causes-how-to-whiten-yellow-teeth",
+        "https://dph.illinois.gov/topics-services/prevention-wellness/oral-health/fast-facts-oral-health/how-brighten-smile.html",
+        "https://drugs.com/news/tooth-whitening-expert-help-getting-brighter-smile-115642.html",
+        "https://my.clevelandclinic.org/health/diseases/10958-tooth-discoloration",
+        "https://www.colgate.com/en-ph/oral-health/life-stages/adult-oral-care/ten-causes-of-yellow-teeth-and-how-to-avoid-them"
+      ],
+      "searched": true,
+      "mentions_skipped_as_other_product": [],
+      "names_no_tracked_brand": true,
+      "recommended": [],
+      "recommended_as_matched": [],
+      "label": "not_named"
+    }
+  ]
+}
