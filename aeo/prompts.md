@@ -1,8 +1,8 @@
-# AEO prompt set: Enhanced Dental Clinic (draft v1, 4 Dec 2026)
+# AEO prompt set: Enhanced Dental Clinic (v1, approved 4 Dec 2026)
 
 Discovery prompts never name Enhanced. About half are in Egyptian Arabic, the way patients actually type, and half in English (expats, and people who search in English). "category" = how someone who already knows dental terms asks; "buyer" = how a patient with the problem asks, dental product words avoided.
 
-**Owner: please cut, edit or add before we collect any answers. A wrong list wastes every step after it.**
+Approved by the owner on 4 Dec 2026. Keep this exact list for every re-run, or the comparison means nothing.
 
 ## Discovery (scored)
 

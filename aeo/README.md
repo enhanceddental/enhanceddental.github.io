@@ -8,8 +8,8 @@ Goal: get Enhanced **named and recommended** when patients ask ChatGPT, Google A
 
 | File | What it is |
 |---|---|
-| `brand.json` | brand, aliases (Arabic + English), market, **provisional** competitors |
-| `prompts.md` | 24 patient questions (12 Egyptian Arabic, 12 English) + 5 branded ones. **Owner to review** |
+| `brand.json` | brand, aliases (Arabic + English), market, competitors |
+| `prompts.md` | 24 patient questions (12 Egyptian Arabic, 12 English) + 5 branded ones. Approved |
 | `paste-pack.md` | the same questions, ready to paste into each AI app, with instructions |
 | `answers/<engine>/<id>.md` | one saved answer per file (empty until collected) |
 | `site-check.json` | technical AI-readiness check (4 Dec 2026) |
@@ -18,8 +18,8 @@ Goal: get Enhanced **named and recommended** when patients ask ChatGPT, Google A
 
 | Step | Status |
 |---|---|
-| 0. Brand + competitors | Done, competitors provisional (see below) |
-| 1. Prompt set | Draft v1, waiting for owner review |
+| 0. Brand + competitors | Done. Competitors from owner: Shiny White, Whity, Dentolashen |
+| 1. Prompt set | v1 approved by owner (4 Dec 2026) |
 | 2. Collect answers | Not started. Needs ~1 hour per engine by hand; Claude can be automated |
 | 3. Score (`score_answers.py`) | After step 2 |
 | 4. Accuracy check (branded prompts) | After step 2 |
@@ -50,12 +50,12 @@ Run against an exact local build of this branch, because this cloud workspace's 
 
 Searching "best dental clinic 6th of October" in English and Arabic returns **directories, not clinic websites**: Vezeeta (280 dentists listed for 6th of October), WhatClinic, MisrConnect, MEDOC, Yellow Pages Egypt. AI engines that search the web draw from the same pages. So for a local clinic, being correct and well-reviewed **on those directories** is likely to count for as much as the website. To confirm once answers are collected (look at which sites they cite).
 
-- Enhanced already has a WhatClinic listing (it shows a consultation at 300–500 EGP; please check that's right).
+- Enhanced already has a WhatClinic listing (consultation 300–500 EGP; owner confirmed correct).
 - Clinics that came up: Smile Up Dental Clinic (Vezeeta, 4.5/5 from 752), Ultra Dental Care & Esthetics, Apple Dental Clinic, Dental Wellness Clinic (Dr. Lamiaa Helmy, October Plaza), Mint Dental Clinic. These are only the ones search surfaced, **not** confirmed competitors.
 
 ## Next steps
 
-1. **Owner:** review `prompts.md` (cut, edit, add the questions patients really ask on WhatsApp) and name the 3–6 clinics you really lose patients to.
+1. ~~Owner: review prompts, name competitors~~ Done 4 Dec 2026. Still open: the correct spelling/website of Dentolashen, and whether Shiny White and Whity have October/Zayed branches.
 2. **Owner (~1 hour):** run `paste-pack.md` in ChatGPT and Google AI Mode from your phone in October, or paste the answers into chat.
 3. **Claude:** run the Claude answers automatically, score everything, check what AI says about Enhanced's prices/hours/doctors, write the report and ranked fix list.
 4. **Claude, with your OK:** fix `llms.txt`; set up a GA4 channel for AI referrals (chatgpt.com, perplexity.ai, gemini.google.com, copilot.microsoft.com); add "ChatGPT / AI" as an answer to "how did you hear about us" at reception.
