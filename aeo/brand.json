@@ -1,0 +1,25 @@
+{
+  "brand": "Enhanced Dental Clinic",
+  "aliases": ["Enhanced Dental", "Enhanced Clinic", "إنهانسد", "انهانسد", "عيادة إنهانسد", "enhancedclinic"],
+  "domain": "enhanceddentalclinic.com",
+  "sells": "dental clinic (general, cosmetic, implants, root canal, orthodontics, kids)",
+  "description": "Enhanced Dental Clinic is a dental clinic in Westgate Business Hub, 6th of October City, Giza, Egypt, with specialist dentists for implants, root canal, veneers, orthodontics and children's dentistry.",
+  "buyers": "adults and parents living in 6th of October, Sheikh Zayed and Hadayek October looking for a dentist",
+  "market": "EG",
+  "devtool": false,
+  "audiences": [
+    {"title": "Patients in pain", "blurb": "people with toothache, swelling or a broken tooth who need a dentist today"},
+    {"title": "Cosmetic patients", "blurb": "adults comparing whitening, veneers and Hollywood smile prices"},
+    {"title": "Implant patients", "blurb": "adults with missing teeth comparing implant types and prices"},
+    {"title": "Parents", "blurb": "parents looking for a gentle children's dentist"}
+  ],
+  "not_confused_with": [],
+  "competitors": {
+    "Smile Up Dental Clinic": {"domain": "smileup.example", "aliases": ["Smile Up", "سمايل اب"]},
+    "Ultra Dental Care & Esthetics": {"domain": "ultradentalcare.example", "aliases": ["Ultra Dental Care", "Ultra Dental"]},
+    "Apple Dental Clinic": {"domain": "appledental.example", "aliases": ["Apple Dental"]},
+    "Dental Wellness Clinic": {"domain": "dentalwellness.example", "aliases": ["Dr. Lamiaa Helmy", "Lamiaa Helmy"]},
+    "Mint Dental Clinic": {"domain": "mintdental.example", "aliases": ["Mint Dental"]}
+  },
+  "_note": "Competitors are PROVISIONAL, taken from the clinics that web searches for 'best dental clinic 6th of October' surfaced on 4 Dec 2026. Their domains are placeholders (.example) until confirmed. Replace with the clinics the owner actually loses patients to."
+}
