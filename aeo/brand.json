@@ -32,7 +32,32 @@
       "blurb": "parents looking for a gentle children's dentist"
     }
   ],
-  "not_confused_with": [],
+  "not_confused_with": [
+    {
+      "name": "Enhance Dental Care (Edinburgh)",
+      "terms": [
+        "Edinburgh",
+        "Drum Brae",
+        "Doctify"
+      ]
+    },
+    {
+      "name": "Enhanced Dental Care (Rehoboth Beach, Delaware)",
+      "terms": [
+        "Rehoboth",
+        "Delaware",
+        "WebMD"
+      ]
+    },
+    {
+      "name": "Enhanced Dentist (La Crescenta, California)",
+      "terms": [
+        "La Crescenta",
+        "California",
+        "Zocdoc"
+      ]
+    }
+  ],
   "competitors": {
     "Shiny White": {
       "domain": "shinywhite.example",
