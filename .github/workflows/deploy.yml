@@ -37,6 +37,10 @@ jobs:
                   s = im.copy(); s.thumbnail((800, 1067)); s.save(f[:-4] + "-800.webp", "WEBP", quality=76, method=6)
           print("webp done")
           PY
+      # Quality gate: stops the deploy on broken links, canonicals, hreflang,
+      # sitemap, titles, H1s or structured data. See tools/qa_check.py.
+      - name: Validate site
+        run: python3 tools/qa_check.py public
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

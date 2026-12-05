@@ -23,7 +23,7 @@ CASES = {
 BY_AHMED = {"case-8", "case-9", "case-10", "case-11", "case-12", "case-13", "case-14"}  # signed on the photo
 
 PAGES = {
-    "teeth-whitening": ["case-10"], "teeth-whitening-what-to-expect": ["case-10"],
+    "teeth-whitening": ["case-10"], "teeth-whitening-what-to-expect": ["case-10"], "whitening-cost": ["case-10"],
     "scaling-and-polishing": ["case-12"], "scaling-cost": ["case-12"], "how-often-scaling": ["case-12"],
     "gum-treatment": ["case-12"], "bleeding-gums": ["case-12"],
     "cosmetic-fillings": ["case-13", "case-14"], "signs-you-need-a-filling": ["case-13"],
