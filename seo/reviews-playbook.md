@@ -94,9 +94,25 @@ Shorten it (e.g. with a free link shortener) for printing, and use the same link
 **Template (English):**
 > Hi [name], we're sorry your experience didn't meet your expectations, and we take your feedback seriously. Please contact us on 010 33522085 (call or WhatsApp) and ask for [manager's name] so we can understand what happened and put it right.
 
+### French templates (expat and francophone patients)
+
+| Situation | French |
+|---|---|
+| General | Merci beaucoup, [prénom] ! Nous sommes ravis que votre visite se soit bien passée. À bientôt. |
+| Mentions a dentist | Merci, [prénom] ! Nous transmettrons votre message au [Dr nom] et à toute l'équipe. |
+| Mentions whitening | Merci, [prénom] ! Ravis que le résultat vous plaise. Pensez aux conseils d'entretien pour le garder éclatant. |
+| Mentions no pain / fear | Merci, [prénom]. Que chaque visite soit calme et confortable, c'est notre priorité. |
+| Mentions cleanliness | Merci, [prénom]. La stérilisation et l'hygiène passent toujours en premier chez nous. |
+| Stars only, no text | Merci pour votre note, [prénom]. Au plaisir de vous revoir. |
+
+**Negative / mixed (French):**
+> Bonjour [prénom], nous sommes désolés que votre expérience n'ait pas été à la hauteur de vos attentes, et votre avis compte pour nous. Contactez-nous au +20 10 33522085 (appel ou WhatsApp) et demandez [nom du responsable] afin que nous puissions comprendre ce qui s'est passé et trouver une solution.
+
+Arabic and English negative templates are above; reply in the reviewer's language. If a review is in another language, reply in English.
+
 ### Rewrites for your two current negative reviews
 
-Both current replies argue with the patient and reveal treatment and payment details. Replace them with:
+**Decision (5 Dec 2026): the owner chose to keep the original replies on these two reviews; they were restored exactly.** The drafts below are kept for reference only. Don't post them unless the owner asks.
 
 **1 April 2026 (2★, crowns from another dentist):**
 > أهلاً يا فندم، آسفين إن الزيارة ماكانتش مريحة ليك، ونتمنى نفهم اللي حصل بالتفصيل. ياريت تتواصل معانا على 010 33522085 أو واتساب وتطلب [اسم المدير]، وهنراجع الموضوع معاك بنفسنا.
