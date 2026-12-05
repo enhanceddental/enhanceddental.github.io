@@ -29,7 +29,7 @@
 | Products | none | ℹ️ optional; not needed for a clinic | skip | Low | — |
 | Attributes | parking, wheelchair seating, cards, kids, emergency, cosmetic, appointment/WhatsApp/social links | ✅ | — | — | — |
 | **Logo** | uploaded 5 Dec (owner approved) | ✅ | — | — | ✅ done 5 Dec |
-| **Cover photo** | March 2025 | ⚠️ old | new cover: best current photo of reception or treatment room | High | needs a photo/OK |
+| Cover photo | reception photo (owner's), uploaded 5 Dec, also added to Interior | ✅ | — | — | ✅ done 5 Dec |
 | Photos | 251 items; only 1 EXTERIOR, 1 INTERIOR, 0 TEAMS, 0 AT_WORK categorised; 9 real photos added 5 Dec | ⚠️ thin in the categories Google shows patients first | photo plan, §I | High | partly done |
 | Videos | ~60 older videos (2025–2026) | ✅ | keep adding short real clips | Medium | ongoing |
 | Posts | 4 in 6 months (all since 19 Nov) | ⚠️ low | weekly posts (§L/M) | High | ⏳ your OK for automation |
@@ -93,7 +93,7 @@ Google Maps position, Google review counts, categories, photo counts and website
 
 ## D. GBP optimisation plan (ranked)
 1. **Review pace + treatment mentions** (Critical): reception QR + same-evening WhatsApp to every patient; ask patients of every specialist (veneers and ortho have 0 reviews).
-2. **Logo** ✅ done 5 Dec. **New cover photo** (High): needs a current photo.
+2. **Logo + cover photo** ✅ done 5 Dec.
 3. (Holiday hours: owner chose not to set them.)
 4. **Weekly posts** (High): 8-topic calendar ready; automation needs your OK, or you approve each post.
 5. **Photos into the right categories** (High): team, at work, exterior/entrance, interior (§I).
@@ -174,7 +174,7 @@ Gaps: (1) booked appointments aren't linked to source → reception asks "how di
 | Week | Action | Owner | Priority | Status |
 |---|---|---|---|---|
 | 1 | Publish pending site updates (301 reviews, ContactPoint) | Me | High | ✅ published 5 Dec |
-| 1 | Logo on profile ✅; cover photo | Me (cover needs a photo) | High | logo done |
+| 1 | Logo + cover photo on profile | Me | High | ✅ done 5 Dec |
 | 1 | Review routine (QR + WhatsApp, all specialists) | Clinic | Critical | ✅ in place (owner); watch the monthly pace |
 | 1 | Request indexing (10 URLs) | You | High | ⏳ |
 | 1–2 | Manual 3-spot baseline (free method chosen) | Reception | High | ⏳ first check 1 Jan |
