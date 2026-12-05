@@ -3,7 +3,7 @@
 
 1. Invisalign removed everywhere (owner: not offered as a brand). "Clear aligners" stays.
 2. 18 meta descriptions trimmed to <= 160 characters (they were cut off in Google).
-3. Location added to the H1 of 16 core treatment pages, AR + EN.
+3. (withdrawn: headings stay clean, location shown as a small label instead)
 4. New AR + EN pages: patient reviews, whitening cost, wisdom tooth removal,
    dental bridges, dentures (Dr. Salah El Din, per owner).
 Runs after the whitening-price script (05a) and before the case-photos script (05c)."""
@@ -95,36 +95,7 @@ for rel, new in DESC.items():
     s = s.replace(json_old := '"description": "%s"' % old.replace('"', '\\"'), '"description": "%s"' % new)
     wr(p, s)
 
-# ------------------------------------------------------------------ 3. H1 with location
-H1 = {
-    "teeth-whitening": ("تبييض الأسنان في 6 أكتوبر", "Teeth Whitening in 6th of October"),
-    "veneers": ("الفينير وتصميم الابتسامة في 6 أكتوبر", "Veneers &amp; Smile Design in 6th of October"),
-    "dental-implants": ("زراعة الأسنان في 6 أكتوبر", "Dental Implants in 6th of October"),
-    "root-canal-treatment": ("حشو العصب في 6 أكتوبر", "Root Canal Treatment in 6th of October"),
-    "scaling-and-polishing": ("تنظيف الجير في 6 أكتوبر", "Scaling &amp; Polishing in 6th of October"),
-    "cosmetic-fillings": ("الحشوات التجميلية في 6 أكتوبر", "Cosmetic Fillings in 6th of October"),
-    "extractions-wisdom-teeth": ("خلع الأسنان وضروس العقل في 6 أكتوبر", "Extractions &amp; Wisdom Teeth in 6th of October"),
-    "kids-dentistry": ("أسنان الأطفال في 6 أكتوبر", "Children&#x27;s Dentistry in 6th of October"),
-    "orthodontics": ("تقويم الأسنان في 6 أكتوبر", "Orthodontics (Braces) in 6th of October"),
-    "emergency-dental-care": ("طوارئ الأسنان في 6 أكتوبر", "Emergency Dental Care in 6th of October"),
-    "dental-crowns": ("تلبيس الأسنان (التيجان) في 6 أكتوبر", "Dental Crowns in 6th of October"),
-    "hollywood-smile": ("ابتسامة هوليود في 6 أكتوبر", "Hollywood Smile in 6th of October"),
-    "cosmetic-dentistry": ("تجميل الأسنان في 6 أكتوبر", "Cosmetic Dentistry in 6th of October"),
-    "clear-aligners": ("التقويم الشفاف في 6 أكتوبر", "Clear Aligners in 6th of October"),
-    "gum-treatment": ("علاج اللثة في 6 أكتوبر", "Gum Treatment in 6th of October"),
-    "general-dentistry": ("طب الأسنان العام في 6 أكتوبر", "General Dentistry in 6th of October"),
-}
-for slug, (ar, en) in H1.items():
-    for sub, new in (("", ar), ("en", en)):
-        p = os.path.join(root, sub, slug + ".html")
-        if not os.path.exists(p):
-            continue
-        s = rd(p)
-        if '<h1 class="display h1">%s</h1>' % new in s:
-            continue
-        s2 = re.sub(r'<h1 class="display h1">[^<]*</h1>', '<h1 class="display h1">%s</h1>' % new, s, count=1)
-        if s2 != s:
-            wr(p, s2)
+# 3. (removed 5 Dec: owner prefers clean headings; see 2026-12-05f-clean-headings.py)
 
 # ------------------------------------------------------------------ 4. new pages
 L.DATE = "2026-12-05"

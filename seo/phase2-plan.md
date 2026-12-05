@@ -126,6 +126,7 @@ If you want, I can set this up as a monthly scheduled task that runs automatical
 | 5 Dec | Google profile (via Windsor, owner-approved): 9 photos uploaded; services list rebuilt (Snap on smile and the Dental clinic group removed, whitening price, bridges + dentures added); website link tagged with UTM | Google Business Profile | Google stored all changes; edits pending Google's review |
 | 5 Dec | Price in the title of implant, veneers and whitening cost pages; "بكام؟ / How much?" first FAQ (visible + schema) on implant and veneers cost pages, AR + EN | `updates/zzzzzzzzzz-2026-12-05e-price-faq-titles.py` | full build, QA gate passed, idempotent, all titles ≤ 65 chars |
 | 5 Dec | Google profile website link back to plain https://enhanceddentalclinic.com/ (owner request) | Google Business Profile | stored by Google |
+| 5 Dec | Clean headings (owner request): location removed from big H1s and breadcrumbs on 24 pages × AR/EN, shown as a small gold label "6 أكتوبر · ويست جيت بيزنس هب" above the heading; location kept in titles, descriptions and schema. The earlier "location in 16 H1s" change is withdrawn | `updates/zzzzzzzzzz-2026-12-05f-clean-headings.py`, phase-3 script section 3 removed | full build, QA gate passed, idempotent, EN desktop + AR mobile render |
 | 5 Dec | `llms.txt` completer always runs last | `updates/zzzzzzzzzzzz-zz-llms-complete.py` | new pages listed |
 
 Backups: every change is a git commit on `claude/zen-wright-cvl3bh` and `main`; any change can be undone with one revert.
