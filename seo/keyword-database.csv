@@ -1,0 +1,49 @@
+cluster,keyword,language,intent,commercial_intent,geo,monthly_volume,volume_source,difficulty_estimate,edc_rank_now,rank_source,strongest_competitor_seen,landing_page,priority_1to10,notes
+General,dentist in 6 october,EN,find a dentist,high,local,unknown,no keyword tool connected,high (map pack),not in top 50 organic; Maps users <15/mo for "dentist sheikh zayed",GSC 28d + GBP keywords,Vezeeta listing pages,/en/dentist-6th-of-october.html,10,Maps-driven: reviews + proximity decide
+General,دكتور اسنان في ٦ اكتوبر,AR,find a dentist,high,local,unknown,no keyword tool connected,high (map pack),"#24 for ""طبيب اسنان في 6 أكتوبر"" (old domain)",GSC 3m old domain,Vezeeta / MisrConnect,/dentist-6th-of-october.html,10,
+General,دكتور اسنان قريب مني,AR,find a dentist near me,high,local,unknown,,high (map pack),Maps only,GBP,unknown (Maps),Google Business Profile,10,"""near me"" is answered by the map pack, not pages"
+General,dentist near me / dental clinic near me,EN,find a dentist near me,high,local,"Maps: ""dental clinic"" 27 users/mo, ""dentist"" 17–20 users/mo, ""dental"" 16 users/mo",GBP search keywords (Sep–Nov 2026),high,shown in Maps,GBP,unknown (Maps),Google Business Profile,10,
+General,افضل دكتور اسنان في ٦ اكتوبر,AR,compare / best,high,local,unknown,,high,not ranking,GSC,MisrConnect tag pages; Vezeeta,/how-to-choose-a-dentist-6th-of-october.html,9,"""best"" lists are directories; win via reviews + directory profiles"
+General,افضل عيادة اسنان في اكتوبر,AR,compare / best,high,local,unknown,,high,"#33 for ""عيادات اسنان اكتوبر""",GSC 28d,Vezeeta / MisrConnect,/ (homepage),9,
+General,best dentist in 6 october,EN,compare / best,high,local,unknown,,high,not ranking,GSC,Vezeeta,/en/how-to-choose-a-dentist-6th-of-october.html,8,
+General,عيادة اسنان اكتوبر / عيادات اسنان,AR,find a clinic,high,local,Maps: <15 users/mo,GBP search keywords,high,shown in Maps,GBP,unknown (Maps),/dentist-6th-of-october.html,9,
+General,private dentist 6 october,EN,find a dentist,high,local,unknown,,medium,not ranking,GSC,unknown,/en/dentist-6th-of-october.html,5,
+General,dentist sheikh zayed / دكتور اسنان الشيخ زايد,EN+AR,find a dentist,high,nearby area,Maps: <15 users/mo,GBP,high,"#35 (AR, old domain)",GSC,Vezeeta Sheikh Zayed list,/dentist-sheikh-zayed.html,7,Distance limits Maps; organic + AI possible
+General,english speaking dentist 6 october,EN,find a dentist,high,local,unknown,,low,new page (5 Dec),—,none found in AI answers,/en/english-speaking-dentist-6th-of-october.html,5,niche but uncontested
+Cosmetic,teeth whitening / تبييض اسنان,EN+AR,treatment,high,local,"Maps: ""whitening"" 23–46 users/mo (top Maps keyword); ""teeth whitening"" <15",GBP search keywords,medium,"#5 ""teeth whitening"", #2 ""whitening"" (old domain, 1 impression each)",GSC 3m old domain,unknown,/teeth-whitening.html,10,strongest Maps keyword; most-mentioned treatment in reviews (30)
+Cosmetic,سعر تبييض الاسنان / تبييض الاسنان بكام,AR,price,high,local,unknown,,medium,new page (5 Dec),—,price-aggregator sites (AI audit),/whitening-cost.html,9,price now published (from EGP 3,000)
+Cosmetic,laser teeth whitening / تبييض بالليزر,EN+AR,treatment,high,local,unknown,,medium,"#5 (EN, old domain)",GSC,unknown,/teeth-whitening.html,7,
+Cosmetic,hollywood smile / ابتسامة هوليود,EN+AR,treatment,high,local,unknown,,high,#71 (EN),GSC,Damas/Royal (AI audit),/hollywood-smile.html,8,
+Cosmetic,هوليود سمايل المتحركة / snap on smile,AR,treatment,medium,local,unknown,,medium,#80 (AR),GSC,unknown,/fixed-vs-removable-hollywood-smile.html,5,offered (owner 5 Dec); page explains fixed vs removable
+Cosmetic,veneers / فينير / فينيرز,EN+AR,treatment,high,local,Maps: <15 users/mo,GBP,high,"#5–7 (EN, old domain)",GSC,unknown,/veneers.html,8,0 reviews mention veneers
+Cosmetic,emax veneers / ايماكس فينيرز,EN+AR,treatment,high,local,unknown,,medium,#39 (AR),GSC,unknown,/veneers.html,7,
+Cosmetic,سعر الفينير,AR,price,high,local,unknown,,medium,not ranking,GSC,unknown,/veneers-cost.html,8,EGP 5,000 per tooth published
+Cosmetic,cosmetic dentist / تجميل الاسنان,EN+AR,treatment,high,local,unknown,,high,"#1 ""cosmetic dentist near me"" (1 impression)",GSC 28d,unknown,/cosmetic-dentistry.html,7,
+Cosmetic,smile makeover / تصميم الابتسامة,EN+AR,treatment,high,local,unknown,,medium,not ranking,GSC,unknown,/hollywood-smile.html,6,
+Implants,dental implants / زراعة اسنان في ٦ اكتوبر,EN+AR,treatment,very high,local,unknown,,high,not ranking,GSC,Damas (paid MisrConnect articles),/dental-implants.html,10,highest revenue per patient
+Implants,سعر زراعة الاسنان / زراعة السنة بكام,AR,price,very high,local,unknown,,high,not ranking,GSC,price aggregators (AI audit),/dental-implant-cost.html,10,prices published (6k/11k/13k)
+Implants,زراعة كوري ولا سويسري,AR,compare,high,local,unknown,,medium,not ranking,GSC,unknown,/korean-vs-swiss-implants.html,7,
+Implants,implant dentist / دكتور زراعة اسنان,EN+AR,find a specialist,high,local,unknown,,high,not ranking,GSC,Deluxe Dental (MisrConnect profile),/dental-implants.html,8,Dr. Mahmoud Atef
+Implants,bone grafting / ترقيع العظم,EN+AR,treatment,medium,local,unknown,,low,not ranking,GSC,unknown,/bone-grafting-for-implants.html,5,
+Implants,full mouth implants / زراعة فك كامل,EN+AR,treatment,very high,local,unknown,,high,no page,—,unknown,(future page – confirm offer + pricing),6,a review mentions full-mouth implants; confirm before building
+Orthodontics,orthodontist / دكتور تقويم اسنان,EN+AR,find a specialist,high,local,unknown,,high,"#1 ""orthodontist"" (1 impression)",GSC old domain,Vezeeta (braces from EGP 8,000),/orthodontics.html,8,
+Orthodontics,braces / تقويم اسنان في ٦ اكتوبر,EN+AR,treatment,high,local,unknown,,high,"#2.5 ""orthodontics""",GSC,unknown,/orthodontics.html,8,price on examination (owner)
+Orthodontics,clear aligners / تقويم شفاف,EN+AR,treatment,high,local,unknown,,medium,"#10 ""dental aligner""",GSC,unknown,/clear-aligners.html,7,Invisalign removed (not offered as brand)
+Orthodontics,invisalign / انفزلاين,EN+AR,brand,high,local,Maps: <15 users/mo,GBP,—,—,—,—,none (not offered),0,do not target
+Endodontics,root canal / حشو عصب في اكتوبر,EN+AR,treatment,high,local,unknown,,medium,not ranking,GSC,unknown,/root-canal-treatment.html,9,PhD endodontist = differentiator
+Endodontics,سعر حشو العصب / حشو العصب بكام,AR,price,high,national+local,unknown,,medium,#52–82 (old domain; 8 query variants seen),GSC 3m,price aggregators,/root-canal-cost.html,9,real demand already visible in GSC
+Endodontics,root canal specialist / اخصائي علاج جذور,EN+AR,find a specialist,high,local,unknown,,low,not ranking,GSC,none found,/endodontist-6th-of-october.html,8,
+Endodontics,emergency dentist / طوارئ اسنان ٢٤ ساعة اكتوبر,EN+AR,urgent,very high,local,unknown,,medium,"#6.8 ""طوارئ أسنان 24 ساعة اكتوبر"" (4 impressions)",GSC 3m old domain,Ultra Dental (24/7 claim),/emergency-dental-care.html,9,calls
+Endodontics,toothache / ضرسي بيوجعني / وجع الضرس بالليل,AR,symptom,medium,national,unknown,,high,"#8 ""ضرسي بيوجعني""",GSC,health portals,/toothache-at-night.html,6,
+Restorative,dental fillings / حشو اسنان / حشو تجميلي,EN+AR,treatment,medium,local,unknown,,medium,not ranking,GSC,unknown,/cosmetic-fillings.html,7,
+Restorative,dental crowns / طربوش / تلبيس اسنان,EN+AR,treatment,high,local,unknown,,medium,not ranking,GSC,unknown,/dental-crowns.html,7,
+Restorative,dental bridge / كوبري اسنان,EN+AR,treatment,high,local,unknown,,medium,new page (5 Dec),—,unknown,/dental-bridges.html,7,
+Restorative,dentures / طقم اسنان / طقم جزئي,EN+AR,treatment,high,local,"Maps: ""partial denture"" <15 users/mo",GBP,medium,new page (5 Dec),—,unknown,/dentures.html,7,Dr. Salah El Din
+Restorative,broken tooth / سنة مكسورة,EN+AR,urgent,high,local,unknown,,medium,not ranking,GSC,unknown,/broken-tooth.html,7,
+Additional,pediatric dentist / دكتور اسنان اطفال,EN+AR,find a specialist,high,local,unknown,,medium,not ranking,GSC,Tooth Fairy / Foreigners (AI audit),/kids-dentistry.html,8,
+Additional,gum treatment / علاج اللثة / نزيف اللثة,EN+AR,treatment,medium,local,"Maps: ""gums clinc"" <15",GBP,medium,not ranking,GSC,unknown,/gum-treatment.html,6,
+Additional,dental cleaning / تنظيف اسنان / تنضيف جير,EN+AR,treatment,medium,local,"Maps: ""scaling teeth"" <15",GBP,low,"#6–7 ""scaling teeth""",GSC,unknown,/scaling-and-polishing.html,7,entry treatment
+Additional,بكام تنظيف الجير,AR,price,medium,local,unknown,,low,not ranking,GSC,price aggregators,/scaling-cost.html,7,
+Additional,wisdom tooth extraction / خلع ضرس العقل,EN+AR,treatment,high,local,unknown,,medium,new page (5 Dec),—,unknown,/wisdom-tooth-removal.html,8,Dr. Mahmoud Atef
+Additional,oral surgery / جراح فم,EN+AR,find a specialist,high,local,unknown,,medium,not ranking,GSC,Deluxe Dental,/extractions-wisdom-teeth.html,6,
+Additional,preventive dentistry / كشف اسنان دوري,EN+AR,check-up,low,local,unknown,,low,not ranking,GSC,unknown,/general-dentistry.html,4,

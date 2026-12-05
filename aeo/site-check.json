@@ -1,0 +1,441 @@
+{
+  "domain": "enhanceddentalclinic.com",
+  "homepage": {
+    "status": 200,
+    "final_url": "http://127.0.0.1:8765/",
+    "raw_html_text_chars": 7803,
+    "schema_types": [
+      "Answer",
+      "City",
+      "CollegeOrUniversity",
+      "Dentist",
+      "EducationalOccupationalCredential",
+      "FAQPage",
+      "GeoCoordinates",
+      "ImageObject",
+      "MedicalClinic",
+      "MedicalProcedure",
+      "Occupation",
+      "OpeningHoursSpecification",
+      "Person",
+      "PostalAddress",
+      "Question",
+      "WebSite"
+    ],
+    "canonical": "https://enhanceddentalclinic.com/"
+  },
+  "robots_txt": {
+    "status": 200,
+    "paths_checked": [
+      "/",
+      "/blog/",
+      "/docs/",
+      "/dental-prices.html"
+    ],
+    "blocked_paths": {}
+  },
+  "crawler_fetch": {
+    "OAI-SearchBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "ChatGPT-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "GPTBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "PerplexityBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Perplexity-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "ClaudeBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Claude-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "Googlebot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Bingbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Meta-ExternalAgent": {
+      "status": 200,
+      "challenged": false
+    },
+    "Amazonbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "DuckAssistBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "MistralAI-User": {
+      "status": 200,
+      "challenged": false
+    }
+  },
+  "crawler_fetch_caveat": "The CDN test sends each crawler's user agent from your own IP address. Cloudflare and other CDNs verify real bots by their IP addresses, so this can be wrong both ways: a CDN may block the fake bot while letting the real one in (common for Googlebot and Bingbot), or let the fake one in while blocking the real one. Confirm a block in the CDN's bot settings or server logs before fixing it.",
+  "llms_txt": {
+    "status": 200,
+    "present": true,
+    "lines": 82
+  },
+  "pricing_page": {
+    "url": "http://127.0.0.1:8765/dental-prices.html",
+    "status": 200,
+    "raw_html_text_chars": 3501,
+    "prices_in_raw_html": []
+  },
+  "sitemap": {
+    "sitemaps_found": [
+      "https://enhanceddentalclinic.com/sitemap.xml"
+    ],
+    "fetch_errors": [],
+    "urls_counted": 115,
+    "urls_with_lastmod": 115,
+    "newest_lastmod": "2026-12-04",
+    "distinct_lastmod_dates": 4,
+    "note": ""
+  },
+  "subdomain_robots_txt": {},
+  "crawl": [
+    {
+      "url": "https://enhanceddentalclinic.com/",
+      "status": 200,
+      "text_chars": 7803,
+      "canonical": "https://enhanceddentalclinic.com/",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/dental-prices.html",
+      "status": 200,
+      "text_chars": 3501,
+      "canonical": "https://enhanceddentalclinic.com/dental-prices.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/veneers-vs-crowns.html",
+      "status": 200,
+      "text_chars": 4058,
+      "canonical": "https://enhanceddentalclinic.com/veneers-vs-crowns.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/veneers-vs-lumineers.html",
+      "status": 200,
+      "text_chars": 2656,
+      "canonical": "https://enhanceddentalclinic.com/veneers-vs-lumineers.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/clear-aligners-vs-braces.html",
+      "status": 200,
+      "text_chars": 3060,
+      "canonical": "https://enhanceddentalclinic.com/clear-aligners-vs-braces.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/korean-vs-swiss-implants.html",
+      "status": 200,
+      "text_chars": 3409,
+      "canonical": "https://enhanceddentalclinic.com/korean-vs-swiss-implants.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/root-canal-vs-extraction.html",
+      "status": 200,
+      "text_chars": 2947,
+      "canonical": "https://enhanceddentalclinic.com/root-canal-vs-extraction.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/implant-vs-bridge-vs-denture.html",
+      "status": 200,
+      "text_chars": 3284,
+      "canonical": "https://enhanceddentalclinic.com/implant-vs-bridge-vs-denture.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/fixed-vs-removable-hollywood-smile.html",
+      "status": 200,
+      "text_chars": 2850,
+      "canonical": "https://enhanceddentalclinic.com/fixed-vs-removable-hollywood-smile.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/en/veneers-vs-crowns.html",
+      "status": 200,
+      "text_chars": 4859,
+      "canonical": "https://enhanceddentalclinic.com/en/veneers-vs-crowns.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/en/veneers-vs-lumineers.html",
+      "status": 200,
+      "text_chars": 3061,
+      "canonical": "https://enhanceddentalclinic.com/en/veneers-vs-lumineers.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/en/clear-aligners-vs-braces.html",
+      "status": 200,
+      "text_chars": 3577,
+      "canonical": "https://enhanceddentalclinic.com/en/clear-aligners-vs-braces.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/en/korean-vs-swiss-implants.html",
+      "status": 200,
+      "text_chars": 4184,
+      "canonical": "https://enhanceddentalclinic.com/en/korean-vs-swiss-implants.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/en/root-canal-vs-extraction.html",
+      "status": 200,
+      "text_chars": 3643,
+      "canonical": "https://enhanceddentalclinic.com/en/root-canal-vs-extraction.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/en/implant-vs-bridge-vs-denture.html",
+      "status": 200,
+      "text_chars": 3935,
+      "canonical": "https://enhanceddentalclinic.com/en/implant-vs-bridge-vs-denture.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/en/fixed-vs-removable-hollywood-smile.html",
+      "status": 200,
+      "text_chars": 3417,
+      "canonical": "https://enhanceddentalclinic.com/en/fixed-vs-removable-hollywood-smile.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/en/",
+      "status": 200,
+      "text_chars": 9092,
+      "canonical": "https://enhanceddentalclinic.com/en/",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/book.html",
+      "status": 200,
+      "text_chars": 1838,
+      "canonical": "https://enhanceddentalclinic.com/book.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/gallery.html",
+      "status": 200,
+      "text_chars": 1233,
+      "canonical": "https://enhanceddentalclinic.com/gallery.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/doctors.html",
+      "status": 200,
+      "text_chars": 1519,
+      "canonical": "https://enhanceddentalclinic.com/doctors.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/veneers.html",
+      "status": 200,
+      "text_chars": 5701,
+      "canonical": "https://enhanceddentalclinic.com/veneers.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/treatments.html",
+      "status": 200,
+      "text_chars": 3390,
+      "canonical": "https://enhanceddentalclinic.com/treatments.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/orthodontics.html",
+      "status": 200,
+      "text_chars": 4127,
+      "canonical": "https://enhanceddentalclinic.com/orthodontics.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/veneers-cost.html",
+      "status": 200,
+      "text_chars": 3547,
+      "canonical": "https://enhanceddentalclinic.com/veneers-cost.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/broken-tooth.html",
+      "status": 200,
+      "text_chars": 3206,
+      "canonical": "https://enhanceddentalclinic.com/broken-tooth.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/scaling-cost.html",
+      "status": 200,
+      "text_chars": 3372,
+      "canonical": "https://enhanceddentalclinic.com/scaling-cost.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/dental-crowns.html",
+      "status": 200,
+      "text_chars": 5482,
+      "canonical": "https://enhanceddentalclinic.com/dental-crowns.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/gum-treatment.html",
+      "status": 200,
+      "text_chars": 4046,
+      "canonical": "https://enhanceddentalclinic.com/gum-treatment.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/bleeding-gums.html",
+      "status": 200,
+      "text_chars": 3996,
+      "canonical": "https://enhanceddentalclinic.com/bleeding-gums.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/kids-dentistry.html",
+      "status": 200,
+      "text_chars": 4770,
+      "canonical": "https://enhanceddentalclinic.com/kids-dentistry.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/clear-aligners.html",
+      "status": 200,
+      "text_chars": 5786,
+      "canonical": "https://enhanceddentalclinic.com/clear-aligners.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/teeth-whitening.html",
+      "status": 200,
+      "text_chars": 5567,
+      "canonical": "https://enhanceddentalclinic.com/teeth-whitening.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/dental-implants.html",
+      "status": 200,
+      "text_chars": 5502,
+      "canonical": "https://enhanceddentalclinic.com/dental-implants.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/hollywood-smile.html",
+      "status": 200,
+      "text_chars": 5676,
+      "canonical": "https://enhanceddentalclinic.com/hollywood-smile.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/root-canal-cost.html",
+      "status": 200,
+      "text_chars": 3229,
+      "canonical": "https://enhanceddentalclinic.com/root-canal-cost.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/cosmetic-fillings.html",
+      "status": 200,
+      "text_chars": 4480,
+      "canonical": "https://enhanceddentalclinic.com/cosmetic-fillings.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/how-often-scaling.html",
+      "status": 200,
+      "text_chars": 3102,
+      "canonical": "https://enhanceddentalclinic.com/how-often-scaling.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/tooth-sensitivity.html",
+      "status": 200,
+      "text_chars": 3231,
+      "canonical": "https://enhanceddentalclinic.com/tooth-sensitivity.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/replace-old-crown.html",
+      "status": 200,
+      "text_chars": 3094,
+      "canonical": "https://enhanceddentalclinic.com/replace-old-crown.html",
+      "noindex": false
+    },
+    {
+      "url": "https://enhanceddentalclinic.com/general-dentistry.html",
+      "status": 200,
+      "text_chars": 3203,
+      "canonical": "https://enhanceddentalclinic.com/general-dentistry.html",
+      "noindex": false
+    }
+  ],
+  "problems": [
+    "No prices found in the raw HTML of /dental-prices.html. If the page shows prices, they're in images or JavaScript, so AI can't quote them.",
+    "https://enhanceddentalclinic.com/ has a canonical pointing to a different page (https://enhanceddentalclinic.com/).",
+    "https://enhanceddentalclinic.com/dental-prices.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/dental-prices.html).",
+    "https://enhanceddentalclinic.com/veneers-vs-crowns.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/veneers-vs-crowns.html).",
+    "https://enhanceddentalclinic.com/veneers-vs-lumineers.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/veneers-vs-lumineers.html).",
+    "https://enhanceddentalclinic.com/clear-aligners-vs-braces.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/clear-aligners-vs-braces.html).",
+    "https://enhanceddentalclinic.com/korean-vs-swiss-implants.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/korean-vs-swiss-implants.html).",
+    "https://enhanceddentalclinic.com/root-canal-vs-extraction.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/root-canal-vs-extraction.html).",
+    "https://enhanceddentalclinic.com/implant-vs-bridge-vs-denture.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/implant-vs-bridge-vs-denture.html).",
+    "https://enhanceddentalclinic.com/fixed-vs-removable-hollywood-smile.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/fixed-vs-removable-hollywood-smile.html).",
+    "https://enhanceddentalclinic.com/en/veneers-vs-crowns.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/en/veneers-vs-crowns.html).",
+    "https://enhanceddentalclinic.com/en/veneers-vs-lumineers.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/en/veneers-vs-lumineers.html).",
+    "https://enhanceddentalclinic.com/en/clear-aligners-vs-braces.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/en/clear-aligners-vs-braces.html).",
+    "https://enhanceddentalclinic.com/en/korean-vs-swiss-implants.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/en/korean-vs-swiss-implants.html).",
+    "https://enhanceddentalclinic.com/en/root-canal-vs-extraction.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/en/root-canal-vs-extraction.html).",
+    "https://enhanceddentalclinic.com/en/implant-vs-bridge-vs-denture.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/en/implant-vs-bridge-vs-denture.html).",
+    "https://enhanceddentalclinic.com/en/fixed-vs-removable-hollywood-smile.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/en/fixed-vs-removable-hollywood-smile.html).",
+    "https://enhanceddentalclinic.com/en/ has a canonical pointing to a different page (https://enhanceddentalclinic.com/en/).",
+    "https://enhanceddentalclinic.com/book.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/book.html).",
+    "https://enhanceddentalclinic.com/gallery.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/gallery.html).",
+    "https://enhanceddentalclinic.com/doctors.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/doctors.html).",
+    "https://enhanceddentalclinic.com/veneers.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/veneers.html).",
+    "https://enhanceddentalclinic.com/treatments.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/treatments.html).",
+    "https://enhanceddentalclinic.com/orthodontics.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/orthodontics.html).",
+    "https://enhanceddentalclinic.com/veneers-cost.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/veneers-cost.html).",
+    "https://enhanceddentalclinic.com/broken-tooth.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/broken-tooth.html).",
+    "https://enhanceddentalclinic.com/scaling-cost.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/scaling-cost.html).",
+    "https://enhanceddentalclinic.com/dental-crowns.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/dental-crowns.html).",
+    "https://enhanceddentalclinic.com/gum-treatment.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/gum-treatment.html).",
+    "https://enhanceddentalclinic.com/bleeding-gums.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/bleeding-gums.html).",
+    "https://enhanceddentalclinic.com/kids-dentistry.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/kids-dentistry.html).",
+    "https://enhanceddentalclinic.com/clear-aligners.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/clear-aligners.html).",
+    "https://enhanceddentalclinic.com/teeth-whitening.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/teeth-whitening.html).",
+    "https://enhanceddentalclinic.com/dental-implants.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/dental-implants.html).",
+    "https://enhanceddentalclinic.com/hollywood-smile.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/hollywood-smile.html).",
+    "https://enhanceddentalclinic.com/root-canal-cost.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/root-canal-cost.html).",
+    "https://enhanceddentalclinic.com/cosmetic-fillings.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/cosmetic-fillings.html).",
+    "https://enhanceddentalclinic.com/how-often-scaling.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/how-often-scaling.html).",
+    "https://enhanceddentalclinic.com/tooth-sensitivity.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/tooth-sensitivity.html).",
+    "https://enhanceddentalclinic.com/replace-old-crown.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/replace-old-crown.html).",
+    "https://enhanceddentalclinic.com/general-dentistry.html has a canonical pointing to a different page (https://enhanceddentalclinic.com/general-dentistry.html)."
+  ],
+  "could_not_fetch": []
+}

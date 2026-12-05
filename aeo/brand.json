@@ -1,0 +1,146 @@
+{
+  "brand": "Enhanced Dental Clinic",
+  "aliases": [
+    "Enhanced Dental",
+    "Enhanced Clinic",
+    "إنهانسد",
+    "انهانسد",
+    "عيادة إنهانسد",
+    "enhancedclinic"
+  ],
+  "domain": "enhanceddentalclinic.com",
+  "sells": "dental clinic (general, cosmetic, implants, root canal, orthodontics, kids)",
+  "description": "Enhanced Dental Clinic is a dental clinic in Westgate Business Hub, 6th of October City, Giza, Egypt, with specialist dentists for implants, root canal, veneers, orthodontics and children's dentistry.",
+  "buyers": "adults and parents living in 6th of October, Sheikh Zayed and Hadayek October looking for a dentist",
+  "market": "EG",
+  "devtool": false,
+  "audiences": [
+    {
+      "title": "Patients in pain",
+      "blurb": "people with toothache, swelling or a broken tooth who need a dentist today"
+    },
+    {
+      "title": "Cosmetic patients",
+      "blurb": "adults comparing whitening, veneers and Hollywood smile prices"
+    },
+    {
+      "title": "Implant patients",
+      "blurb": "adults with missing teeth comparing implant types and prices"
+    },
+    {
+      "title": "Parents",
+      "blurb": "parents looking for a gentle children's dentist"
+    }
+  ],
+  "not_confused_with": [
+    {
+      "name": "Enhance Dental Care (Edinburgh)",
+      "terms": [
+        "Edinburgh",
+        "Drum Brae",
+        "Doctify"
+      ]
+    },
+    {
+      "name": "Enhanced Dental Care (Rehoboth Beach, Delaware)",
+      "terms": [
+        "Rehoboth",
+        "Delaware",
+        "WebMD"
+      ]
+    },
+    {
+      "name": "Enhanced Dentist (La Crescenta, California)",
+      "terms": [
+        "La Crescenta",
+        "California",
+        "Zocdoc"
+      ]
+    }
+  ],
+  "competitors": {
+    "Shiny White": {
+      "domain": "shinywhite.example",
+      "aliases": [
+        "Shiny White Dental",
+        "Shiny White Clinics",
+        "Shiny White Centers",
+        "شايني وايت",
+        "شايني وايت لطب الاسنان"
+      ]
+    },
+    "Whity": {
+      "domain": "whity.example",
+      "aliases": [
+        "Whity Cosmetic Dental Clinic",
+        "Whity Clinic",
+        "وايتي",
+        "عيادات وايتي"
+      ]
+    },
+    "Dentolashen": {
+      "domain": "dentolashen.example",
+      "aliases": [
+        "Dentolution",
+        "Dentalution",
+        "Dentolushen",
+        "دنتوليشن",
+        "دينتوليشن",
+        "دنتولوشن"
+      ]
+    },
+    "Ultra Dental Care & Esthetics": {
+      "domain": "ultra-dental.vercel.app",
+      "aliases": [
+        "Ultra Dental Care",
+        "Ultra Dental Care & Esthetic Center",
+        "Ultra Dental Care & Esthetic Dental Center"
+      ]
+    },
+    "Deluxe Dental Center": {
+      "domain": "deluxedental.example",
+      "aliases": [
+        "Deluxe Dental",
+        "Dr. Mahmoud Gamal El-Naggar",
+        "ديلوكس دينتال"
+      ]
+    },
+    "Damas Dental Clinics": {
+      "domain": "damasdental.example",
+      "aliases": [
+        "Damas Dental Clinic",
+        "Damas Dental",
+        "داماس",
+        "عيادات داماس"
+      ]
+    },
+    "Apple Dental Clinic": {
+      "domain": "appledental.example",
+      "aliases": [
+        "Apple Dental"
+      ]
+    },
+    "Smile Up Dental Clinic": {
+      "domain": "smileup.example",
+      "aliases": [
+        "Smile Up",
+        "سمايل اب"
+      ]
+    },
+    "Professors Dental Clinic": {
+      "domain": "professorsdentalclinic.com",
+      "aliases": [
+        "Professors Dental"
+      ]
+    },
+    "Dr. Mansour El-Sayad": {
+      "domain": "mansour.example",
+      "aliases": [
+        "Dr. Mansour El-Sayyad",
+        "Mansour El-Sayad",
+        "Mansour El-Sayyad"
+      ]
+    }
+  },
+  "_note": "Competitors named by the owner on 4 Dec 2026: Shiny White, Whity, Dentolashen. Websites not confirmed yet, so domains are placeholders (.example) and own-site citations for them are not counted until replaced. 'Dentolashen' spelling is unconfirmed: web searches found no clinic under Dentolashen/Dentolution/Dentalution, so the aliases are guesses. Shiny White and Whity show up in directories mainly at Nasr City/Maadi addresses; their October/Zayed branches still need confirming. Other clinics that web searches surfaced for 6th of October (Smile Up, Ultra Dental Care & Esthetics, Apple Dental, Dental Wellness, Mint Dental, Damas Dental) are not tracked; add any that AI answers recommend 2+ times. Added 4 Dec 2026 after the first Claude run: the 7 clinics Claude actually named most (Ultra, Deluxe, Damas, Apple, Smile Up, Professors, Dr. Mansour El-Sayad). The owner's three competitors were named in 0 of 29 Claude answers."
+}
