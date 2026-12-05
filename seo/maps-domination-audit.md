@@ -23,12 +23,12 @@
 | Website | https://enhanceddentalclinic.com/ | ✅ (UTM removed at your request) | — | — | ✅ done |
 | Appointment link | /book.html | ✅ | — | — | — |
 | Hours | Sat–Thu 14:00–22:00, Fri closed | ✅ matches site | — | — | — |
-| **Special hours** | only June 2025 entries | ❌ nothing for upcoming holidays | send me 7 Jan, 25 Jan, Ramadan/Eid 2027 hours → I set them | **High** | ⏳ you |
+| Special hours | only June 2025 entries | owner decision (5 Dec): don't set holiday hours | — | — | closed |
 | Description | bilingual, specialists, hours, emergency line (~700 chars) | ✅ strong | keep | — | — |
 | Services | 21 services, AR + EN, specialist + price where published; Snap-on and the "Dental clinic" group removed | ✅ | — | — | ✅ done 5 Dec |
 | Products | none | ℹ️ optional; not needed for a clinic | skip | Low | — |
 | Attributes | parking, wheelchair seating, cards, kids, emergency, cosmetic, appointment/WhatsApp/social links | ✅ | — | — | — |
-| **Logo** | **none set** | ❌ | upload the square logo as LOGO (the file is on the site: /assets/img/logo-square.png) | **High** | ready, needs your OK |
+| **Logo** | uploaded 5 Dec (owner approved) | ✅ | — | — | ✅ done 5 Dec |
 | **Cover photo** | March 2025 | ⚠️ old | new cover: best current photo of reception or treatment room | High | needs a photo/OK |
 | Photos | 251 items; only 1 EXTERIOR, 1 INTERIOR, 0 TEAMS, 0 AT_WORK categorised; 9 real photos added 5 Dec | ⚠️ thin in the categories Google shows patients first | photo plan, §I | High | partly done |
 | Videos | ~60 older videos (2025–2026) | ✅ | keep adding short real clips | Medium | ongoing |
@@ -93,8 +93,8 @@ Google Maps position, Google review counts, categories, photo counts and website
 
 ## D. GBP optimisation plan (ranked)
 1. **Review pace + treatment mentions** (Critical): reception QR + same-evening WhatsApp to every patient; ask patients of every specialist (veneers and ortho have 0 reviews).
-2. **Logo + new cover photo** (High): ready to upload on your OK.
-3. **Special hours for holidays** (High): needs your dates.
+2. **Logo** ✅ done 5 Dec. **New cover photo** (High): needs a current photo.
+3. (Holiday hours: owner chose not to set them.)
 4. **Weekly posts** (High): 8-topic calendar ready; automation needs your OK, or you approve each post.
 5. **Photos into the right categories** (High): team, at work, exterior/entrance, interior (§I).
 6. **"Located in Westgate Mall"** (Medium): Google support.
@@ -163,7 +163,7 @@ Specs: JPG/PNG, at least 720×720 (aim for 1080–2000 px on the long side), sha
 - Baseline scan this week, then monthly on the 1st (same grid, same keywords).
 - Report per keyword: average rank, % of points in the top 3, % in the top 10, weak zones, competitors in the top 3 at each point. Those competitor names fill in §B with verified data.
 
-**Free stop-gap:** on the 1st of each month, reception searches the 10 keywords from 3 fixed spots (clinic, Hosary, Zayed entrance) in incognito and screenshots the top 5. It's not a grid, but it's real.
+**Owner decision (5 Dec): the free method.** Full instructions in `seo/monthly-maps-check.md`. On the 1st of each month, reception searches the 10 keywords from 3 fixed spots (clinic, Hosary, Zayed entrance) in incognito and screenshots the top 5. It's not a grid, but it's real.
 
 ## L. Conversion tracking
 Already live: GA4 `click_whatsapp`, `click_call`, `click_book`, `generate_lead` (key events) + Meta Pixel `Contact`. Last 28 days: 16 leads (12 WhatsApp, 4 call) from 231 sessions (≈7%).
@@ -173,12 +173,11 @@ Gaps: (1) booked appointments aren't linked to source → reception asks "how di
 ## M. 90-day roadmap
 | Week | Action | Owner | Priority | Status |
 |---|---|---|---|---|
-| 1 | Publish pending site updates (301 reviews, ContactPoint) | Me (your OK) | High | ready |
-| 1 | Logo + cover photo on profile | Me (your OK + cover photo) | High | ready |
-| 1 | Review routine live (QR + WhatsApp, all specialists) | Clinic | Critical | ⏳ |
+| 1 | Publish pending site updates (301 reviews, ContactPoint) | Me | High | ✅ published 5 Dec |
+| 1 | Logo on profile ✅; cover photo | Me (cover needs a photo) | High | logo done |
+| 1 | Review routine (QR + WhatsApp, all specialists) | Clinic | Critical | ✅ in place (owner); watch the monthly pace |
 | 1 | Request indexing (10 URLs) | You | High | ⏳ |
-| 1 | Holiday special hours | Me after your dates | High | ⏳ |
-| 1–2 | Geo-grid baseline (tool) or manual 3-point baseline | You (tool sign-up) / reception | High | ⏳ |
+| 1–2 | Manual 3-spot baseline (free method chosen) | Reception | High | ⏳ first check 1 Jan |
 | 2 | Photo shoot: exterior route, interior, team, portraits | Clinic | High | ⏳ |
 | 2–3 | Dentist profile pages | Me after facts + photos | High | ⏳ |
 | 2–4 | MisrConnect + WhatClinic fix; Vezeeta decision | Clinic | High | ⏳ |
@@ -193,5 +192,5 @@ Gaps: (1) booked appointments aren't linked to source → reception asks "how di
 
 ## N. Completed vs outstanding
 **Completed and verified:** everything in the `seo/phase2-plan.md` change log (site pages, photos, schema, QA gate, Google profile services/photos/website link, review replies restored).
-**Completed today, not yet live:** ContactPoint schema; review count 301 (waiting for "publish").
+**Completed and published 5 Dec:** ContactPoint schema; review count 301; logo on the Google profile.
 **Recommendations only (not done):** everything marked ⏳ above.
