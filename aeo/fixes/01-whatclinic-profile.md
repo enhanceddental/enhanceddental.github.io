@@ -70,7 +70,7 @@ You **can't copy Google reviews into WhatClinic as WhatClinic reviews**. Reviews
 | Dental implant, implant only | 6,000 Egyptian / 11,000 Korean / 13,000 Swiss |
 | Zirconia crown on implant (German) | 6,500 |
 | Veneers | 5,000 per tooth |
-| Teeth whitening (in-clinic) | after a quick check |
+| Teeth whitening (in-clinic) | from 3,000 |
 | Braces / clear aligners | depends on the case |
 | Extractions, wisdom teeth, gum treatment, children's dentistry, emergency care | after examination |
 
