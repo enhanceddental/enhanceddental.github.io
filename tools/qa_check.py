@@ -4,9 +4,12 @@
 Exit code 1 (deploy stops) on errors that would hurt search or users:
   missing <title>, H1 count != 1, missing/non-self canonical, invalid JSON-LD,
   hreflang pointing at a missing page, sitemap URL without a file, indexable page
-  missing from the sitemap, duplicate titles, broken internal links.
+  missing from the sitemap, sitemap URL without the page's hreflang alternates,
+  internal links to index.html instead of the canonical "/" or "/en/",
+  duplicate titles, broken internal links, missing images/assets (e.g. a stock
+  photo whose download failed: better to keep the previous deploy live).
 Warnings (printed, deploy continues): long titles/descriptions, images without
-alt/size, missing assets (some stock images are downloaded during the build).
+alt/size.
 Usage: python3 tools/qa_check.py public"""
 import collections, html, json, os, re, sys
 
@@ -88,7 +91,9 @@ for p in pages:
             errors["broken internal link"].append("%s -> %s" % (p, h))
     for src in re.findall(r'(?:src|srcset)="([^" ]+)', s):
         if not src.startswith(("http", "data:")) and not os.path.exists(os.path.join(root, resolve(p, src))):
-            warnings["missing asset"].append("%s -> %s" % (p, src))
+            errors["missing asset"].append("%s -> %s" % (p, src))
+    for h in re.findall(r'href="((?:\.\./)*(?:en/)?index\.html)[#"]', s):
+        errors["link to index.html (use the canonical / or /en/)"].append("%s -> %s" % (p, h))
 
 for t, ps in titles.items():
     if t and len(ps) > 1:
@@ -96,6 +101,14 @@ for t, ps in titles.items():
 for u in sm_urls:
     if url_to_file(u) not in existing:
         errors["sitemap URL without a file"].append(u)
+for blk in re.findall(r"<url>(.*?)</url>", sm, re.S):
+    loc = re.search(r"<loc>([^<]+)</loc>", blk).group(1)
+    f = os.path.join(root, url_to_file(loc))
+    if os.path.isfile(f):
+        page_alts = set((l, h) for l, h in re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', open(f, encoding="utf-8").read()) if l != "x-default")
+        sm_alts = set(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', blk))
+        if page_alts != sm_alts:
+            errors["sitemap hreflang differs from page"].append(loc)
 
 print("QA: %d pages, %d sitemap URLs" % (len(pages), len(sm_urls)))
 for label, bucket in (("WARNING", warnings), ("ERROR", errors)):

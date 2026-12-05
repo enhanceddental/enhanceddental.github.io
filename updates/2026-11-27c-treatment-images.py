@@ -10,12 +10,16 @@ import urllib.request
 STOCK = {'dental-implant-model.jpg': 'photo-1593022356769-11f762e25ed9', 'braces-brackets-smile.jpg': 'photo-1656514894252-fb336a3ad6a6', 'clear-aligner-fitting.jpg': 'photo-1777793636393-a0fec488f3fb', 'root-canal-tooth-model.jpg': 'photo-1777793389944-f7165259a05c', 'wisdom-teeth-xray.jpg': 'photo-1777445374290-eedda5be8e5b', 'teeth-scaling-cleaning.jpg': 'photo-1606811971618-4486d14f3f99', 'emergency-toothache-cold-compress.jpg': 'photo-1602932213623-cc17e9541bb4'}
 for name, pid in STOCK.items():
     if (dst / name).exists(): continue
-    try:
-        req = urllib.request.Request("https://images.unsplash.com/%s?w=800&h=1000&fit=crop&crop=entropy&fm=jpg&q=76" % pid, headers={"User-Agent": "Mozilla/5.0"})
-        data = urllib.request.urlopen(req, timeout=60).read()
-        if data[:3] == b"\xff\xd8\xff" and len(data) > 20000: (dst / name).write_bytes(data)
-    except Exception as e:
-        print("download failed", name, e)
+    import time
+    for attempt in range(4):  # retried: a failed download would ship broken images on 14 pages
+        try:
+            req = urllib.request.Request("https://images.unsplash.com/%s?w=800&h=1000&fit=crop&crop=entropy&fm=jpg&q=76" % pid, headers={"User-Agent": "Mozilla/5.0"})
+            data = urllib.request.urlopen(req, timeout=60).read()
+            if data[:3] == b"\xff\xd8\xff" and len(data) > 20000:
+                (dst / name).write_bytes(data); break
+        except Exception as e:
+            print("download failed", name, "attempt", attempt + 1, e)
+        time.sleep(2 * (attempt + 1))
 RULES = json.loads('[["tx-implants", "Dental Implants", "dental-implant-model", "Dental implant model: titanium implant post with a crown between natural teeth", "Illustrative stock photo"], ["tx-implants", "زراعة الأسنان", "dental-implant-model", "مجسم زراعة أسنان: زرعة تيتانيوم عليها طربوش بين أسنان طبيعية", "صورة توضيحية"], ["tx-root-canal", "Root Canal Treatment", "root-canal-tooth-model", "Tooth cross-section model showing decay reaching the pulp and root canals", "Illustrative stock photo"], ["tx-root-canal", "حشو العصب", "root-canal-tooth-model", "مجسم مقطع سنة بيوضح تسوس واصل للعصب وقنوات الجذور", "صورة توضيحية"], ["tx-scaling", "Scaling & Polishing", "teeth-scaling-cleaning", "Teeth being cleaned with a dental mirror and scaler", "Illustrative stock photo"], ["tx-scaling", "تنظيف الجير", "teeth-scaling-cleaning", "تنظيف الأسنان بمراية وأداة إزالة الجير", "صورة توضيحية"], ["tx-extractions", "Extractions & Wisdom Teeth", "wisdom-teeth-xray", "Panoramic dental X-ray showing the wisdom teeth", "Illustrative stock photo"], ["tx-extractions", "خلع الأسنان وضروس العقل", "wisdom-teeth-xray", "أشعة بانوراما للأسنان بتوضح ضروس العقل", "صورة توضيحية"], ["tx-kids", "Children\'s Dentistry", "kids-dentist-dr-fatma-hesham", "Dr. Fatma Hesham, pediatric dentist, with two young patients at Enhanced Dental Clinic", "Dr. Fatma Hesham with two of our young patients"], ["tx-kids", "أسنان الأطفال", "kids-dentist-dr-fatma-hesham", "د. فاطمة هشام، طبيبة أسنان الأطفال، مع طفلتين في عيادة إنهانسد", "د. فاطمة هشام مع اتنين من مرضانا الصغيرين"], ["clinic-treatment", "Orthodontics (Braces)", "braces-brackets-smile", "Close-up of teeth with metal braces: brackets and archwire", "Illustrative stock photo"], ["clinic-treatment", "تقويم الأسنان", "braces-brackets-smile", "أسنان عليها تقويم معدني: براكتس وسلك", "صورة توضيحية"], ["clinic-treatment", "Emergency Dental Care", "emergency-toothache-cold-compress", "Person holding a cold compress to the cheek for toothache", "Illustrative stock photo"], ["clinic-treatment", "طوارئ الأسنان", "emergency-toothache-cold-compress", "شخص حاطط كمادة باردة على خده من ألم الضرس", "صورة توضيحية"], ["clinic-lounge", "Clear Aligners & Invisalign", "clear-aligner-fitting", "Patient fitting a clear aligner onto the upper teeth", "Illustrative stock photo"], ["clinic-lounge", "التقويم الشفاف وإنفزلاين", "clear-aligner-fitting", "مريضة بتركّب تقويم شفاف على الأسنان العلوية", "صورة توضيحية"]]')
 def esc(s): return html.escape(s, quote=True)
 n = 0

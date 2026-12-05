@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Keep sitemap <lastmod> dates honest (run by deploy.yml after the patch scripts).
+
+The patch scripts change pages without touching their <lastmod>, so dates drift
+(e.g. pages edited on 5 Dec still said 1 Dec). Google only trusts lastmod when it
+is consistently accurate, and it drives recrawl speed after the domain move.
+
+For each sitemap URL, the built page is compared with the page that is live now:
+  - different (or new)  -> lastmod = today (Cairo date)
+  - identical           -> keep the live sitemap's lastmod for that URL
+Lastmod never moves backwards. If the live site can't be reached the sitemap is
+left exactly as built. Never fails the deploy.
+Usage: python3 tools/sitemap_lastmod.py public"""
+import concurrent.futures, datetime, os, re, sys, urllib.request
+from zoneinfo import ZoneInfo
+
+root = sys.argv[1] if len(sys.argv) > 1 else "public"
+BASE = "https://enhanceddentalclinic.com/"
+LIVE = os.environ.get("LIVE_BASE", BASE)  # override only for local testing
+UA = {"User-Agent": "enhanced-deploy-lastmod/1.0"}
+
+
+def get(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+            return r.read()
+    except Exception:
+        return None
+
+
+def local_file(u):
+    rel = u.replace(BASE, "")
+    return os.path.join(root, rel + "index.html" if rel == "" or rel.endswith("/") else rel)
+
+
+try:
+    path = os.path.join(root, "sitemap.xml")
+    sm = open(path, encoding="utf-8").read()
+    live_sm = get(LIVE + "sitemap.xml")
+    if not live_sm:
+        print("lastmod: live sitemap unreachable, sitemap left as built"); sys.exit(0)
+    live_dates = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", live_sm.decode("utf-8", "replace")))
+    urls = re.findall(r"<loc>([^<]+)</loc>", sm)
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        live = dict(zip(urls, ex.map(lambda u: get(u.replace(BASE, LIVE, 1)), urls)))
+    today = datetime.datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat()
+    changed = kept = 0
+
+    def fix(m):
+        global changed, kept
+        loc, built_date = m.group(1), m.group(2)
+        try:
+            same = live.get(loc) is not None and open(local_file(loc), "rb").read() == live[loc]
+        except OSError:
+            return m.group(0)
+        if same:
+            d = max(live_dates.get(loc, built_date), built_date)
+            kept += 1
+        else:
+            d = today; changed += 1
+        return "<loc>%s</loc><lastmod>%s</lastmod>" % (loc, d)
+
+    sm2 = re.sub(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", fix, sm)
+    open(path, "w", encoding="utf-8").write(sm2)
+    print("lastmod: %d changed pages dated %s, %d unchanged kept" % (changed, today, kept))
+except SystemExit:
+    raise
+except Exception as e:
+    print("lastmod: skipped (%s)" % e)
