@@ -52,6 +52,12 @@ jobs:
         uses: actions/deploy-pages@v4
       # Tell Bing (and other IndexNow engines) the pages changed. Bing feeds
       # ChatGPT search and Copilot. Never fails the deploy.
+      - name: Check old address redirects
+        continue-on-error: true
+        run: |
+          for u in https://enhanceddental.github.io/ https://enhanceddental.github.io/root-canal-cost.html; do
+            curl -s -o /dev/null -w "$u -> %{http_code} %{redirect_url}\n" "$u"
+          done
       - name: Ping IndexNow
         continue-on-error: true
         run: |
