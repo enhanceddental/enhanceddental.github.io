@@ -124,6 +124,8 @@ If you want, I can set this up as a monthly scheduled task that runs automatical
 | 5 Dec | Pre-deploy QA gate | `tools/qa_check.py`, `.github/workflows/deploy.yml` | passes on the current build; negative test catches a bad canonical and a double H1 |
 | 5 Dec | New pages linked into the site: treatments hub section + ItemList schema, footer "Patient reviews" on every page, clinic schema (bridges, dentures, wisdom tooth removal, Dr. Salah El Din), Dr. Salah El Din on doctors page | `updates/zzzzzzzzzz-2026-12-05d-hub-links.py` | full build, QA gate passed, idempotent, hub EN desktop + doctors AR mobile render |
 | 5 Dec | Google profile (via Windsor, owner-approved): 9 photos uploaded; services list rebuilt (Snap on smile and the Dental clinic group removed, whitening price, bridges + dentures added); website link tagged with UTM | Google Business Profile | Google stored all changes; edits pending Google's review |
+| 5 Dec | Price in the title of implant, veneers and whitening cost pages; "بكام؟ / How much?" first FAQ (visible + schema) on implant and veneers cost pages, AR + EN | `updates/zzzzzzzzzz-2026-12-05e-price-faq-titles.py` | full build, QA gate passed, idempotent, all titles ≤ 65 chars |
+| 5 Dec | Google profile website link back to plain https://enhanceddentalclinic.com/ (owner request) | Google Business Profile | stored by Google |
 | 5 Dec | `llms.txt` completer always runs last | `updates/zzzzzzzzzzzz-zz-llms-complete.py` | new pages listed |
 
 Backups: every change is a git commit on `claude/zen-wright-cvl3bh` and `main`; any change can be undone with one revert.
