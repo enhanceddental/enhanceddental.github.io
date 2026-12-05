@@ -37,6 +37,10 @@ jobs:
                   s = im.copy(); s.thumbnail((800, 1067)); s.save(f[:-4] + "-800.webp", "WEBP", quality=76, method=6)
           print("webp done")
           PY
+      # Sitemap lastmod = today only for pages that differ from the live site.
+      # Never fails the deploy. See tools/sitemap_lastmod.py.
+      - name: Update sitemap lastmod
+        run: python3 tools/sitemap_lastmod.py public
       # Quality gate: stops the deploy on broken links, canonicals, hreflang,
       # sitemap, titles, H1s or structured data. See tools/qa_check.py.
       - name: Validate site
