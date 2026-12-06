@@ -7,6 +7,10 @@ is consistently accurate, and it drives recrawl speed after the domain move.
 
 For each sitemap URL, the built page is compared with the page that is live now:
   - different (or new)  -> lastmod = today (Cairo date)
+    "Different" means the page's own content changed: <title>, meta description,
+    canonical and the <main> element. Sitewide header/footer/tracking edits do NOT
+    count, otherwise every URL gets today's date and Google stops trusting lastmod
+    (seen 6 Dec 2026: all 129 URLs dated the same day).
   - identical           -> keep the live sitemap's lastmod for that URL
 Lastmod never moves backwards. If the live site can't be reached the sitemap is
 left exactly as built. Never fails the deploy.
@@ -26,6 +30,20 @@ def get(url):
             return r.read()
     except Exception:
         return None
+
+
+def content_key(b):
+    """Page-specific content only: title, description, canonical, <main>."""
+    if b is None:
+        return None
+    t = b.decode("utf-8", "replace")
+    parts = [re.search(r"<title>(.*?)</title>", t, re.S),
+             re.search(r'<meta name="description" content="([^"]*)"', t),
+             re.search(r'<link rel="canonical" href="([^"]*)"', t),
+             re.search(r"<main\b.*?</main>", t, re.S)]
+    if parts[3] is None:  # no <main>: fall back to the whole document
+        return re.sub(r"\s+", " ", t)
+    return "\n".join(re.sub(r"\s+", " ", m.group(0)) for m in parts if m)
 
 
 def local_file(u):
@@ -50,7 +68,7 @@ try:
         global changed, kept
         loc, built_date = m.group(1), m.group(2)
         try:
-            same = live.get(loc) is not None and open(local_file(loc), "rb").read() == live[loc]
+            same = live.get(loc) is not None and content_key(open(local_file(loc), "rb").read()) == content_key(live[loc])
         except OSError:
             return m.group(0)
         if same:
