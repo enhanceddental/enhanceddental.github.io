@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Google review count on the site = 301 (owner, 5 Dec 2026; matches the profile: 301 reviews, 5.0).
+"""Google review count on the site = 302 (owner, 6 Dec 2026; matches the profile: 302 reviews, 5.0).
 Replaces "300" / "300+" / "more than 300" wherever it states the clinic's review count, AR + EN,
 in pages and llms.txt. Leaves the generic example in the "how to choose a dentist" guide
 ("4.8 from 300 reviews tells you more than 5.0 from 10") untouched. Idempotent.
@@ -7,7 +7,7 @@ To update later: change COUNT and redeploy."""
 import os, re, sys
 
 root = sys.argv[1] if len(sys.argv) > 1 else "public"
-COUNT = "301"
+COUNT = "302"
 
 RULES = [
     # numbers in the hero / badges
