@@ -3,7 +3,7 @@ gold label inside the H1 with the clinic name and area, so the main heading
 says what and where. Uses the site's existing .eyebrow style. Idempotent."""
 import sys, pathlib
 root = pathlib.Path(sys.argv[1])
-LBL = '<span class="eyebrow" style="display:flex;margin:0 0 18px">{}</span>'
+LBL = '<span class="eyebrow" style="display:flex;margin:0 0 18px">{}</span> '
 edits = {
     "index.html": ('<h1 class="display h1 enter d1">ابتسامتك…',
                    '<h1 class="display h1 enter d1">' + LBL.format("عيادة إنهانسد لطب الأسنان · 6 أكتوبر") + 'ابتسامتك…'),
