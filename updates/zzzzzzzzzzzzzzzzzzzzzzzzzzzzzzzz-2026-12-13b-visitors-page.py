@@ -14,7 +14,7 @@ PHONE = '<a href="tel:+201033522085" style="color:var(--gold)"><span class="ltr"
 
 EN = dict(
     title="Dental Care for Visitors to Egypt | Enhanced, 6th of October",
-    desc="Visiting Egypt and need a dentist? Enhanced in 6th of October, Giza sees visitors in English. What fits a short stay, emergencies, and prices in EGP.",
+    desc="Visiting Egypt and need a dentist? Enhanced in 6th of October, Giza sees visitors in English, same prices as locals. What fits a short stay, emergencies.",
     h1="Dental Care for Visitors to Egypt",
     crumb="Visitors to Egypt",
     alt="Dental care for visitors to Egypt at Enhanced Dental Clinic, 6th of October",
@@ -44,7 +44,7 @@ EN = dict(
 <p>Our emergency line is open 24/7 by phone or WhatsApp on {PHONE}. During opening hours (Saturday to Thursday, 2 PM to 10 PM) we see you at the nearest available slot; outside those hours a dentist arranges to open the clinic for you. <a href="emergency-dental-care.html">Emergency dental care</a>.</p>
 <p>Go to a hospital emergency department straight away if swelling is spreading to the eye, neck or under the jaw, you have a high fever, you have difficulty breathing, swallowing or opening your mouth, or you have had a blow to the face.</p>
 <h2>Prices</h2>
-<p>Prices are in Egyptian pounds and published in English on our <a href="dental-prices.html">dental prices page</a>. You get a written price for your case after the examination, before anything starts.</p>
+<p>Visitors pay the same prices as Egyptian patients. Prices are listed in Egyptian pounds on our <a href="dental-prices.html">dental prices page</a>, and you can pay by card or in cash in Egyptian pounds, US dollars or euros. You get a written price for your case after the examination, before anything starts.</p>
 <h2>Finding us</h2>
 <ul>
 <li><strong>Address:</strong> Westgate Business Hub, 2nd floor, clinic 317, 1st District, 6th of October City, Giza. Open <a href="contact.html">Google Maps directions</a> from where you are staying for the real drive time.</li>
@@ -57,7 +57,8 @@ EN = dict(
         ("Can I finish dental treatment during a short trip?", "Often, yes. A check-up, scaling, in-clinic whitening, most fillings and extractions, many root canals and composite veneers usually take one visit. E.max veneers, crowns and bridges usually need more than one visit, and implants need a few months of healing before the final crown."),
         ("Where is the clinic?", "Westgate Business Hub, 2nd floor, clinic 317, 1st District, 6th of October City, Giza, on the west side of Greater Cairo next to Sheikh Zayed. Use Google Maps directions from your hotel for the drive time."),
         ("What if I have a dental emergency at night?", "Call or WhatsApp our 24/7 emergency line on 010 33522085. Outside opening hours a dentist arranges to open the clinic for you. For spreading swelling, high fever or trouble breathing or swallowing, go to a hospital emergency department."),
-        ("Are prices in Egyptian pounds?", "Yes. All prices are in Egyptian pounds and published in English on our dental prices page. You get a written price for your case after the examination."),
+        ("Do visitors pay more than Egyptian patients?", "No. Visitors pay the same prices as Egyptian patients. All prices are published in English on our dental prices page, and you get a written price for your case after the examination."),
+        ("Can I pay in dollars or euros?", "Yes. You can pay by card, or in cash in Egyptian pounds, US dollars or euros. Prices are listed in Egyptian pounds."),
     ],
     read=[("english-speaking-dentist-6th-of-october.html", "English-speaking dentist in 6th of October"), ("dental-prices.html", "Dental prices"), ("emergency-dental-care.html", "Emergency dental care"), ("dentist-sheikh-zayed.html", "Dentist near Sheikh Zayed")],
     updated=f"Last updated: {DATE_EN}",
@@ -95,7 +96,7 @@ AR = dict(
 <p>خط الطوارئ شغال 24 ساعة بالتليفون أو الواتساب على {PHONE}. في مواعيد العيادة (السبت للخميس من 2 الضهر لـ 10 بالليل) بنشوفك في أقرب ميعاد، وبعد المواعيد الدكتور بيرتب يفتح العيادة علشانك. <a href="emergency-dental-care.html">طوارئ الأسنان</a>.</p>
 <p>روح طوارئ المستشفى فورًا لو الورم بيمتد للعين أو الرقبة أو تحت الفك، أو عندك حرارة عالية، أو صعوبة في التنفس أو البلع أو فتح البق، أو اتخبطت في وشك.</p>
 <h2>الأسعار</h2>
-<p>الأسعار بالجنيه المصري ومنشورة على <a href="dental-prices.html">صفحة أسعار الأسنان</a>. بتاخد سعر مكتوب لحالتك بعد الكشف، قبل أي علاج.</p>
+<p>الزوار بيدفعوا نفس أسعار المرضى المصريين. الأسعار مكتوبة بالجنيه المصري على <a href="dental-prices.html">صفحة أسعار الأسنان</a>، وتقدر تدفع بالكارت أو كاش بالجنيه أو الدولار أو اليورو. بتاخد سعر مكتوب لحالتك بعد الكشف، قبل أي علاج.</p>
 <h2>إزاي توصلنا</h2>
 <ul>
 <li><strong>العنوان:</strong> ويست جيت بيزنس هب، الدور التاني، عيادة 317، الحي الأول، 6 أكتوبر، الجيزة. افتح <a href="contact.html">الاتجاهات على جوجل ماب</a> من مكان إقامتك علشان تعرف وقت المشوار الحقيقي.</li>
@@ -108,7 +109,8 @@ AR = dict(
         ("ينفع أخلص علاج الأسنان في إجازة قصيرة؟", "غالبًا أيوه. الكشف وتنضيف الجير والتبييض في العيادة وأغلب الحشو والخلع، وحشو العصب في حالات كتير، والفينير الكومبوزيت، بيخلصوا غالبًا في زيارة واحدة. فينير الإي ماكس والطرابيش والكباري محتاجين غالبًا أكتر من زيارة، والزراعة محتاجة كام شهر التئام قبل التركيبة النهائية."),
         ("العيادة فين؟", "ويست جيت بيزنس هب، الدور التاني، عيادة 317، الحي الأول، 6 أكتوبر، الجيزة، جنب الشيخ زايد. افتح الاتجاهات على جوجل ماب من مكان إقامتك."),
         ("لو حصلت طوارئ بالليل أعمل إيه؟", "كلم أو ابعت واتساب لخط الطوارئ 24 ساعة على 010 33522085. بعد مواعيد العيادة الدكتور بيرتب يفتح العيادة. لو الورم بيمتد أو عندك حرارة عالية أو صعوبة في التنفس أو البلع، روح طوارئ المستشفى."),
-        ("الأسعار بالجنيه المصري؟", "أيوه. كل الأسعار بالجنيه المصري ومنشورة على صفحة أسعار الأسنان، وبتاخد سعر مكتوب لحالتك بعد الكشف."),
+        ("الزوار بيدفعوا أكتر من المصريين؟", "لأ. الزوار بيدفعوا نفس أسعار المرضى المصريين. كل الأسعار منشورة على صفحة أسعار الأسنان، وبتاخد سعر مكتوب لحالتك بعد الكشف."),
+        ("ينفع أدفع بالدولار أو اليورو؟", "أيوه. تقدر تدفع بالكارت، أو كاش بالجنيه المصري أو الدولار أو اليورو، والأسعار مكتوبة بالجنيه."),
     ],
     read=[("english-speaking-dentist-6th-of-october.html", "دكتور أسنان بيتكلم إنجليزي في 6 أكتوبر"), ("dental-prices.html", "أسعار الأسنان"), ("emergency-dental-care.html", "طوارئ الأسنان"), ("dentist-sheikh-zayed.html", "دكتور أسنان لسكان الشيخ زايد")],
     updated=f"آخر تحديث: {DATE_AR}",
@@ -232,4 +234,40 @@ for p, old, new in (
     if old in s:
         s = s.replace("<title>%s</title>" % old, "<title>%s</title>" % new).replace('content="%s"' % old, 'content="%s"' % new)
         open(fp, "w", encoding="utf-8").write(s)
+
+# 13 Dec (his answers): same prices for visitors; card, USD and EUR accepted
+FAQ_PRICES = {
+    "en/dental-prices.html": [("Do visitors from abroad pay different prices?", "No. Visitors pay the same prices as Egyptian patients."),
+                              ("Can I pay in dollars or euros?", "Yes. You can pay by card, or in cash in Egyptian pounds, US dollars or euros. Prices are listed in Egyptian pounds.")],
+    "dental-prices.html": [("الزوار من بره مصر بيدفعوا أسعار مختلفة؟", "لأ. الزوار بيدفعوا نفس أسعار المرضى المصريين."),
+                           ("ينفع أدفع بالدولار أو اليورو؟", "أيوه. تقدر تدفع بالكارت، أو كاش بالجنيه المصري أو الدولار أو اليورو، والأسعار مكتوبة بالجنيه.")],
+}
+for p, qa in FAQ_PRICES.items():
+    fp = os.path.join(root, p)
+    s = open(fp, encoding="utf-8").read()
+    if qa[1][0] in s:
+        continue
+    add = "".join("<details><summary>%s</summary><p>%s</p></details>" % (esc(q), esc(a)) for q, a in qa)
+    i = s.find('<div class="faq">')
+    if i < 0:
+        print("faq not found in", p); continue
+    i += len('<div class="faq">')
+    s = s[:i] + add + s[i:]
+    for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+        try:
+            j = json.loads(blk)
+        except ValueError:
+            continue
+        if j.get("@type") == "FAQPage":
+            j["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa] + j["mainEntity"]
+            s = s.replace(blk, json.dumps(j, ensure_ascii=False), 1)
+    open(fp, "w", encoding="utf-8").write(s)
+for d, _, fs in os.walk(root):
+    for f in fs:
+        if f.endswith(".html"):
+            fp = os.path.join(d, f)
+            s = open(fp, encoding="utf-8").read()
+            n = re.sub(r'"currenciesAccepted": *"EGP"', '"currenciesAccepted": "EGP, USD, EUR", "paymentAccepted": "Cash, Credit Card, Debit Card"', s)
+            if n != s:
+                open(fp, "w", encoding="utf-8").write(n)
 print("visitors page done")
