@@ -1,5 +1,6 @@
-"""Four new before and after cases for the smile gallery (AR + EN). Dr. Ahmed confirmed on 23 Dec
-2026 that every patient gave written consent. case-20 is a front view of the case-4 patient.
+"""Five new before and after cases for the smile gallery (AR + EN). Dr. Ahmed confirmed on 23 Dec
+2026 that every patient gave written consent. case-20 is a front view of the case-4 patient;
+case-21 starts from the teeth as the patient presented, as Dr. Ahmed confirmed.
 Captions describe only what the photo shows. Idempotent."""
 import sys, html, pathlib
 
@@ -9,6 +10,7 @@ CASES = [
     ("case-18", "Worn and discoloured front teeth, before and after", "أسنان أمامية متآكلة ومتغيرة اللون، قبل وبعد", "ahmed"),
     ("case-19", "A brighter tooth shade, before and after", "درجة لون أفتح للأسنان، قبل وبعد", "ahmed"),
     ("case-20", "Veneers smile design, front view", "تصميم ابتسامة بالفينير، منظر أمامي", "shada"),
+    ("case-21", "Rebuilding damaged front teeth: starting point and final result", "إعادة بناء أسنان أمامية متضررة: نقطة البداية والنتيجة النهائية", "shada"),
 ]
 DR = {"ahmed": ("Dr. Ahmed Nasser", "د. أحمد ناصر"), "shada": ("Dr. Shada Gamal", "د. شذى جمال")}
 done = 0
