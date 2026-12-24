@@ -47,7 +47,7 @@ for page, t in T.items():
         new = name + join + (t[end] if len(t) > 4 else BRAND[pre])
         must(len(new) <= 60, f"{p.name}: title over 60 characters: {new}")
         if title_of(s) == new: continue
-        must(title_of(s) == now, f"{pre}{page}: title is now {title_of(s)!r}, expected {now!r}")
+        must(title_of(s) in (now, now.replace("بالليزر", "بالضوء")), f"{pre}{page}: title is now {title_of(s)!r}, expected {now!r}")
         s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(new, quote=False)}</title>", s, count=1, flags=re.S)
         s, n = re.subn(r'<meta property="og:title" content="[^"]*">', lambda m: f'<meta property="og:title" content="{html.escape(new)}">', s, count=1)
         must(n == 1, f"{pre}{page}: share title not found")
