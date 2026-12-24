@@ -8,7 +8,7 @@ TPL = "root-canal-retreatment"
 GOLD = 'style="color:var(--gold)"'
 TEL = f'<a href="tel:+201033522085" {GOLD}><span class="ltr">010 33522085</span></a>'
 CSS = {  # the site keeps these styles inside each page that uses them
- "price-table": "<style>.table-wrap{overflow-x:auto;margin:18px 0}.price-table{width:100%;border-collapse:collapse}.price-table th,.price-table td{padding:12px 14px;border-bottom:1px solid rgba(201,169,110,.25);text-align:start}.price-table th{color:var(--gold);font-weight:500}#instalments+p+.table-wrap :is(th,td){padding:12px 3px}</style>",
+ "price-table": "<style>.table-wrap{overflow-x:auto;margin:18px 0}.price-table{width:100%;border-collapse:collapse}.price-table th,.price-table td{padding:12px 14px;border-bottom:1px solid rgba(201,169,110,.25);text-align:start}.price-table th{color:var(--gold);font-weight:500}</style>",
  "aeo-facts": "<style>.aeo-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:18px 0 8px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.aeo-facts dt{font:400 11px/1.4 var(--f-body-lat);letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}[dir=rtl] .aeo-facts dt{font:400 13px/1.4 var(--f-body-ar);letter-spacing:0}.aeo-facts dd{margin:6px 0 0;color:var(--cream)}@media(max-width:720px){.aeo-facts{grid-template-columns:1fr}}</style>",
 }
 UI = {
@@ -82,6 +82,8 @@ class Release:
         s = self.sub1(r"<aside.*?</aside>", re.sub(r'\?text=[^"]*', "?text=" + urllib.parse.quote(u["wa"] + e["h1"], safe=""), aside[0]), s, "aside")
         for cls, css in CSS.items():
             if f'class="{cls}"' in s and f".{cls}{{" not in s: s = s.replace("</head>", css + "</head>", 1)
+        if 'id="instalments"' in s and "#instalments+p" not in s:  # five columns have to fit a phone
+            s = s.replace("</head>", "<style>#instalments+p+.table-wrap :is(th,td){padding:12px 3px}</style></head>", 1)
         self.write(f"{pre}{slug}.html", s)
 
     def register(self, slug, llms_after, llms):
