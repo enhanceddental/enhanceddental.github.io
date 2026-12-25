@@ -1,7 +1,7 @@
 """DRAFT, not approved for publishing. City names back in the titles of the treatment pages, in a restrained form:
 the treatment, "in 6th of October" once, then the clinic or the doctor. No Sheikh Zayed, no "near", no prices, no repeated words.
-Guides, price pages, visitor pages, the homepage and every on-page heading stay as they are. The whitening title also drops "laser":
-the owner says the clinic uses UV light. Idempotent; stops the build if a title changed since this was written."""
+Guides, price pages, visitor pages, the homepage and every on-page heading stay as they are. The Arabic whitening title keeps
+"laser", as the owner asked. Idempotent; stops the build if a title changed since this was written."""
 import sys, re, pathlib, html
 
 root = pathlib.Path(sys.argv[1])
@@ -9,7 +9,7 @@ AR, EN = " في 6 أكتوبر | ", " in 6th of October | "
 BRAND = {"": "إنهانسد", "en/": "Enhanced Dental"}
 # page: (Arabic now, Arabic treatment name, English now, English treatment name[, Arabic ending, English ending])
 T = {
- "teeth-whitening": ("تبييض الأسنان بالليزر | د. أحمد ناصر – إنهانسد", "تبييض الأسنان", "Teeth Whitening | Dr. Ahmed Nasser", "Teeth Whitening"),
+ "teeth-whitening": ("تبييض الأسنان بالليزر | د. أحمد ناصر – إنهانسد", "تبييض الأسنان بالليزر", "Teeth Whitening | Dr. Ahmed Nasser", "Teeth Whitening"),
  "veneers": ("فينير الأسنان من 2,500 جنيه | إيماكس وكومبوزيت", "فينير الأسنان", "Veneers | Enhanced Dental Clinic", "Veneers"),
  "hollywood-smile": ("ابتسامة هوليود | إنهانسد", "ابتسامة هوليود", "Hollywood Smile | Enhanced Dental Clinic", "Hollywood Smile"),
  "cosmetic-dentistry": ("تجميل الأسنان | إنهانسد", "تجميل الأسنان", "Cosmetic Dentistry | Enhanced Dental Clinic", "Cosmetic Dentistry"),
@@ -47,7 +47,7 @@ for page, t in T.items():
         new = name + join + (t[end] if len(t) > 4 else BRAND[pre])
         must(len(new) <= 60, f"{p.name}: title over 60 characters: {new}")
         if title_of(s) == new: continue
-        must(title_of(s) in (now, now.replace("بالليزر", "بالضوء")), f"{pre}{page}: title is now {title_of(s)!r}, expected {now!r}")
+        must(title_of(s) == now, f"{pre}{page}: title is now {title_of(s)!r}, expected {now!r}")
         s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{html.escape(new, quote=False)}</title>", s, count=1, flags=re.S)
         s, n = re.subn(r'<meta property="og:title" content="[^"]*">', lambda m: f'<meta property="og:title" content="{html.escape(new)}">', s, count=1)
         must(n == 1, f"{pre}{page}: share title not found")
