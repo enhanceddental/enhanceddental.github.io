@@ -1,7 +1,6 @@
 """26 Dec 2026 (tourists channel, "Improve our presence for gulf patients"): Gulf currencies on existing price lists.
-1. Arabic price list: approximate prices in Saudi riyal, UAE dirham, Kuwaiti dinar and Qatari riyal, with links to the
-   Gulf questions page and the six Gulf country pages.
-2. English price list: the same Gulf table under the pounds, euros and dollars table, linking to the Gulf questions page.
+1. Arabic and English price lists: no Gulf table (the owner wants Gulf prices on their own pages), only one line linking to
+   the currency table on the Gulf questions page.
 3. Arabic Hollywood smile page: one line with the 10-tooth totals in Gulf currencies and a link to the Gulf page
    (Kuwaiti and Emirati searches for Hollywood smile land on this page).
 No new pages, no title or description changes. Rates and rounding are the ones the Gulf country pages use
@@ -80,18 +79,12 @@ for p in ["dental-treatment-egypt-gulf-faq.html", "en/dental-treatment-egypt-gul
 COUNTRIES = [("dental-treatment-egypt-saudi-arabia", "السعودية"), ("dental-treatment-egypt-uae", "الإمارات"), ("dental-treatment-egypt-kuwait", "الكويت"),
              ("dental-treatment-egypt-qatar", "قطر"), ("dental-treatment-egypt-bahrain", "البحرين"), ("dental-treatment-egypt-oman", "عُمان")]
 
-# 1. Arabic price list
-ar_links = "، ".join(f'<a href="{p}.html" {GOLD}>{n}</a>' for p, n in COUNTRIES)
+# 1-2. Price lists (AR/EN): Gulf prices stay on the Gulf pages, not on the main price list (Dr. Ahmed, 26 Dec 2026 23:48 Cairo).
+# Only one short line pointing to the Gulf page's currency table.
 insert_before("dental-prices.html", '<h2 id="examples">',
-    '<h2 id="gulf-currencies">لو جاي من الخليج: الأسعار التقريبية بعملتك</h2>' + table(True)
-    + '<p class="muted" style="font-size:.9em">أرقام تقريبية بأسعار صرف البنك المركزي المصري في 22 ديسمبر 2026. بتدفع السعر بالجنيه المصري، فالمقابل بعملتك بيتغير مع سعر الصرف. ومش شامل الطيران والإقامة.</p>'
-    + f'<p>عدد الرحلات والزيارات لكل علاج في <a href="dental-treatment-egypt-gulf-faq.html" {GOLD}>أسئلة القادمين من الخليج</a>، وصفحة لكل بلد: {ar_links}.</p>')
-
-# 2. English price list (under the pounds, euros and dollars table)
+    f'<p>جاي من الخليج؟ <a href="dental-treatment-egypt-gulf-faq.html#currency" {GOLD}>الأسعار بالريال والدرهم والدينار</a>.</p>')
 insert_before("en/dental-prices.html", '<h2 id="examples">',
-    '<h2 id="gulf-currencies">For patients from the Gulf: riyals, dirhams and dinars</h2>' + table(False)
-    + '<p class="muted" style="font-size:.9em">Approximate, using Central Bank of Egypt rates from 22 December 2026. You pay the Egyptian-pound price, so the amount in your currency moves with the exchange rate. Flights and your stay are not included.</p>'
-    + f'<p>Trips and visits for each treatment: <a href="dental-treatment-egypt-gulf-faq.html" {GOLD}>questions from Gulf patients</a>.</p>')
+    f'<p>Travelling from the Gulf? <a href="dental-treatment-egypt-gulf-faq.html#currency" {GOLD}>Prices in riyals, dirhams and dinars</a>.</p>')
 
 # 3. Arabic Hollywood smile page: one line under the price table note
 s = read("hollywood-smile.html")
