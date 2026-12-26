@@ -15,7 +15,7 @@ SERVICES = {
     "dental-implants": ("زراعة الأسنان", "Dental Implants", ["mahmoud-atef"], ["Dental Implants"]),
     "full-mouth-dental-implants": ("زراعة الأسنان بالكامل", "Full-Mouth Dental Implants", ["mahmoud-atef", "shada-gamal"], []),
     "root-canal-treatment": ("حشو العصب وعلاج الجذور", "Root Canal Treatment", ["momen-gabr"], ["Root Canal Treatment"]),
-    "root-canal-retreatment": ("إعادة حشو العصب", "Root Canal Retreatment", ["momen-gabr"], []),
+    "root-canal-retreatment": ("إعادة حشو العصب", "Root Canal Retreatment", ["momen-gabr"], ["Root Canal Retreatment"]),
     "teeth-whitening": ("تبييض الأسنان", "Teeth Whitening", ["ahmed-nasser"], ["Teeth Whitening"]),
     "cosmetic-fillings": ("الحشوات التجميلية", "Cosmetic Fillings", ["ahmed-nasser"], ["Cosmetic Fillings"]),
     "veneers": ("الفينير", "Veneers", ["shada-gamal"], ["Veneers & Smile Design"]),
