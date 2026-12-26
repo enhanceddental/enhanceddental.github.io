@@ -1,6 +1,6 @@
 """26 Dec 2026, asked by the owner: German (/de/) and Spanish (/es/) versions of the core pages.
-Arabic stays the default (x-default) and English the second language; German and Spanish are small
-links in the footer and phone menu. Text lives in updates/lang-pages/{de,es}.py. Prices there must be
+Arabic stays the default (x-default) and English the second language. The small language menu in the
+header and the Chinese pages come from the language-menu-chinese script, which runs last. Text lives in updates/lang-pages/{de,es}.py. Prices there must be
 changed together with the Arabic and English price pages.
 Analytics loads on these pages only after consent and the Meta pixel is not used. No before/after photos.
 Idempotent; stops the build on a missing anchor."""
@@ -160,6 +160,9 @@ def build(l):
                 if p.get("facts"): body += (f'<h2>{U["glance"]}</h2>' if key != "contact" else f'<h2>{U["contact"]}</h2>') + '<dl class="aeo-facts">' + "".join(f"<div><dt>{a}</dt><dd>{T(b)}</dd></div>" for a, b in p["facts"]) + "</dl>"
                 body += "".join(block(b) for b in p["body"])
                 if p["faq"]: body += f'<h2>{U["faq_h"]}</h2>' + faq(p)
+                if key in ("visit", "contact"):  # address for a taxi or ride-app driver
+                    dh, dp = {"de": ("Für Ihren Fahrer", "Zeigen Sie diese Adresse auf Ihrem Handy:"), "es": ("Para su conductor", "Muéstrele esta dirección en el móvil:")}[l]
+                    body += f'<div class="ml-driver"><h3>{dh}</h3><p>{dp}</p><p class="ar" lang="ar" dir="rtl">ويست جيت بيزنس هب (Westgate Business Hub)، الدور الثاني، عيادة 317، الحي الأول، مدينة 6 أكتوبر، الجيزة<br><span dir="ltr">010 33522085</span></p></div>'
                 if key in TX or key == "visit": body += f'<p class="note">{U["note"]}</p>'
                 if p["nxt"]: body += f'<h2>{U["next_h"]}</h2><ul>' + "".join(f'<li><a href="{href(k)}">{P[k]["crumb"]}</a></li>' for k in p["nxt"]) + "</ul>"
                 body += f'<p class="muted" style="margin-top:28px"><time datetime="{DAY}">{U["updated"]}</time></p>'
@@ -251,7 +254,7 @@ SIZE = {"clinic-reception": (1400, 1049), "clinic-treatment": (1400, 1050), "cli
         "dental-implant-model": (800, 1000), "root-canal-tooth-model": (800, 1000), "tx-root-canal": (1000, 1250)}
 for l in LANGS: build(l)
 
-# ---- Arabic and English pages: hreflang on the matching pages, small language links everywhere
+# ---- Arabic and English pages: hreflang on the matching pages
 FILE2KEY = {v: k for k, v in PAIR.items()}
 for f in sorted(list(root.glob("*.html")) + list((root / "en").glob("*.html"))):
     s = o = f.read_text(encoding="utf-8")
@@ -260,12 +263,6 @@ for f in sorted(list(root.glob("*.html")) + list((root / "en").glob("*.html"))):
     if key and 'hreflang="de" href="https' not in s:
         x = re.search(r'<link rel="alternate" hreflang="x-default"[^>]*>', s); must(x, f"{f}: x-default missing")
         s = s[:x.start()] + "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{path(l, key)}">\n' for l in LANGS) + s[x.start():]
-    if 'class="more-langs"' not in s:
-        ls = [(l, LANGNAME[l], "/" + path(l, key or "home")) for l in LANGS]
-        s, n = re.subn(r'(<div class="legal">.*?)(</div>)', lambda k: k[1] + '<span class="more-langs">' + " · ".join(f'<a href="{h}" hreflang="{l}" lang="{l}">{t}</a>' for l, t, h in ls) + "</span>" + k[2], s, count=1, flags=re.S)
-        must(n == 1, f"{f}: footer not found")
-        mob = re.search(r'<a class="small"[^>]*>[^<]*</a>', s)
-        if mob: s = s[:mob.start()] + '<div style="display:flex;gap:26px">' + mob[0] + "".join(f'<a class="small" href="{h}" hreflang="{l}" lang="{l}">{t}</a>' for l, t, h in ls) + "</div>" + s[mob.end():]
     if s != o: write(f, s)
 
 # ---- sitemap
