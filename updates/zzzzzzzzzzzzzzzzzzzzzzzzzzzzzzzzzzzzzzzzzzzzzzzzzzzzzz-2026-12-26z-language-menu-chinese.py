@@ -1,6 +1,6 @@
 """26 Dec 2026, owner: "Main stays Arabic and English then small drop down to choose German Spanish Chinese".
 1. The language picker in the header of every page. Later the same day the owner asked for "the language picker first English then other languages",
-   "elite and professional", with Russian and Hindi added: one picker now holds every language and replaces the separate Arabic and English links.
+   "elite and professional", with Russian and Hindi added, then "Arabic is primary", "English secondary", and small flags and initials in a smaller menu: one picker now holds every language and replaces the separate Arabic and English links.
 2. /zh/: five pages in Simplified Chinese (home, treatments, whitening, prices, visit). The text is in updates/lang-pages/zh.py.
 3. hreflang and sitemap entries between the Chinese pages and their Arabic, English, German and Spanish versions, and llms.txt.
 German and Spanish pages come from the german-spanish script. This script must run after every script that creates pages.
@@ -15,8 +15,8 @@ root = pathlib.Path(sys.argv[1]); SRC = pathlib.Path(__file__).resolve().parent 
 SITE, DAY, WA = "https://enhanceddentalclinic.com", "2026-12-26", "201033522085"
 MAPS = "https://maps.google.com/?cid=12606563790575655761"
 FILES = dict(home="", treatments="treatments.html", whitening="teeth-whitening.html", prices="dental-prices.html", visit="dental-care-for-visitors-to-egypt.html")
-# the picker, in the order the owner asked for on 26 Dec: English first, then the other languages
-MENU = (("en", "en", "EN", "English"), ("ar", "ar", "AR", "العربية"), ("de", "de", "DE", "Deutsch"), ("es", "es", "ES", "Español"), ("ru", "ru", "RU", "Русский"), ("zh", "zh-Hans", "ZH", "中文"), ("hi", "hi", "HI", "हिन्दी"))
+# the picker order, owner, 26 Dec: "Arabic is primary", "English secondary", then the others (this replaced an earlier "first English")
+MENU = (("ar", "ar", "AR", "العربية"), ("en", "en", "EN", "English"), ("de", "de", "DE", "Deutsch"), ("es", "es", "ES", "Español"), ("ru", "ru", "RU", "Русский"), ("zh", "zh-Hans", "ZH", "中文"), ("hi", "hi", "HI", "हिन्दी"))
 RATE = {"EUR": 58, "USD": 54, "CNY": 8.06}
 esc = html.escape
 
@@ -46,29 +46,30 @@ svg = lambda pat, what: (re.search(pat, en_home, re.S) or must(False, what + " i
 WA_SVG = svg(r'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">.*?</svg>', "WhatsApp")
 TEL_SVG = svg(r'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4">.*?</svg>', "phone")
 ARROW = '<span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>'
-GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'
 
 # ---------- style and script, once ----------
 CSS = """
 /* languages 2026-12-26 */
 .lang-more{position:relative;flex:none}
-.lang-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;height:46px;padding:0 4px;color:#D9CBB9;font:400 14px/1 "Jost","IBM Plex Sans Arabic",sans-serif;letter-spacing:.04em;white-space:nowrap;transition:color .3s}
+.lang-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;height:46px;padding:0 4px;color:#D9CBB9;font:400 13px/1 "Jost","IBM Plex Sans Arabic",sans-serif;letter-spacing:.04em;white-space:nowrap;transition:color .3s}
 .lang-more summary::-webkit-details-marker{display:none}
-.lang-more summary:after{content:"";width:6px;height:6px;border:solid var(--gold);border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);transition:transform .35s var(--ease)}
-.lang-more[open] summary:after{transform:translateY(2px) rotate(225deg)}
-.lang-more summary svg{width:19px;height:19px;color:var(--gold)}
+.lang-more summary:after{content:"";width:5px;height:5px;border:solid var(--gold);border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);transition:transform .35s var(--ease)}
+.lang-more[open] summary:after{transform:translateY(1px) rotate(225deg)}
 .lang-more summary:hover,.lang-more[open] summary{color:var(--gold-hi)}
-.lang-more ul{position:absolute;top:calc(100% + 14px);inset-inline-end:0;width:264px;margin:0;padding:10px 0;list-style:none;background:#0E0B09;border:1px solid var(--line);border-top:1px solid var(--gold);box-shadow:0 34px 70px -22px #000;z-index:60;animation:lang-in .35s var(--ease)}
-@keyframes lang-in{from{opacity:0;transform:translateY(-8px)}}
+.lang-more .c{font-size:11px;letter-spacing:.1em}
+.lang-more .f{flex:none;width:16px;height:16px;border-radius:50%;background:center/cover no-repeat;filter:saturate(.82);box-shadow:0 0 0 1px rgba(213,181,131,.45)}
+@FLAGS@
+.lang-more ul{position:absolute;top:calc(100% + 12px);inset-inline-end:0;width:206px;margin:0;padding:6px 0;list-style:none;background:#0E0B09;border:1px solid rgba(213,181,131,.2);border-top-color:var(--gold);box-shadow:0 28px 60px -20px #000;z-index:60;animation:lang-in .3s var(--ease)}
+@keyframes lang-in{from{opacity:0;transform:translateY(-6px)}}
 .lang-more li{margin:0;padding:0}
-.lang-more li a{display:flex;align-items:center;gap:18px;min-height:48px;padding:0 22px;color:var(--cream);font:400 17px/1.3 "Jost","Jost Cyrillic","IBM Plex Sans Arabic","PingFang SC","Microsoft YaHei","Noto Sans SC","Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari",sans-serif!important;letter-spacing:0!important;text-transform:none!important;transition:background .25s,color .25s}
-.lang-more li a:before{content:attr(data-code);flex:0 0 24px;font:400 11px/1 "Jost",sans-serif;letter-spacing:.14em;color:var(--faint);transition:color .25s}
+.lang-more li a{position:relative;display:flex;align-items:center;gap:12px;min-height:42px;padding:0 18px;color:var(--cream);font:400 15px/1.3 "Jost","Jost Cyrillic","IBM Plex Sans Arabic","PingFang SC","Microsoft YaHei","Noto Sans SC","Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari",sans-serif!important;letter-spacing:0!important;text-transform:none!important;transition:background .25s,color .25s}
+.lang-more li a:after{content:attr(data-code);margin-inline-start:auto;font:400 9px/1 "Jost",sans-serif;letter-spacing:.12em;color:var(--faint)}
 .lang-more li a:hover,.lang-more li a:focus-visible{background:rgba(213,181,131,.09);color:var(--gold-hi)}
-.lang-more li a:hover:before,.lang-more li a[aria-current]:before{color:var(--gold)}
-.lang-more li a[aria-current]{color:var(--gold)}
-.lang-more li a[aria-current]:after{content:"";margin-inline-start:auto;width:6px;height:11px;border:solid var(--gold);border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.lang-more li a[aria-current],.lang-more li a[aria-current]:after{color:var(--gold)}
+.lang-more li a[aria-current]:before{content:"";position:absolute;inset-inline-start:0;top:11px;bottom:11px;width:2px;background:var(--gold)}
 .lang-more a:focus-visible,.lang-more summary:focus-visible{outline:1px solid var(--gold);outline-offset:-1px}
-@media (max-width:420px){.lang-more summary .n{display:none}.lang-more ul{inset-inline-end:-58px;width:min(264px,calc(100vw - 40px))}}
+@media (max-width:1100px){.lang-more ul{width:176px;top:calc(100% + 6px);padding:4px 0}.lang-more li a{min-height:40px;padding:0 14px;gap:10px;font-size:14px!important}.lang-more .f{width:14px;height:14px}.lang-more li a:after{font-size:8.5px}}
+@media (max-width:420px){.lang-more summary .n{display:none}.lang-more ul{inset-inline-end:-6px}}
 .head-cta:not(:has(.menu-btn)) .lang-more ul{inset-inline-end:0}
 @media (min-width:421px){.lang-more summary .c{display:none}}
 @media (prefers-reduced-motion:reduce){.lang-more ul{animation:none}}
@@ -138,6 +139,16 @@ JS = """
   });
 })();
 """
+# small round flags (24x24 drawings), Egypt's for Arabic because the clinic is in Egypt
+FLAGS = dict(
+    EN='<path fill="#1d2f5e" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l24 24M24 0L0 24"/><path stroke="#b9202f" stroke-width="2" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="8" d="M12 0v24M0 12h24"/><path stroke="#b9202f" stroke-width="4.6" d="M12 0v24M0 12h24"/>',
+    AR='<path fill="#b9202f" d="M0 0h24v8H0z"/><path fill="#fff" d="M0 8h24v8H0z"/><path fill="#111" d="M0 16h24v8H0z"/><path fill="#c39a3d" d="M12 9l1 1.2 2.6-.6-.8 4.2-1.8.2.6 1.2h-3.2l.6-1.2-1.8-.2-.8-4.2 2.6.6z"/>',
+    DE='<path fill="#111" d="M0 0h24v8H0z"/><path fill="#c1272d" d="M0 8h24v8H0z"/><path fill="#e8b83a" d="M0 16h24v8H0z"/>',
+    ES='<path fill="#b9202f" d="M0 0h24v24H0z"/><path fill="#e8b83a" d="M0 6h24v12H0z"/><path fill="#a34a24" d="M6 9h4v4.5a2 2 0 0 1-4 0z"/>',
+    RU='<path fill="#fff" d="M0 0h24v8H0z"/><path fill="#274b9c" d="M0 8h24v8H0z"/><path fill="#c1272d" d="M0 16h24v8H0z"/>',
+    ZH='<path fill="#c1272d" d="M0 0h24v24H0z"/><path fill="#f0c944" d="M9 5.5l1.6 4.4 4.7.2-3.7 2.9 1.3 4.5L9 14.900l-3.900 2.600 1.300-4.500-3.700-2.900 4.700-.2z"/><circle fill="#f0c944" cx="17" cy="6.500" r="1.100"/><circle fill="#f0c944" cx="19" cy="10" r="1.100"/><circle fill="#f0c944" cx="19" cy="14" r="1.100"/><circle fill="#f0c944" cx="17" cy="17.500" r="1.100"/>',
+    HI='<path fill="#e8913a" d="M0 0h24v8H0z"/><path fill="#fff" d="M0 8h24v8H0z"/><path fill="#1f7a3d" d="M0 16h24v8H0z"/><circle cx="12" cy="12" r="2.700" fill="none" stroke="#1d2f7a" stroke-width="1"/><circle cx="12" cy="12" r=".8" fill="#1d2f7a"/>')
+CSS = CSS.replace("@FLAGS@", "\n".join(f'.lang-more .f-{k}{{background-image:url("data:image/svg+xml,' + quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">{v}</svg>', safe=" =/:'") + '")}' for k, v in FLAGS.items()))
 for path, add in (("assets/css/site.css", CSS), ("assets/js/site.js", JS)):
     s = read(path)
     if "languages 2026-12-26" not in s: write(path, s.rstrip("\n") + "\n" + add)
@@ -162,13 +173,13 @@ def targets(s):
 
 def link(t, current):
     h, hl, code, n = t
-    return f'<a href="{h}" lang="{hl}" hreflang="{hl}" data-code="{code}"' + (' aria-current="true"' if hl == current else "") + f">{n}</a>"
+    return f'<a href="{h}" lang="{hl}" hreflang="{hl}" data-code="{code}"' + (' aria-current="true"' if hl == current else "") + f'><span class="f f-{code}" aria-hidden="true"></span>{n}</a>'
 
 
 def menu(s, current):
     label = {"ar": "اختيار اللغة", "de": "Sprache wählen", "es": "Elegir idioma", "ru": "Выбрать язык", "hi": "भाषा चुनें", "zh-Hans": "选择语言"}.get(current, "Choose language")
     ts = targets(s); code, name = next((t[2], t[3]) for t in ts if t[1] == current)
-    return (f'<details class="lang-more"><summary aria-label="{label}: {name}">{GLOBE}<span class="n">{name}</span><span class="c">{code}</span></summary><ul>'
+    return (f'<details class="lang-more"><summary aria-label="{label}: {name}"><span class="f f-{code}" aria-hidden="true"></span><span class="n">{name}</span><span class="c">{code}</span></summary><ul>'
             + "".join(f"<li>{link(t, current)}</li>" for t in ts) + "</ul></details>")
 
 
@@ -355,7 +366,7 @@ def build(L):
 <div><a class="brand" href="{url("home")}"><img src="/assets/img/logo-cream.png" alt="Enhanced Dental Clinic" width="214" height="56" loading="lazy"></a><p class="foot-tag">{U["tag"]}</p></div>
 <div><h2 class="fh">{U["f_pages"]}</h2><ul>{"".join(f'<li><a href="{url(n)}">{L["nav"][n]}</a></li>' for n in FILES)}</ul></div>
 <div><h2 class="fh">{U["f_contact"]}</h2><ul><li>{L["visit"]["addr"]}</li><li>{U["hours"]}</li><li>{tel}</li><li>{wa(msg, "WhatsApp", "", False)} · <a href="https://www.instagram.com/enhancedclinic/" target="_blank" rel="noopener">Instagram</a></li><li><a href="{MAPS}" target="_blank" rel="noopener">{U["maps"]}</a></li></ul></div>
-<div><h2 class="fh">{U["f_lang"]}</h2><ul>{"".join(f'<li><a href="{h}" lang="{hl}" hreflang="{hl}">{n}</a></li>' for h, hl, n in sorted(langs, key=lambda x: x[1] != "en"))}</ul></div>
+<div><h2 class="fh">{U["f_lang"]}</h2><ul>{"".join(f'<li><a href="{h}" lang="{hl}" hreflang="{hl}">{n}</a></li>' for h, hl, n in langs)}</ul></div>
 </div><div class="legal"><span>© <span data-year>2026</span> Enhanced Dental Clinic. {U["rights"]}</span><span><a href="/privacy.html">{U["privacy"]}</a> · <button type="button" class="ml-cookies">{U["cookies"]}</button></span></div></div></footer>
 <nav class="actionbar" aria-label="{U["quick"]}">{wa(msg, "WhatsApp", "")}<a href="tel:+{WA}">{TEL_SVG}{U["call"]}</a></nav>
 <div class="ml-consent" role="region" aria-label="{U["cookies"]}" hidden><p>{U["consent"]}</p><div><button type="button" data-c="no">{U["no"]}</button><button type="button" data-c="yes">{U["yes"]}</button></div></div>

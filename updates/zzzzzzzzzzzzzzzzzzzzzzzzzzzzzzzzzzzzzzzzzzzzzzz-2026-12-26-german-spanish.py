@@ -184,11 +184,11 @@ def build(l):
 
         if p.get("noindex"):
             robots = '<meta name="robots" content="noindex, follow">\n'; alt = ""
-            sw = [("en", "EN", "/en/"), ("ar", "عربي", "/")]
+            sw = [("ar", "عربي", "/"), ("en", "EN", "/en/")]
         else:
             robots = ""; a = alts(key)
             alt = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{y}">\n' for x, y in a) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{a[0][1]}">\n'
-            sw = [("en", "EN", "/" + pair(key, "en")), ("ar", "عربي", "/" + pair(key, "ar"))]
+            sw = [("ar", "عربي", "/" + pair(key, "ar")), ("en", "EN", "/" + pair(key, "en"))]
         cur = {"implants": "treatments", "veneers": "treatments", "crowns": "treatments", "whitening": "treatments", "rootcanal": "treatments"}.get(key, key)
         nav = lambda: "".join(f'<a href="{href(k)}"' + (' aria-current="page"' if k == cur else "") + f">{t}</a>" for k, t in U["nav"])
         lang2 = "".join(f'<a class="lang" href="{h}" hreflang="{x}" lang="{x}">{t}</a>' for x, t, h in sw[:2])
