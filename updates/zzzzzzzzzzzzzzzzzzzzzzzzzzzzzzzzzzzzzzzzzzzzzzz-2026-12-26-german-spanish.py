@@ -113,8 +113,9 @@ def build(l):
         return (f'<picture><source type="image/webp" srcset="../assets/img/{n}-480.webp 480w, ../assets/img/{n}.webp {w}w" sizes="(max-width: 860px) 90vw, 33vw">'
                 f'<img src="../assets/img/{n}.jpg" alt="{attr(alt)}" loading="lazy" decoding="async" width="{w}" height="{h}"></picture>')
     def wa(key):
-        q = ENQ[key]
-        t = f"Hello, I am writing from your {'German' if l == 'de' else 'Spanish'} website" + (f" about {q}" if q else "") + ". My travel dates are: "
+        q = P[key]["crumb"] if ENQ[key] else ""
+        t = (("Hallo, ich schreibe über Ihre deutsche Website. " + (f"Es geht um: {q}. " if q else "") + "Meine Reisedaten: ") if l == "de" else
+             ("Hola, les escribo desde su web en español. " + (f"Me interesa: {q}. " if q else "") + "Fechas de mi viaje: "))
         return WA + urllib.parse.quote(t)
     def btn(key): return f'<a class="btn btn-gold" href="{wa(key)}" target="_blank" rel="noopener">{WA_SVG}{U["cta"]}</a>'
     TEL = '<a href="tel:+201033522085" style="color:var(--gold)">+20 10 33522085</a>'
@@ -282,7 +283,7 @@ if f"{SITE}de/" not in s:
 # ---- llms.txt
 p = root / "llms.txt"; s = p.read_text(encoding="utf-8")
 if "## Deutsch / Español" not in s:
-    s = s.rstrip("\n") + "\n\n## Deutsch / Español\n\nCore pages are also published in German and Spanish for visitors. The clinic treats and replies in Arabic and English.\n\n"
+    s = s.rstrip("\n") + "\n\n## Deutsch / Español\n\nCore pages are also published in German and Spanish for visitors. The clinic replies on WhatsApp in German and Spanish too; in the clinic the team speaks Arabic and English.\n\n"
     for l, m in LANGS.items():
         s += f"- {LANGNAME[l]}: " + " · ".join(f"{re.sub('<[^>]+>', '', q.get('crumb', 'Enhanced Dental Clinic'))}: {SITE}{path(l, q['key'])}" for q in m.PAGES if not q.get("noindex")) + "\n"
     write(p, s)
@@ -293,7 +294,7 @@ if "<!--visitor-plan-->" not in s:
     G = 'style="color:var(--gold)"'
     a = "<h2>Before you travel</h2>"; must(s.count(a) == 1, "visitor page: travel heading")
     s = s.replace(a, f'''<!--visitor-plan--><h2>How many trips to plan</h2>
-<ul><li><strong>One trip</strong> covers a check-up, scaling, in-clinic whitening, fillings and most composite veneers.</li><li><strong>One trip with several visits</strong> is usual for E.max veneers (2 to 3 visits) and crowns (usually two). Ask us how many days to allow before you book flights.</li><li><strong>Two trips</strong> are usual for <a href="dental-implants-egypt-international-patients.html" {G}>dental implants</a>: the final crown usually follows 3 to 6 months after the implant is placed.</li></ul>
+<ul><li><strong>One trip</strong> covers a check-up, scaling, in-clinic whitening, fillings and most composite veneers.</li><li><strong>One trip with several visits</strong> is usual for E.max veneers (2 to 3 visits) and crowns (usually two). Ideally, allow 10 days to 2 weeks.</li><li><strong>Two trips</strong> are usual for <a href="dental-implants-egypt-international-patients.html" {G}>dental implants</a>: the final crown usually follows 3 to 6 months after the implant is placed.</li></ul>
 <h2>Getting here</h2>
 <ul><li><strong>Nearest airport:</strong> Sphinx International Airport (SPX), about 16 km from the clinic in a straight line. Cairo International Airport (CAI) is about 46 km away.</li><li><strong>Visa:</strong> check your own government's entry rules for Egypt before you book.</li></ul>
 ''' + a)
@@ -304,7 +305,6 @@ if "<!--visitor-plan-->" not in s:
     a = "<h2>Finding us</h2>"; must(s.count(a) == 1, "visitor page: finding us heading")
     s = s.replace(a, '''<h2>Before you fly home</h2>
 <ul><li>Ask for copies of your X-rays.</li><li>Ask for the materials used in writing, and for implants the system and size, so your dentist at home can follow up.</li><li>Ask how to look after your treatment, and which symptoms mean you should see a dentist straight away.</li></ul>
-<p>If something feels wrong at home, message us on WhatsApp and describe it. Some problems need a dentist near you to see you in person.</p>
 ''' + a)
     s = s.replace("a specialist for your treatment", "a named dentist for your treatment")
     s, n = re.subn(r"Last updated: 1?\d+ December 2026", "Last updated: 26 December 2026", s, count=1); must(n == 1, "visitor page: date")
