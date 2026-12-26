@@ -1,5 +1,6 @@
 """26 Dec 2026, owner: "Main stays Arabic and English then small drop down to choose German Spanish Chinese".
-1. A small language menu (Deutsch, Español, 中文) in the header of every page. Arabic and English keep their own direct links.
+1. The language picker in the header of every page. Later the same day the owner asked for "the language picker first English then other languages",
+   "elite and professional", with Russian and Hindi added: one picker now holds every language and replaces the separate Arabic and English links.
 2. /zh/: five pages in Simplified Chinese (home, treatments, whitening, prices, visit). The text is in updates/lang-pages/zh.py.
 3. hreflang and sitemap entries between the Chinese pages and their Arabic, English, German and Spanish versions, and llms.txt.
 German and Spanish pages come from the german-spanish script. This script must run after every script that creates pages.
@@ -14,7 +15,8 @@ root = pathlib.Path(sys.argv[1]); SRC = pathlib.Path(__file__).resolve().parent 
 SITE, DAY, WA = "https://enhanceddentalclinic.com", "2026-12-26", "201033522085"
 MAPS = "https://maps.google.com/?cid=12606563790575655761"
 FILES = dict(home="", treatments="treatments.html", whitening="teeth-whitening.html", prices="dental-prices.html", visit="dental-care-for-visitors-to-egypt.html")
-MENU = (("de", "de", "Deutsch"), ("es", "es", "Español"), ("zh", "zh-Hans", "中文"))
+# the picker, in the order the owner asked for on 26 Dec: English first, then the other languages
+MENU = (("en", "en", "EN", "English"), ("ar", "ar", "AR", "العربية"), ("de", "de", "DE", "Deutsch"), ("es", "es", "ES", "Español"), ("ru", "ru", "RU", "Русский"), ("zh", "zh-Hans", "ZH", "中文"), ("hi", "hi", "HI", "हिन्दी"))
 RATE = {"EUR": 58, "USD": 54, "CNY": 8.06}
 esc = html.escape
 
@@ -50,15 +52,41 @@ GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="current
 CSS = """
 /* languages 2026-12-26 */
 .lang-more{position:relative;flex:none}
-.lang-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;height:46px;padding:0 11px;border:1px solid var(--line);color:#D9CBB9;font:400 13px/1 var(--f-body-lat)}
+.lang-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;height:46px;padding:0 4px;color:#D9CBB9;font:400 14px/1 "Jost","IBM Plex Sans Arabic",sans-serif;letter-spacing:.04em;white-space:nowrap;transition:color .3s}
 .lang-more summary::-webkit-details-marker{display:none}
-.lang-more summary:after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
-.lang-more summary svg{width:18px;height:18px}
-.lang-more summary:hover,.lang-more[open] summary{color:var(--gold-hi);border-color:var(--gold)}
-.lang-more div{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:150px;background:var(--ink-2);border:1px solid var(--line);box-shadow:0 24px 50px -18px #000;padding:6px 0;z-index:60}
-.lang-more a{display:block;padding:12px 18px;font:400 16px/1.4 "Jost","PingFang SC","Microsoft YaHei","IBM Plex Sans Arabic",sans-serif;color:var(--cream)}
-.lang-more a:hover,.lang-more a:focus-visible{background:rgba(213,181,131,.12);color:var(--gold-hi)}
-.lang-more a[aria-current]{color:var(--gold)}
+.lang-more summary:after{content:"";width:6px;height:6px;border:solid var(--gold);border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg);transition:transform .35s var(--ease)}
+.lang-more[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.lang-more summary svg{width:19px;height:19px;color:var(--gold)}
+.lang-more summary:hover,.lang-more[open] summary{color:var(--gold-hi)}
+.lang-more ul{position:absolute;top:calc(100% + 14px);inset-inline-end:0;width:264px;margin:0;padding:10px 0;list-style:none;background:#0E0B09;border:1px solid var(--line);border-top:1px solid var(--gold);box-shadow:0 34px 70px -22px #000;z-index:60;animation:lang-in .35s var(--ease)}
+@keyframes lang-in{from{opacity:0;transform:translateY(-8px)}}
+.lang-more li{margin:0;padding:0}
+.lang-more li a{display:flex;align-items:center;gap:18px;min-height:48px;padding:0 22px;color:var(--cream);font:400 17px/1.3 "Jost","Jost Cyrillic","IBM Plex Sans Arabic","PingFang SC","Microsoft YaHei","Noto Sans SC","Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari",sans-serif!important;letter-spacing:0!important;text-transform:none!important;transition:background .25s,color .25s}
+.lang-more li a:before{content:attr(data-code);flex:0 0 24px;font:400 11px/1 "Jost",sans-serif;letter-spacing:.14em;color:var(--faint);transition:color .25s}
+.lang-more li a:hover,.lang-more li a:focus-visible{background:rgba(213,181,131,.09);color:var(--gold-hi)}
+.lang-more li a:hover:before,.lang-more li a[aria-current]:before{color:var(--gold)}
+.lang-more li a[aria-current]{color:var(--gold)}
+.lang-more li a[aria-current]:after{content:"";margin-inline-start:auto;width:6px;height:11px;border:solid var(--gold);border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.lang-more a:focus-visible,.lang-more summary:focus-visible{outline:1px solid var(--gold);outline-offset:-1px}
+@media (max-width:420px){.lang-more summary .n{display:none}.lang-more ul{inset-inline-end:-58px;width:min(264px,calc(100vw - 40px))}}
+.head-cta:not(:has(.menu-btn)) .lang-more ul{inset-inline-end:0}
+@media (min-width:421px){.lang-more summary .c{display:none}}
+@media (prefers-reduced-motion:reduce){.lang-more ul{animation:none}}
+@font-face{font-family:"Playfair Cyrillic";src:url(../fonts/playfair-display-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair Cyrillic";src:url(../fonts/playfair-display-cyrillic-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Jost Cyrillic";src:url(../fonts/jost-cyrillic-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Jost Cyrillic";src:url(../fonts/jost-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost Cyrillic";src:url(../fonts/jost-cyrillic-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Tiro Hindi";src:url(../fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mukta";src:url(../fonts/mukta-devanagari-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Mukta";src:url(../fonts/mukta-devanagari-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+html[lang=ru]{--f-display-lat:"Bodoni Moda","Playfair Cyrillic",Georgia,serif;--f-body-lat:"Jost","Jost Cyrillic","Helvetica Neue",Arial,sans-serif}
+html[lang=ru] .display{line-height:1.08}html[lang=ru] .btn{letter-spacing:.12em}html[lang=ru] .eyebrow{line-height:1.5}html[lang=ru] .actionbar a{letter-spacing:.1em}
+html[lang=hi]{--f-display-lat:"Bodoni Moda","Tiro Hindi","Kohinoor Devanagari","Nirmala UI",serif;--f-body-lat:"Jost","Mukta","Kohinoor Devanagari","Nirmala UI",sans-serif}
+html[lang=hi] body{font-weight:400}html[lang=hi] body *{letter-spacing:0!important;text-transform:none!important}
+html[lang=hi] .display,html[lang=hi] h2,html[lang=hi] h3{line-height:1.32}html[lang=hi] .lat-accent,html[lang=hi] .foot-tag,html[lang=hi] .quote em{font-style:normal}
+html[lang=hi] .eyebrow,html[lang=hi] .btn,html[lang=hi] .nav a,html[lang=hi] .actionbar a,html[lang=hi] .hero-meta div,html[lang=hi] .crumbs,html[lang=hi] .aeo-facts dt,html[lang=hi] .foot-grid h2.fh{font-size:15px;line-height:1.4}
+html[lang=hi] .eyebrow.hero-label{font-size:19px}
 html[lang|=zh]{--f-display-lat:"Bodoni Moda","Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;--f-body-lat:"Jost","PingFang SC","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif}
 html[lang|=zh] .display,html[lang|=zh] h2,html[lang|=zh] h3{letter-spacing:.01em;line-height:1.3}
 html[lang|=zh] .btn,html[lang|=zh] .nav a,html[lang|=zh] .actionbar a,html[lang|=zh] .hero-meta div,html[lang|=zh] .crumbs,html[lang|=zh] .cap,html[lang|=zh] .score span,html[lang|=zh] .reviews footer,html[lang|=zh] .foot-grid h2.fh{letter-spacing:.06em;font-size:14px}
@@ -94,7 +122,7 @@ html[lang|=zh] .h1{font-size:clamp(38px,5.6vw,84px)}html[lang|=zh] .h2{font-size
 .ml .why h3,.ml .doc-row h3,.ml .tx-row h3,.ml .prose h2{line-height:1.28}
 @media (min-width:1101px) and (max-width:1300px){.nav{gap:15px}.nav a{letter-spacing:.12em;white-space:nowrap}.head-cta .btn{padding:0 18px}}
 @media (min-width:1101px) and (max-width:1160px){.nav{gap:11px}.nav a{letter-spacing:.09em}}
-@media (max-width:1290px){html[lang=de] .nav,html[lang=es] .nav{display:none}html[lang=de] .menu-btn,html[lang=es] .menu-btn{display:block}}
+@media (max-width:1240px){html[lang=de] .nav,html[lang=es] .nav,html[lang=ru] .nav{display:none}html[lang=de] .menu-btn,html[lang=es] .menu-btn,html[lang=ru] .menu-btn{display:block}}
 @media (max-width:1100px){.ml-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.ml .why > div:nth-child(n){padding-inline-start:0}.ml-tx{grid-template-columns:1fr}.ml-consent{inset-inline:0;bottom:calc(60px + env(safe-area-inset-bottom));max-width:none;padding:16px 20px}}
 @media (max-width:600px){.ml-steps{grid-template-columns:1fr}.ml-lang{padding:20px}
@@ -115,37 +143,53 @@ for path, add in (("assets/css/site.css", CSS), ("assets/js/site.js", JS)):
     if "languages 2026-12-26" not in s: write(path, s.rstrip("\n") + "\n" + add)
 
 # ---------- existing pages: menu and hreflang ----------
-DEES = dict(home=("de/", "es/"), treatments=("de/behandlungen.html", "es/tratamientos.html"), whitening=("de/bleaching.html", "es/blanqueamiento-dental.html"),
-            prices=("de/preise.html", "es/precios.html"), visit=("de/zahnbehandlung-in-aegypten.html", "es/turismo-dental-egipto.html"))
+OTHERS = ("de", "es", "ru", "hi")
+SLUGS = dict(home=("", "", "", ""), treatments=("behandlungen", "tratamientos", "uslugi", "treatments"), whitening=("bleaching", "blanqueamiento-dental", "otbelivanie", "teeth-whitening"),
+             prices=("preise", "precios", "tseny", "prices"), visit=("zahnbehandlung-in-aegypten", "turismo-dental-egipto", "lechenie-zubov-v-egipte", "dental-treatment-in-egypt"))
 
 
 def versions(name):  # every language version of a page that also exists in Chinese
     f = FILES[name]
-    return [("ar", f), ("en", "en/" + f), ("de", DEES[name][0]), ("es", DEES[name][1]), ("zh-Hans", "zh/" + f)]
+    return [("ar", f), ("en", "en/" + f), *[(c, f"{c}/" + (x and x + ".html")) for c, x in zip(OTHERS, SLUGS[name])], ("zh-Hans", "zh/" + f)]
 
 
-def menu(s, current=""):
-    """The menu points to the same page in the other language if the page has one, else to that language's homepage."""
+def targets(s):
+    """Where each language leads: the same page if it exists in that language, else that language's homepage."""
     alt = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="' + re.escape(SITE) + r'(/[^"]*)"', s))
-    label = {"ar": "لغات أخرى", "de": "Weitere Sprachen", "es": "Otros idiomas", "zh-Hans": "其他语言"}.get(current, "More languages")
-    links = "".join(f'<a href="{alt.get(hl, f"/{c}/")}" lang="{hl}" hreflang="{hl}"' + (' aria-current="true"' if hl == current else "") + f">{n}</a>" for c, hl, n in MENU)
-    short = {"de": "DE", "es": "ES", "zh-Hans": "中文"}.get(current)
-    return f'<details class="lang-more"><summary aria-label="{label}">{GLOBE}' + (f"<span>{short}</span>" if short else "") + f"</summary><div>{links}</div></details>"
+    for h, hl in re.findall(r'<a class="lang" href="([^"]+)" hreflang="(ar|en)"', s): alt.setdefault(hl, h)
+    return [(alt.get(hl, "/" if c == "ar" else f"/{c}/"), hl, code, n) for c, hl, code, n in MENU]
+
+
+def link(t, current):
+    h, hl, code, n = t
+    return f'<a href="{h}" lang="{hl}" hreflang="{hl}" data-code="{code}"' + (' aria-current="true"' if hl == current else "") + f">{n}</a>"
+
+
+def menu(s, current):
+    label = {"ar": "اختيار اللغة", "de": "Sprache wählen", "es": "Elegir idioma", "ru": "Выбрать язык", "hi": "भाषा चुनें", "zh-Hans": "选择语言"}.get(current, "Choose language")
+    ts = targets(s); code, name = next((t[2], t[3]) for t in ts if t[1] == current)
+    return (f'<details class="lang-more"><summary aria-label="{label}: {name}">{GLOBE}<span class="n">{name}</span><span class="c">{code}</span></summary><ul>'
+            + "".join(f"<li>{link(t, current)}</li>" for t in ts) + "</ul></details>")
 
 
 for name in FILES:
-    for hl, p in versions(name)[:4]:
+    for hl, p in versions(name)[:-1]:
         p = p + "index.html" if p == "" or p.endswith("/") else p
         s = read(p)
         if 'hreflang="zh-Hans" href="https' in s: continue
         anchor = '<link rel="alternate" hreflang="x-default"'; must(s.count(anchor) == 1, f"{p}: x-default link not found")
         write(p, s.replace(anchor, f'<link rel="alternate" hreflang="zh-Hans" href="{SITE}/zh/{FILES[name]}">\n' + anchor))
 done = 0
-for f in sorted(p for d in ("", "en", "de", "es") for p in (root / d).glob("*.html")):
+for f in sorted(p for d in ("", "en") + OTHERS for p in (root / d).glob("*.html")):
     s = f.read_text(encoding="utf-8")
     if '<div class="head-cta">' not in s: continue
-    lang = f.parent.name if f.parent.name in ("en", "de", "es") else "ar"
-    if 'class="lang-more"' not in s: s = s.replace('<div class="head-cta">', '<div class="head-cta">' + menu(s, lang), 1)
+    lang = f.parent.name if f.parent.name in ("en",) + OTHERS else "ar"
+    if 'class="lang-more"' not in s:
+        m = menu(s, lang)
+        s = s.replace('<div class="head-cta">', '<div class="head-cta">' + m, 1)
+        s, n = re.subn(r'(<div class="mobile-nav"[^>]*>.*?)(?:<div (?:class="langrow"|style="display:flex;gap:26px")>.*?</div>|<a class="small"[^>]* lang="(?:ar|en)"[^>]*>[^<]*</a>)(\s*</div>)', lambda k: k[1] + k[2], s, count=1, flags=re.S)
+        must(n == ('class="mobile-nav"' in s), f"{f}: language links of the phone menu not found")
+        s = re.sub(r'<a class="lang"[^>]*>[^<]*</a>', "", s)
     write(f.relative_to(root).as_posix(), s); done += 1
 must(done > 190, f"the menu reached only {done} pages")
 
@@ -259,10 +303,8 @@ def build(L):
         p = L[name]; full = SITE + url(name); title, desc = fmt(p["title"]), fmt(p["desc"])
         must(len(title) <= 65 and len(desc) <= 160, f"{c}/{name}: title {len(title)} or description {len(desc)} too long")
         nav = "".join(f'<a href="{url(n)}"{" aria-current=" + chr(34) + "page" + chr(34) if n == name else ""}>{L["nav"][n]}</a>' for n in FILES)
-        langs = [("/" + p2, hl, dict(ar="العربية", en="English", de="Deutsch", es="Español").get(hl, "中文")) for hl, p2 in versions(name)]
+        langs = [("/" + p2, hl, next(m[3] for m in MENU if m[1] == hl)) for hl, p2 in versions(name)]
         alts = "".join(f'<link rel="alternate" hreflang="{hl}" href="{SITE}/{p2}">\n' for hl, p2 in versions(name))
-        direct = "".join(f'<a class="lang" href="{h}" hreflang="{hl}" lang="{hl}">{"EN" if hl == "en" else "عربي"}</a>' for h, hl, _ in (langs[1], langs[0]))
-        small = "".join(f'<a class="small" href="{h}" hreflang="{hl}" lang="{hl}">{n}</a>' for h, hl, n in (langs[1], langs[0]))
         msg = L["wa_white"] if name == "whitening" else L["wa_msg"]
         ld = [{"@context": "https://schema.org", "@type": "WebPage", "@id": full, "url": full, "name": title, "description": desc, "inLanguage": L["lang"], "dateModified": DAY, "about": {"@id": SITE + "/#clinic"}, "isPartOf": {"@id": SITE + "/#website"}},
               {"@context": "https://schema.org", "@type": ["Dentist", "MedicalClinic"], "@id": SITE + "/#clinic", "name": "Enhanced Dental Clinic", "url": SITE + "/", "image": SITE + "/assets/img/og.jpg", "telephone": "+" + WA, "priceRange": "$$", "currenciesAccepted": "EGP, USD, EUR",
@@ -302,18 +344,18 @@ def build(L):
 <a class="skip" href="#main">{U["skip"]}</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="{url("home")}" aria-label="Enhanced Dental Clinic"><img src="/assets/img/logo-cream.png" alt="Enhanced Dental Clinic" width="183" height="48"></a>
-<nav class="nav" aria-label="{U["main"]}">{nav}{direct}</nav>
+<nav class="nav" aria-label="{U["main"]}">{nav}</nav>
 <div class="head-cta">{menu(alts, L["lang"])}{wa(msg, U["wa_short"], icon=False)}
 <button class="menu-btn" aria-label="{U["menu"]}" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button></div>
 </div></header>
-<div class="mobile-nav" id="mnav">{nav}<div style="display:flex;gap:26px">{small}</div></div>
+<div class="mobile-nav" id="mnav">{nav}</div>
 <main id="main" class="page-fade">{fn(p)}
 <section class="section cta"><div class="wrap"><h2 class="display h2">{U["cta_h"]}</h2><p class="lead">{U["cta_p"]}</p><div class="ctas">{wa(msg, U["wa"])}</div><p class="muted" style="margin-top:24px">{U["callor"]} {tel}</p></div></section></main>
 <footer class="site-footer"><div class="wrap"><div class="foot-grid">
 <div><a class="brand" href="{url("home")}"><img src="/assets/img/logo-cream.png" alt="Enhanced Dental Clinic" width="214" height="56" loading="lazy"></a><p class="foot-tag">{U["tag"]}</p></div>
 <div><h2 class="fh">{U["f_pages"]}</h2><ul>{"".join(f'<li><a href="{url(n)}">{L["nav"][n]}</a></li>' for n in FILES)}</ul></div>
 <div><h2 class="fh">{U["f_contact"]}</h2><ul><li>{L["visit"]["addr"]}</li><li>{U["hours"]}</li><li>{tel}</li><li>{wa(msg, "WhatsApp", "", False)} · <a href="https://www.instagram.com/enhancedclinic/" target="_blank" rel="noopener">Instagram</a></li><li><a href="{MAPS}" target="_blank" rel="noopener">{U["maps"]}</a></li></ul></div>
-<div><h2 class="fh">{U["f_lang"]}</h2><ul>{"".join(f'<li><a href="{h}" lang="{hl}" hreflang="{hl}">{n}</a></li>' for h, hl, n in langs)}</ul></div>
+<div><h2 class="fh">{U["f_lang"]}</h2><ul>{"".join(f'<li><a href="{h}" lang="{hl}" hreflang="{hl}">{n}</a></li>' for h, hl, n in sorted(langs, key=lambda x: x[1] != "en"))}</ul></div>
 </div><div class="legal"><span>© <span data-year>2026</span> Enhanced Dental Clinic. {U["rights"]}</span><span><a href="/privacy.html">{U["privacy"]}</a> · <button type="button" class="ml-cookies">{U["cookies"]}</button></span></div></div></footer>
 <nav class="actionbar" aria-label="{U["quick"]}">{wa(msg, "WhatsApp", "")}<a href="tel:+{WA}">{TEL_SVG}{U["call"]}</a></nav>
 <div class="ml-consent" role="region" aria-label="{U["cookies"]}" hidden><p>{U["consent"]}</p><div><button type="button" data-c="no">{U["no"]}</button><button type="button" data-c="yes">{U["yes"]}</button></div></div>
@@ -333,11 +375,11 @@ for c in ("zh",):
 sm = read("sitemap.xml")
 for name in FILES:
     urls = [(hl, f"{SITE}/{p}") for hl, p in versions(name)]; links = "".join(f'<xhtml:link rel="alternate" hreflang="{hl}" href="{u}"/>' for hl, u in urls)
-    for _, u in urls[:4]:
+    for _, u in urls[:-1]:
         i = sm.find(f"<loc>{u}</loc>"); must(i > 0, f"sitemap: {u} not found"); j = sm.index("</url>", i)
         new, n = re.subn(r"(?:<xhtml:link [^>]*/>\s*)+", lambda m: links, sm[i:j], count=1); must(n == 1, f"sitemap: alternates of {u} not found")
         sm = sm[:i] + new + sm[j:]
-    u = urls[4][1]
+    u = urls[-1][1]
     if f"<loc>{u}</loc>" not in sm: sm = sm.replace("</urlset>", f"<url><loc>{u}</loc><lastmod>{DAY}</lastmod>{links}</url>\n</urlset>")
 write("sitemap.xml", sm)
 ll = read("llms.txt")

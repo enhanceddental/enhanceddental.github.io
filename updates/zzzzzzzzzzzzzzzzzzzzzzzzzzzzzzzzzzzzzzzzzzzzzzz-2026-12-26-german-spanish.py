@@ -1,17 +1,18 @@
 """26 Dec 2026, asked by the owner: German (/de/) and Spanish (/es/) versions of the core pages.
-Arabic stays the default (x-default) and English the second language. The small language menu in the
-header and the Chinese pages come from the language-menu-chinese script, which runs last. Text lives in updates/lang-pages/{de,es}.py. Prices there must be
+Later the same day the owner added Russian (/ru/) and Hindi (/hi/, "Indian"), with amounts in US dollars beside the EGP price.
+Arabic stays the default (x-default) and English the second language. The language picker in the
+header and the Chinese pages come from the language-menu-chinese script, which runs last. Text lives in updates/lang-pages/{de,es,ru,hi}.py. Prices there must be
 changed together with the Arabic and English price pages.
 Analytics loads on these pages only after consent and the Meta pixel is not used. No before/after photos.
 Idempotent; stops the build on a missing anchor."""
 import sys, re, json, html, pathlib, urllib.parse
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "lang-pages"))
-import de, es
+import de, es, ru, hi
 
 root = pathlib.Path(sys.argv[1])
 SITE = "https://enhanceddentalclinic.com/"
-DAY, RATE = "2026-12-26", 58
+DAY, RATES = "2026-12-26", {"EUR": 58, "USD": 54}  # Egyptian Customs Authority, 23 Dec 2026
 GMAPS = "https://maps.google.com/?cid=12606563790575655761"
 WA = "https://wa.me/201033522085?text="
 # page key -> existing Arabic/English file
@@ -22,7 +23,7 @@ ENQ = dict(home="", treatments="", implants="dental implants", veneers="veneers"
            rootcanal="root canal treatment", prices="prices", visit="planning a dental trip", clinic="", contact="", privacy="")
 TX = ["implants", "veneers", "crowns", "whitening", "rootcanal"]
 PROC = dict(implants="Dental implant", veneers="Dental veneers", crowns="Dental crown", whitening="Teeth whitening", rootcanal="Root canal treatment")
-LANGS = {"de": de, "es": es}
+LANGS = {"de": de, "es": es, "ru": ru, "hi": hi}
 for _m in LANGS.values():
     for _p in _m.PAGES: _p.setdefault("faq", []); _p.setdefault("nxt", []); _p.setdefault("body", [])
 SLUG = {l: {p["key"]: p["slug"] for p in m.PAGES} for l, m in LANGS.items()}
@@ -43,7 +44,7 @@ def pair(key, l):
     pre = "en/" if l == "en" else ""
     return pre if PAIR[key] == "index" else f"{pre}{PAIR[key]}.html"
 def alts(key):
-    return [("ar", pair(key, "ar")), ("en", pair(key, "en")), ("de", path("de", key)), ("es", path("es", key))]
+    return [("ar", pair(key, "ar")), ("en", pair(key, "en")), *[(l, path(l, key)) for l in LANGS]]
 def attr(t): return html.escape(re.sub(r"<[^>]+>", "", t), quote=True)
 
 src = (root / "en/index.html").read_text(encoding="utf-8")
@@ -78,10 +79,14 @@ document.querySelector('[data-consent]').addEventListener('click',function(){b.h
 def build(l):
     m = LANGS[l]; U = m.UI; P = {p["key"]: p for p in m.PAGES}
     num = lambda n: f"{n:,}".replace(",", U["sep"])
+    ccy, frm, after = U.get("cur", "EUR"), U["from_"], U.get("from_after")
+    def conv(v):
+        t = "–".join(num(round(i / RATES[ccy])) for i in v)
+        return U["about"] + "\u00a0" + (t + "\u00a0€" if ccy == "EUR" else "$" + t)
     def money(x):
         only = x.startswith("="); x = x.lstrip("="); v = [int(i) for i in x.split("-")]
         egp = "–".join(num(i) for i in v) + "\u00a0EGP"
-        return egp if only else egp + f" ({U['about']}\u00a0" + "–".join(num(round(i / RATE)) for i in v) + "\u00a0€)"
+        return egp if only else f"{egp} ({conv(v)})"
     def href(t):
         if t in SLUG[l]: return "./" if SLUG[l][t] == "index" else SLUG[l][t] + ".html"
         return t
@@ -91,13 +96,14 @@ def build(l):
         return f'<a href="{html.escape(h, quote=True)}"{ext} style="color:var(--gold)">{t}</a>'
     def T(t):  # inline markup
         t = t.replace("&", "&amp;") if "&amp;" not in t else t
-        # a "from" price stays "from" in euros too (owner's rule, 26 Dec)
-        t = re.sub(r"\b(ab|desde) \[\[(\d+)\]\]", lambda k: k[1] + " " + money(k[2]).replace("(", f"({k[1]} "), t)
+        # a "from" price stays "from" in the converted amount too (owner's rule, 26 Dec)
+        if after: t = re.sub(rf"\[\[(\d+)\]\] {frm}(?=\W|$)", lambda k: f"{money('=' + k[1])} {frm} ({conv([int(k[1])])} {frm})", t)
+        else: t = re.sub(rf"\b{frm} \[\[(\d+)\]\]", lambda k: f"{frm} {money('=' + k[1])} ({frm} {conv([int(k[1])])})", t)
         t = re.sub(r"\[\[([=\d-]+)\]\]", lambda k: money(k[1]), t)
         t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, t)
         return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     plain = lambda t: html.unescape(re.sub(r"<[^>]+>", "", T(t))).replace("\u00ad", "")
-    cell = lambda t: re.sub(r" (\((?:ab |desde )?%s[^)]*\))" % re.escape(U["about"]), r"<small>\1</small>", T(t))
+    cell = lambda t: re.sub(r" (\((?:%s )?%s[^)]*\))" % (frm, re.escape(U["about"])), r"<small>\1</small>", T(t))
     def block(b):
         k = b[0]
         if k in ("h2", "p"): return f"<{k}>{T(b[1])}</{k}>"
@@ -114,8 +120,7 @@ def build(l):
                 f'<img src="../assets/img/{n}.jpg" alt="{attr(alt)}" loading="lazy" decoding="async" width="{w}" height="{h}"></picture>')
     def wa(key):
         q = P[key]["crumb"] if ENQ[key] else ""
-        t = (("Hallo, ich schreibe über Ihre deutsche Website. " + (f"Es geht um: {q}. " if q else "") + "Meine Reisedaten: ") if l == "de" else
-             ("Hola, les escribo desde su web en español. " + (f"Me interesa: {q}. " if q else "") + "Fechas de mi viaje: "))
+        t = U["hello"] + (U["topic"].format(q) if q else "") + U["dates"]
         return WA + urllib.parse.quote(t)
     def btn(key): return f'<a class="btn btn-gold" href="{wa(key)}" target="_blank" rel="noopener">{WA_SVG}{U["cta"]}</a>'
     TEL = '<a href="tel:+201033522085" style="color:var(--gold)">+20 10 33522085</a>'
@@ -126,7 +131,7 @@ def build(l):
             for i, k in enumerate(keys, start)) + "</div>"
 
     for p in m.PAGES:
-        key = p["key"]; url = SITE + path(l, key); other = "es" if l == "de" else "de"
+        key = p["key"]; url = SITE + path(l, key)
         lds = []
         if key == "home":
             home_extra = "".join(f"<p>{x}</p>" for x in p["story"])
@@ -161,7 +166,7 @@ def build(l):
                 body += "".join(block(b) for b in p["body"])
                 if p["faq"]: body += f'<h2>{U["faq_h"]}</h2>' + faq(p)
                 if key in ("visit", "contact"):  # address for a taxi or ride-app driver
-                    dh, dp = {"de": ("Für Ihren Fahrer", "Zeigen Sie diese Adresse auf Ihrem Handy:"), "es": ("Para su conductor", "Muéstrele esta dirección en el móvil:")}[l]
+                    dh, dp = U["driver"]
                     body += f'<div class="ml-driver"><h3>{dh}</h3><p>{dp}</p><p class="ar" lang="ar" dir="rtl">ويست جيت بيزنس هب (Westgate Business Hub)، الدور الثاني، عيادة 317، الحي الأول، مدينة 6 أكتوبر، الجيزة<br><span dir="ltr">010 33522085</span></p></div>'
                 if key in TX or key == "visit": body += f'<p class="note">{U["note"]}</p>'
                 if p["nxt"]: body += f'<h2>{U["next_h"]}</h2><ul>' + "".join(f'<li><a href="{href(k)}">{P[k]["crumb"]}</a></li>' for k in p["nxt"]) + "</ul>"
@@ -179,16 +184,17 @@ def build(l):
 
         if p.get("noindex"):
             robots = '<meta name="robots" content="noindex, follow">\n'; alt = ""
-            sw = [("en", "EN", "/en/"), ("ar", "عربي", "/"), (other, LANGNAME[other], "/" + path(other, key))]
+            sw = [("en", "EN", "/en/"), ("ar", "عربي", "/")]
         else:
             robots = ""; a = alts(key)
             alt = "".join(f'<link rel="alternate" hreflang="{x}" href="{SITE}{y}">\n' for x, y in a) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{a[0][1]}">\n'
-            sw = [("en", "EN", "/" + pair(key, "en")), ("ar", "عربي", "/" + pair(key, "ar")), (other, LANGNAME[other], "/" + path(other, key))]
+            sw = [("en", "EN", "/" + pair(key, "en")), ("ar", "عربي", "/" + pair(key, "ar"))]
         cur = {"implants": "treatments", "veneers": "treatments", "crowns": "treatments", "whitening": "treatments", "rootcanal": "treatments"}.get(key, key)
         nav = lambda: "".join(f'<a href="{href(k)}"' + (' aria-current="page"' if k == cur else "") + f">{t}</a>" for k, t in U["nav"])
         lang2 = "".join(f'<a class="lang" href="{h}" hreflang="{x}" lang="{x}">{t}</a>' for x, t, h in sw[:2])
         lang3 = "".join(f'<a class="small" href="{h}" hreflang="{x}" lang="{x}">{ {"EN": "English"}.get(t, t) }</a>' for x, t, h in sw)
-        foot_lang = " · ".join(f'<a href="{h}" hreflang="{x}" lang="{x}">{ {"EN": "English"}.get(t, t) }</a>' for x, t, h in sw)
+        others = [(x, LANGNAME[x], "/" + path(x, key)) for x in LANGS if x != l]
+        foot_lang = " · ".join(f'<a href="{h}" hreflang="{x}" lang="{x}">{ {"EN": "English"}.get(t, t) }</a>' for x, t, h in sw + others)
         t, d = attr(p["title"]), attr(p["desc"])
         preload = '<link rel="preload" as="image" type="image/webp" imagesrcset="../assets/img/hero-800.webp 800w, ../assets/img/hero.webp 1500w" imagesizes="(max-width: 800px) 100vw, 60vw">\n' if key == "home" else ""
         s = f'''<!DOCTYPE html>
@@ -214,7 +220,7 @@ def build(l):
 <link rel="canonical" href="{url}">
 {alt}<link rel="icon" href="/favicon.ico?v=logo2" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon-192.png?v=logo2" type="image/png" sizes="192x192"><link rel="icon" href="/assets/img/favicon.svg?v=logo2" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=logo2">
-<link rel="preload" href="../assets/fonts/bodoni-moda-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/{U.get("font", "bodoni-moda-latin-400-normal")}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 {preload}{CSS}
 ''' + "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds) + f'''
@@ -249,9 +255,12 @@ def build(l):
         if p.get("noindex"): must("noindex" in s, "noindex")
         write(root / l / (p["slug"] + ".html"), s)
 
-LANGNAME = {"de": "Deutsch", "es": "Español"}
+LANGNAME = {"de": "Deutsch", "es": "Español", "ru": "Русский", "hi": "हिन्दी"}
 SIZE = {"clinic-reception": (1400, 1049), "clinic-treatment": (1400, 1050), "clinic-lounge": (1200, 1500), "arrival": (1100, 1375), "gbp-cover-reception": (1512, 2016),
         "dental-implant-model": (800, 1000), "root-canal-tooth-model": (800, 1000), "tx-root-canal": (1000, 1250)}
+for f in (pathlib.Path(__file__).resolve().parent / "lang-pages/fonts").glob("*.woff2"):  # Cyrillic and Devanagari, SIL Open Font License
+    t = root / "assets/fonts" / f.name
+    if not t.exists(): t.write_bytes(f.read_bytes())
 for l in LANGS: build(l)
 
 # ---- Arabic and English pages: hreflang on the matching pages
@@ -279,8 +288,8 @@ if f"{SITE}de/" not in s:
 
 # ---- llms.txt
 p = root / "llms.txt"; s = p.read_text(encoding="utf-8")
-if "## Deutsch / Español" not in s:
-    s = s.rstrip("\n") + "\n\n## Deutsch / Español\n\nCore pages are also published in German and Spanish for visitors. The clinic replies on WhatsApp in German and Spanish too; in the clinic the team speaks Arabic and English.\n\n"
+if "## Deutsch / Español / Русский / हिन्दी" not in s:
+    s = s.rstrip("\n") + "\n\n## Deutsch / Español / Русский / हिन्दी\n\nCore pages are also published in German, Spanish, Russian and Hindi for visitors. The clinic replies on WhatsApp in these languages too; in the clinic the team speaks Arabic and English.\n\n"
     for l, m in LANGS.items():
         s += f"- {LANGNAME[l]}: " + " · ".join(f"{re.sub('<[^>]+>', '', q.get('crumb', 'Enhanced Dental Clinic'))}: {SITE}{path(l, q['key'])}" for q in m.PAGES if not q.get("noindex")) + "\n"
     write(p, s)

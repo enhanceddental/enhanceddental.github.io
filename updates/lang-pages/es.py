@@ -1,6 +1,8 @@
 """Spanish pages. Same markup as de.py."""
 UI = dict(
  lang="es", locale="es_ES", sep=".", about="aprox.", home="Inicio", skip="Ir al contenido", menu="Menú", main="Menú principal", crumbs="Ruta de navegación",
+ hello="Hola, les escribo desde su web en español. ", topic="Me interesa: {}. ", dates="Fechas de mi viaje: ",
+ driver=("Para su conductor", "Muéstrele esta dirección en el móvil:"), from_="desde",
  nav=[("home","Inicio"),("treatments","Tratamientos"),("prices","Precios"),("visit","Planificar el viaje"),("clinic","Clínica"),("contact","Contacto")],
  cta="Consultar por WhatsApp", call="Llamar", ready="¿Tiene alguna pregunta?",
  ready_p="Escríbanos con las fechas de su viaje y el tratamiento que le interesa. Respondemos en español.",

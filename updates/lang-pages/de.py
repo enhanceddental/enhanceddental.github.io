@@ -2,6 +2,8 @@
 "5.000 EGP (ca. 86 €)"; [[=5000]] prints the Egyptian-pound price only. Prices live here and nowhere else."""
 UI = dict(
  lang="de", locale="de_DE", sep=".", about="ca.", home="Startseite", skip="Zum Inhalt springen", menu="Menü", main="Hauptmenü", crumbs="Brotkrumen",
+ hello="Hallo, ich schreibe über Ihre deutsche Website. ", topic="Es geht um: {}. ", dates="Meine Reisedaten: ",
+ driver=("Für Ihren Fahrer", "Zeigen Sie diese Adresse auf Ihrem Handy:"), from_="ab",
  nav=[("home","Startseite"),("treatments","Behandlungen"),("prices","Preise"),("visit","Reiseplanung"),("clinic","Klinik"),("contact","Kontakt")],
  cta="Per WhatsApp anfragen", call="Anrufen", ready="Haben Sie eine Frage?",
  ready_p="Schreiben Sie uns Ihre Reisedaten und was Sie behandeln lassen möchten. Wir antworten auf Deutsch.",
