@@ -13,6 +13,7 @@ AREAS = [{"@type": "City", "name": n} for n in ("6th of October City", "Sheikh Z
 # slug: (Arabic name, English name, dentists, names used by the clinic's service list)
 SERVICES = {
     "dental-implants": ("زراعة الأسنان", "Dental Implants", ["mahmoud-atef"], ["Dental Implants"]),
+    "full-mouth-dental-implants": ("زراعة الأسنان بالكامل", "Full-Mouth Dental Implants", ["mahmoud-atef", "shada-gamal"], []),
     "root-canal-treatment": ("حشو العصب وعلاج الجذور", "Root Canal Treatment", ["momen-gabr"], ["Root Canal Treatment"]),
     "root-canal-retreatment": ("إعادة حشو العصب", "Root Canal Retreatment", ["momen-gabr"], []),
     "teeth-whitening": ("تبييض الأسنان", "Teeth Whitening", ["ahmed-nasser"], ["Teeth Whitening"]),
