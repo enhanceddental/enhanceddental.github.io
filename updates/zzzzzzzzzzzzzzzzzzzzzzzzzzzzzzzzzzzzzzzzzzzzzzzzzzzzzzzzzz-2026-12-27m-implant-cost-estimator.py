@@ -9,7 +9,7 @@ root = pathlib.Path(sys.argv[1])
 MARK = 'id="implant-estimate"'
 WA = "201033522085"
 
-CSS = ('<style>.est{display:grid;gap:22px;margin:34px 0 40px;padding:clamp(24px,3vw,40px);border:1px solid var(--line);background:rgba(213,181,131,.05)}'
+CSS = ('<style>.est{scroll-margin-top:110px;display:grid;gap:22px;margin:34px 0 40px;padding:clamp(24px,3vw,40px);border:1px solid var(--line);background:rgba(213,181,131,.05)}'
        '.est[hidden]{display:none}.est h3{margin:0;color:var(--cream)}'
        '.est .two{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}'
        '.est .field label{color:var(--muted)}.est .field select{color:var(--cream);border-bottom-color:var(--gold-deep)}.est option{color:var(--ink);background:var(--ivory)}'
