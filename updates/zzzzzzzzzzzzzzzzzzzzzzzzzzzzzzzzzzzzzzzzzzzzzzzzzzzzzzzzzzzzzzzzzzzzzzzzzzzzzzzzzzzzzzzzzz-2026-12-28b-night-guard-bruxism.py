@@ -22,7 +22,7 @@ AR = dict(
  h1="واقي الأسنان الليلي والجز على الأسنان",
  parent=("general-dentistry", "طب الأسنان العام"),
  who=("doctors", "مين بيعالجك: أطباء عيادة إنهانسد، والدكتور بيحدد نوع الواقي المناسب بعد الكشف"),
- desc="بتجز على سنانك وإنت نايم؟ واقي ليلي متفصّل على مقاس سنانك، صلب أو طري، وجبيرة إطباقية مع د. محمود عاطف، في عيادة إنهانسد في 6 أكتوبر: الأعراض، الفرق بين الأنواع، والخطوات.",
+ desc="بتجز على سنانك وإنت نايم؟ واقي ليلي متفصّل صلب أو طري، وجبيرة إطباقية مع د. محمود عاطف، في عيادة إنهانسد 6 أكتوبر: الأعراض والأنواع والخطوات.",
  lead="الجز على الأسنان (الصرير أو Bruxism) بيحصل غالبًا وإنت نايم، ومن غير ما تحس. مع الوقت بيبري السنان، وممكن يكسر حشو أو فينير، ويعمل وجع في الفك أو صداع الصبح. في عيادة إنهانسد في 6 أكتوبر بنعمل واقي ليلي متفصّل على مقاس سنانك، صلب أو طري، بعد كشف يحدد المناسب ليك، ولو حالتك محتاجة جبيرة إطباقية بيعملها د. محمود عاطف، جراح الوجه والفكين. الواقي بيحمي السنان من قوة الجز، لكنه مش دايمًا بيوقف العادة نفسها.",
  glance=(("بنعمل", "واقي ليلي متفصّل، صلب أو طري، وجبيرة إطباقية مع د. محمود عاطف"), ("السعر", "بيتحدد بعد الكشف، والكشف مع الأشعة 500 جنيه"), WHERE[""], BOOK[""]),
  body="<h2 id=\"what\">يعني إيه جز على الأسنان؟</h2><p>إنك تضغط على سنانك أو تحكّها في بعض بقوة. ممكن يحصل وإنت صاحي، زي وقت التركيز أو التوتر، أو وإنت نايم، وده النوع اللي غالبًا محدش بياخد باله منه غير اللي نايم جنبك.</p>"
@@ -55,7 +55,7 @@ EN = dict(
  h1="Night Guards and Teeth Grinding (Bruxism)",
  parent=("general-dentistry", "General Dentistry"),
  who=("doctors", "Who treats you: the dentists at Enhanced Dental Clinic, who choose the right type of guard after an examination"),
- desc="Grinding your teeth at night? Custom night guards, hard or soft, and occlusal splints with Dr. Mahmoud Atef at Enhanced Dental Clinic, 6th of October: signs, types and the steps.",
+ desc="Grinding your teeth at night? Custom hard or soft night guards and occlusal splints with Dr. Mahmoud Atef at Enhanced Dental Clinic, 6th of October.",
  lead="Teeth grinding (bruxism) mostly happens in your sleep, so many people don't know they do it. Over time it wears teeth down, can break fillings or veneers, and can leave your jaw aching or give you morning headaches. At Enhanced Dental Clinic in 6th of October we make custom night guards, hard or soft, fitted to your teeth after an examination, and if you need an occlusal splint, Dr. Mahmoud Atef, our maxillofacial surgeon, makes it. A night guard protects your teeth from grinding forces, but it doesn't always stop the habit itself.",
  glance=(("We make", "Custom night guards, hard or soft, and occlusal splints with Dr. Mahmoud Atef"), ("Price", "Set after the examination; check-up with X-ray EGP 500"), WHERE["en/"], BOOK["en/"]),
  body="<h2 id=\"what\">What is teeth grinding?</h2><p>Clenching your teeth together or grinding them against each other with force. It can happen while you're awake, for example when concentrating or stressed, or while you sleep, which is the kind most people only hear about from whoever sleeps next to them.</p>"
