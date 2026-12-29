@@ -7,11 +7,13 @@ Exit code 1 (deploy stops) on errors that would hurt search or users:
   missing from the sitemap, sitemap URL without the page's hreflang alternates,
   internal links to index.html instead of the canonical "/" or "/en/",
   duplicate titles, broken internal links, missing images/assets (e.g. a stock
-  photo whose download failed: better to keep the previous deploy live).
+  photo whose download failed: better to keep the previous deploy live),
+  pages that show different Google review counts.
 Warnings (printed, deploy continues): long titles/descriptions, images without
 alt/size.
 Usage: python3 tools/qa_check.py public"""
 import collections, html, json, os, re, sys
+from review_count import COUNT
 
 root = sys.argv[1] if len(sys.argv) > 1 else "public"
 BASE = "https://enhanceddentalclinic.com/"
@@ -109,6 +111,14 @@ for blk in re.findall(r"<url>(.*?)</url>", sm, re.S):
         sm_alts = set(re.findall(r'hreflang="([^"]+)" href="([^"]+)"', blk))
         if page_alts != sm_alts:
             errors["sitemap hreflang differs from page"].append(loc)
+
+counts = collections.defaultdict(set)
+for p in pages + ["llms.txt"]:
+    for c in COUNT.findall(open(os.path.join(root, p), encoding="utf-8").read()):
+        counts[c].add(p)
+if len(counts) != 1:
+    for c, ps in counts.items():
+        errors["different Google review counts"].append("%s: %s" % (c, sorted(ps)[:5]))
 
 print("QA: %d pages, %d sitemap URLs" % (len(pages), len(sm_urls)))
 for label, bucket in (("WARNING", warnings), ("ERROR", errors)):
