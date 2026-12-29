@@ -6,6 +6,9 @@
    6 languages). Dr. Ahmed confirmed the lab delivers E.max in 3 to 5 days.
 4. llms.txt: dental tourism section, full address, review count 319.
 5. robots.txt: names Perplexity-User and Claude-User (already allowed by "*").
+6. Hygiene card (AR/EN): names the sterilisation steps Dr. Ahmed confirmed.
+7. English-speaking dentist question for Sheikh Zayed expats, on two pages
+   (visible FAQ and FAQPage data). States that the clinic is in 6th of October.
 Safe to run twice."""
 import pathlib, sys
 root = pathlib.Path(sys.argv[1])
@@ -61,4 +64,33 @@ for bot in ("Perplexity-User", "Claude-User"):
         if s.count("User-agent: *\n") != 1: die("robots.txt")
         s = s.replace("User-agent: *\n", f"User-agent: {bot}\nAllow: /\n\nUser-agent: *\n")
 write(p, s)
-print(f"dental tourism: page added, {linked} links, {timed} pages with the new trip length")
+# 6. hygiene card
+CARDS = [("<p>Sterilisation and cleanliness are standard on every visit, for every patient.</p>",
+          "<p>Instruments are pouched and sterilised in a Class B autoclave, in a dedicated sterilisation room, and the process is tested. This is standard on every visit, for every patient.</p>"),
+         ("<p>التعقيم والنضافة أساس كل زيارة ولكل مريض.</p>",
+          "<p>غرفة مخصصة للتعقيم، وأوتوكلاف Class B، وتغليف للأدوات، واختبار لعملية التعقيم. ده أساس كل زيارة ولكل مريض.</p>")]
+cards = 0
+for p in root.rglob("*.html"):
+    s = o = read(p)
+    for a, b in CARDS: s = s.replace(a, b)
+    if s != o: write(p, s); cards += 1
+if not cards and not any(CARDS[0][1] in read(root / "en" / n) for n in ("index.html",)): die("hygiene card")
+
+# 7. English-speaking dentist for Sheikh Zayed expats
+Q = "Is there an English-speaking dentist for expats in Sheikh Zayed?"
+A = ("Enhanced Dental Clinic sees expats and visitors from Sheikh Zayed in English. The clinic is not in Sheikh Zayed itself: "
+     "it is in neighbouring 6th of October City, at Westgate Business Hub on the 26th of July Corridor, a short drive away. "
+     "You can book and have your consultation in English, and you get the plan and price in writing before treatment starts. "
+     "A check-up with X-ray is EGP 500. Open Saturday to Thursday, 2 PM to 10 PM.")
+VIS, LD = '<div class="faq">', '"@type": "FAQPage", "mainEntity": ['
+for n in ("dentist-sheikh-zayed", "english-speaking-dentist-6th-of-october"):
+    p = root / "en" / f"{n}.html"; s = read(p)
+    if Q in s: continue
+    if s.count(VIS) != 1 or s.count(LD) != 1: die(f"{n}: FAQ markup")
+    s = s.replace(VIS, f"{VIS}<details><summary>{Q}</summary><p>{A}</p></details>")
+    s = s.replace(LD, f'{LD}{{"@type": "Question", "name": "{Q}", "acceptedAnswer": {{"@type": "Answer", "text": "{A}"}}}}, ')
+    s = s.replace('"dateModified": "2026-12-26"', '"dateModified": "2026-12-29"')
+    s = s.replace('<time datetime="2026-12-26">Last updated: 26 December 2026</time>', '<time datetime="2026-12-29">Last updated: 29 December 2026</time>')
+    write(p, s)
+
+print(f"dental tourism: page added, {linked} links, {timed} pages with the new trip length, {cards} hygiene cards")
