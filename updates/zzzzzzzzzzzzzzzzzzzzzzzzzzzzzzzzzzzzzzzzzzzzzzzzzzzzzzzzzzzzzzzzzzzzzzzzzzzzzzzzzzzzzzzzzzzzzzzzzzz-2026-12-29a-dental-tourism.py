@@ -54,6 +54,7 @@ if "## Dental tourism summary" not in s:
     if i < 0: die("llms.txt heading")
     s = s[:i + 1] + read(src / "llms-section.md") + "\n" + s[i + 1:]
 s = s.replace("Address: Westgate Business Hub, 2nd Floor, Clinic 317.", "Address: Office CL317, 2nd Floor, Westgate Business Hub, 26th of July Corridor, 6th of October City, Giza, Egypt.", 1)
+s = s.replace("ideally 10 days to 2 weeks", "usually 5 to 7 days")
 s = s.replace("5.0 على جوجل من 318 تقييم", "5.0 على جوجل من 319 تقييم")
 write(p, s)
 
