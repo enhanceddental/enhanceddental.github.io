@@ -33,7 +33,11 @@ SERVICES = {
     "cosmetic-dentistry": ("تجميل الأسنان", "Cosmetic Dentistry", [], ["Cosmetic Dentistry"]),
     "general-dentistry": ("طب الأسنان العام", "General Dentistry", [], []),
     "gum-treatment": ("علاج اللثة", "Gum Treatment", [], []),
+    "night-guard-bruxism-6-october": ("واقي الأسنان الليلي للجز على الأسنان", "Night Guards for Teeth Grinding",
+                                      ["mahmoud-atef"], ["Night Guards for Teeth Grinding"]),
 }
+# Pages copied from another service's template: replace whatever their Service block inherited.
+RESET = {"night-guard-bruxism-6-october"}
 TOPICS_AR = {"momen-gabr": ["علاج الجذور", "حشو العصب", "إعادة حشو العصب"],
              "mahmoud-atef": ["زراعة الأسنان", "زراعة العظم", "خلع ضرس العقل"]}
 
@@ -103,6 +107,12 @@ for lang, prefix in (("ar", ""), ("en", "en/")):
                 svc = new = {"@context": "https://schema.org", "@type": "Service",
                              "name": ar if lang == "ar" else en, "serviceType": en,
                              "url": url(rel), "inLanguage": lang}
+                if desc:
+                    svc["description"] = html.unescape(desc.group(1))
+            if slug in RESET:
+                svc["name"], svc["serviceType"] = (ar if lang == "ar" else en), en
+                svc.pop("provider", None)
+                desc = re.search(r'<meta name="description" content="([^"]*)"', s)
                 if desc:
                     svc["description"] = html.unescape(desc.group(1))
             svc.setdefault("@id", sid)
