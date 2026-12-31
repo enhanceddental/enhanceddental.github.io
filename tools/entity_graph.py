@@ -134,3 +134,63 @@ for lang, prefix in (("ar", ""), ("en", "en/")):
         f.write_text(s, encoding="utf-8")
         changed += 1
 print("entity-graph: pages changed", changed)
+
+# Second pass, every language: each indexable page says which site and business it
+# belongs to (WebSite, WebPage), and every full clinic node carries the same facts.
+PAGE_TYPES = {"WebPage", "MedicalWebPage", "ProfilePage", "CollectionPage", "AboutPage", "ContactPage", "FAQPage"}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "#website", "url": SITE, "name": "Enhanced Dental Clinic",
+           "publisher": {"@id": CLINIC}}
+FACTS = SHARED + ("priceRange",)
+base = full["en"]
+pages = 0
+for f in sorted(root.rglob("*.html")):
+    s = f.read_text(encoding="utf-8")
+    canon = re.search(r'<link rel="canonical" href="([^"]+)"', s)
+    if not canon or re.search(r'<meta name="robots" content="[^"]*noindex', s):
+        continue
+    here = canon.group(1)
+    if not here.startswith(SITE):
+        continue
+    found = [json.loads(m.group(2)) for m in BLOCK.finditer(s)]
+    before = json.dumps(found, sort_keys=True)
+    lang = (re.search(r'<html[^>]*\blang="([^"]+)"', s) or [None, "ar"])[1]
+    for d in found:
+        for n in nodes(d):
+            if n.get("@id") == CLINIC and len(n) > 3:
+                for k in FACTS:
+                    src = full.get(lang, base)
+                    if k in src:
+                        n.setdefault(k, src[k])
+    crumbs = next((d for d in found if "BreadcrumbList" in types(d)), None)
+    if crumbs is not None:
+        crumbs.setdefault("@id", here + "#breadcrumb")
+    # An FAQPage is itself a page type but stays as it is; the page gets its own WebPage node.
+    page = next((d for d in found if (PAGE_TYPES - {"FAQPage"}) & set(types(d))), None)
+    new = None
+    if page is None:
+        title = re.search(r'<title>(.*?)</title>', s, re.S)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', s)
+        page = new = {"@context": "https://schema.org", "@type": "WebPage", "url": here,
+                      "name": html.unescape(title.group(1).strip()) if title else here}
+        if desc:
+            page["description"] = html.unescape(desc.group(1))
+        svc = next((d for d in found if "Service" in types(d) and "@id" in d), None)
+        if svc:
+            page["mainEntity"] = {"@id": svc["@id"]}
+    page.setdefault("@id", here + "#webpage")
+    page.setdefault("url", here)
+    page.setdefault("inLanguage", lang)
+    page.setdefault("isPartOf", WEBSITE)
+    page.setdefault("about", {"@id": CLINIC})
+    if crumbs is not None:
+        page.setdefault("breadcrumb", {"@id": crumbs["@id"]})
+    if new is None and json.dumps(found, sort_keys=True) == before:
+        continue
+    it = iter(found)
+    s = BLOCK.sub(lambda m: m.group(1) + json.dumps(next(it), ensure_ascii=False).replace("</", "<\\/") + m.group(3), s)
+    if new:
+        s = s.replace("</head>", '<script type="application/ld+json">' +
+                      json.dumps(new, ensure_ascii=False).replace("</", "<\\/") + "</script>\n</head>", 1)
+    f.write_text(s, encoding="utf-8")
+    pages += 1
+print("entity-graph: site and page nodes on", pages, "pages")
