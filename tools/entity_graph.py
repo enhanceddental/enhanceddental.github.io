@@ -35,11 +35,12 @@ SERVICES = {
     "gum-treatment": ("علاج اللثة", "Gum Treatment", [], []),
     "night-guard-bruxism-6-october": ("واقي الأسنان الليلي للجز على الأسنان", "Night Guards for Teeth Grinding",
                                       ["mahmoud-atef"], ["Night Guards for Teeth Grinding"]),
+    "tmj-treatment-6-october": ("علاج مفصل الفك", "TMJ (Jaw Joint) Treatment", ["mahmoud-atef"], ["TMJ (Jaw Joint) Treatment"]),
 }
 SERVICES["root-canal-cost"] = ("حشو العصب وعلاج الجذور", "Root Canal Treatment", ["momen-gabr"], [])
 SERVICES["scaling-cost"] = ("تنظيف الجير والتلميع", "Scaling & Polishing", [], [])
 # Pages copied from another service's template: replace whatever their Service block inherited.
-RESET = {"night-guard-bruxism-6-october"}
+RESET = {"night-guard-bruxism-6-october", "tmj-treatment-6-october"}
 TOPICS_AR = {"momen-gabr": ["علاج الجذور", "حشو العصب", "إعادة حشو العصب"],
              "mahmoud-atef": ["زراعة الأسنان", "زراعة العظم", "خلع ضرس العقل"]}
 
