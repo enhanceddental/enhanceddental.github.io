@@ -87,7 +87,7 @@ for lang, prefix in (("ar", ""), ("en", "en/")):
         sid = url(rel) + "#service"
         for d in found:
             for n in nodes(d):
-                if n.get("@id") == CLINIC and len(n) > 1:
+                if n.get("@id") == CLINIC and len(n) > 1 and {"Dentist", "MedicalClinic"} & set(types(n)):
                     for k in SHARED:
                         if k in full.get(lang, {}):
                             n.setdefault(k, full[lang][k])
@@ -156,7 +156,7 @@ for f in sorted(root.rglob("*.html")):
     lang = (re.search(r'<html[^>]*\blang="([^"]+)"', s) or [None, "ar"])[1]
     for d in found:
         for n in nodes(d):
-            if n.get("@id") == CLINIC and len(n) > 3:
+            if n.get("@id") == CLINIC and len(n) > 3 and {"Dentist", "MedicalClinic"} & set(types(n)):
                 for k in FACTS:
                     src = full.get(lang, base)
                     if k in src:
@@ -164,6 +164,15 @@ for f in sorted(root.rglob("*.html")):
     # Schema Markup Validator: Service has no inLanguage, and SurgicalProcedure is a type, not a procedureType value.
     for d in found:
         for n in nodes(d):
+            spec = n.get("medicalSpecialty")
+            if spec:  # an enumeration: only Dentistry is a Schema.org value; keep the rest as topics
+                spec = spec if isinstance(spec, list) else [spec]
+                extra = [x for x in spec if isinstance(x, str) and not x.endswith("Dentistry") or x == "Pediatric Dentistry"]
+                if extra:
+                    have = n.get("knowsAbout", [])
+                    have = have if isinstance(have, list) else [have]
+                    n["knowsAbout"] = have + [x for x in extra if x not in have]
+                n["medicalSpecialty"] = "https://schema.org/Dentistry"
             if "Service" in types(n):
                 n.pop("inLanguage", None)
             if str(n.get("procedureType", "")).endswith("SurgicalProcedure"):
