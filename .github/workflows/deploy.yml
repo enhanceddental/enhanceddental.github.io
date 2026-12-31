@@ -13,6 +13,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.lastmod.outputs.changed }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Unzip site
@@ -42,6 +44,7 @@ jobs:
       # Sitemap lastmod = today only for pages that differ from the live site.
       # Never fails the deploy. See tools/sitemap_lastmod.py.
       - name: Update sitemap lastmod
+        id: lastmod
         run: python3 tools/sitemap_lastmod.py public
       # Quality gate: stops the deploy on broken links, canonicals, hreflang,
       # sitemap, titles, H1s or structured data. See tools/qa_check.py.
@@ -68,16 +71,28 @@ jobs:
           for u in https://enhanceddental.github.io/ https://enhanceddental.github.io/root-canal-cost.html; do
             curl -s -o /dev/null -w "$u -> %{http_code} %{redirect_url}\n" "$u"
           done
+      # Only pages whose own content changed are sent (IndexNow asks for changed
+      # URLs only; sending all 232 on every push made 25,000 pings in 20 days).
+      # If the list is missing, pages dated today in the live sitemap are sent.
       - name: Ping IndexNow
         continue-on-error: true
+        env:
+          CHANGED: ${{ needs.build.outputs.changed }}
         run: |
           sleep 60
           python3 - <<'PY'
-          import json, re, urllib.request
+          import datetime, json, os, re, sys, urllib.request
+          from zoneinfo import ZoneInfo
           site = "https://enhanceddentalclinic.com"
           key = "4d7af968c0ef6c33f16ee66d5e6d303d"
-          sm = urllib.request.urlopen(site + "/sitemap.xml", timeout=30).read().decode()
-          urls = re.findall(r"<loc>(.*?)</loc>", sm)
+          if os.environ.get("CHANGED"):
+              urls = json.loads(os.environ["CHANGED"])
+          else:
+              sm = urllib.request.urlopen(site + "/sitemap.xml", timeout=30).read().decode()
+              today = datetime.datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat()
+              urls = re.findall(r"<loc>([^<]+)</loc><lastmod>" + today, sm)
+          if not urls:
+              print("IndexNow: no page content changed, nothing sent"); sys.exit(0)
           body = json.dumps({"host": "enhanceddentalclinic.com", "key": key,
                              "keyLocation": f"{site}/{key}.txt", "urlList": urls}).encode()
           req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,

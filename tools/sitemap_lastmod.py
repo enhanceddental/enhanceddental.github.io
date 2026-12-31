@@ -15,7 +15,7 @@ For each sitemap URL, the built page is compared with the page that is live now:
 Lastmod never moves backwards. If the live site can't be reached the sitemap is
 left exactly as built. Never fails the deploy.
 Usage: python3 tools/sitemap_lastmod.py public"""
-import concurrent.futures, datetime, os, re, sys, urllib.request
+import concurrent.futures, datetime, json, os, re, sys, urllib.request
 from zoneinfo import ZoneInfo
 
 root = sys.argv[1] if len(sys.argv) > 1 else "public"
@@ -63,6 +63,7 @@ try:
         live = dict(zip(urls, ex.map(lambda u: get(u.replace(BASE, LIVE, 1)), urls)))
     today = datetime.datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat()
     changed = kept = 0
+    changed_urls = []
 
     def fix(m):
         global changed, kept
@@ -75,11 +76,15 @@ try:
             d = max(live_dates.get(loc, built_date), built_date)
             kept += 1
         else:
-            d = today; changed += 1
+            d = today; changed += 1; changed_urls.append(loc)
         return "<loc>%s</loc><lastmod>%s</lastmod>" % (loc, d)
 
     sm2 = re.sub(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", fix, sm)
     open(path, "w", encoding="utf-8").write(sm2)
+    # Hand the changed pages to the IndexNow step of deploy.yml
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write("changed=%s\n" % json.dumps(changed_urls))
     print("lastmod: %d changed pages dated %s, %d unchanged kept" % (changed, today, kept))
 except SystemExit:
     raise
