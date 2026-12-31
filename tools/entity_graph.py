@@ -173,6 +173,10 @@ for f in sorted(root.rglob("*.html")):
                     have = have if isinstance(have, list) else [have]
                     n["knowsAbout"] = have + [x for x in extra if x not in have]
                 n["medicalSpecialty"] = "https://schema.org/Dentistry"
+            if {"Article", "MedicalWebPage"} & set(types(n)):
+                for k in ("datePublished", "dateModified"):  # Rich Results Test wants a time zone
+                    if re.fullmatch(r"\d{4}-\d\d-\d\d", str(n.get(k, ""))):
+                        n[k] += "T00:00:00+02:00"
             if "Service" in types(n):
                 n.pop("inLanguage", None)
             if str(n.get("procedureType", "")).endswith("SurgicalProcedure"):
