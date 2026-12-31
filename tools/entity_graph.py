@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Connect clinic, dentists, services and location in the JSON-LD (AR/EN). Runs last.
+"""Connect clinic, dentists, services and location in the JSON-LD (AR/EN). Run by the deploy workflow after every script in updates/, whatever their names.
 Structured data only: no visible text, titles or headings change. Idempotent.
 Finds entities by @type/@id, so pages added by earlier scripts are picked up."""
 import sys, re, json, html, pathlib
@@ -36,6 +36,8 @@ SERVICES = {
     "night-guard-bruxism-6-october": ("واقي الأسنان الليلي للجز على الأسنان", "Night Guards for Teeth Grinding",
                                       ["mahmoud-atef"], ["Night Guards for Teeth Grinding"]),
 }
+SERVICES["root-canal-cost"] = ("حشو العصب وعلاج الجذور", "Root Canal Treatment", ["momen-gabr"], [])
+SERVICES["scaling-cost"] = ("تنظيف الجير والتلميع", "Scaling & Polishing", [], [])
 # Pages copied from another service's template: replace whatever their Service block inherited.
 RESET = {"night-guard-bruxism-6-october"}
 TOPICS_AR = {"momen-gabr": ["علاج الجذور", "حشو العصب", "إعادة حشو العصب"],

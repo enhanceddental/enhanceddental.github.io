@@ -24,6 +24,8 @@ jobs:
           for f in $(ls updates/*.tar.xz 2>/dev/null | sort); do echo "applying $f"; tar -xJf "$f" -C public; done
           # Small idempotent patch scripts, oldest first
           for f in $(ls updates/*.py 2>/dev/null | sort); do echo "running $f"; python3 "$f" public; done
+          # Structured data graph: always after every patch script
+          python3 tools/entity_graph.py public
       - name: Make WebP images
         run: |
           pip install --quiet pillow==13.0.0
