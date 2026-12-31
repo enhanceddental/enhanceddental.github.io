@@ -3,8 +3,9 @@
 1. The city page answers both searches, doctor and clinic: title and main heading (AR/EN). No page title had the
    plain "دكتور أسنان في 6 أكتوبر" since the home page changed on 24 Dec.
 2. The Al Hosary and Mall of Arabia direction pages, which Google has not read, get a footer link beside the other area pages.
-3. sitemap-moved.xml: only the five pages Google still files under enhanceddental.github.io (URL inspection, 31 Dec).
-   Their new addresses changed this week, so the date is this week's. The other old addresses are done.
+3. sitemap-moved.xml: only the seven old addresses still in Google's index (Search Console, 31 Dec), last read before the move on
+   1 December. Five of them hold back the new page.
+   Their content changed this week, so the date is this week's. The other old addresses are done.
 4. sitemap-new.xml: the pages URL inspection showed as never read on 31 Dec.
 5. The language button's accessible name contains the text shown on it.
 Idempotent; stops the build on a missing anchor."""
@@ -73,7 +74,9 @@ UNREAD = [HOSARY, MALL, "full-mouth-dental-implants.html", "veneers-vs-lumineers
           "en/sensitivity-after-teeth-whitening.html"]
 for u in MOVED + UNREAD:
     must((root / u).exists(), f"{u} does not exist")
-sitemap("sitemap-moved.xml", [OLD_SITE + u for u in MOVED])
+# The old property's index report lists these two as well, although Google already shows their new address
+OLD_ONLY = ["hollywood-smile.html", "en/veneers-cost.html"]
+sitemap("sitemap-moved.xml", [OLD_SITE + u for u in MOVED + OLD_ONLY])
 sitemap("sitemap-new.xml", [SITE + u for u in MOVED + UNREAD])
 
 # 5. Language button name
