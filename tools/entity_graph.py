@@ -109,7 +109,7 @@ for lang, prefix in (("ar", ""), ("en", "en/")):
                 desc = re.search(r'<meta name="description" content="([^"]*)"', s)
                 svc = new = {"@context": "https://schema.org", "@type": "Service",
                              "name": ar if lang == "ar" else en, "serviceType": en,
-                             "url": url(rel), "inLanguage": lang}
+                             "url": url(rel)}
                 if desc:
                     svc["description"] = html.unescape(desc.group(1))
             if slug in RESET:
@@ -161,6 +161,13 @@ for f in sorted(root.rglob("*.html")):
                     src = full.get(lang, base)
                     if k in src:
                         n.setdefault(k, src[k])
+    # Schema Markup Validator: Service has no inLanguage, and SurgicalProcedure is a type, not a procedureType value.
+    for d in found:
+        for n in nodes(d):
+            if "Service" in types(n):
+                n.pop("inLanguage", None)
+            if str(n.get("procedureType", "")).endswith("SurgicalProcedure"):
+                del n["procedureType"]
     crumbs = next((d for d in found if "BreadcrumbList" in types(d)), None)
     if crumbs is not None:
         crumbs.setdefault("@id", here + "#breadcrumb")
