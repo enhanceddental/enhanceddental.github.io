@@ -3,11 +3,11 @@
 
 TO UPDATE THE REVIEW COUNT: change REVIEWS below and nothing else. tools/qa_check.py stops the deploy
 if any two pages still show different counts.
-31 Dec 2026, owner: "We're 322 reviews update that everywhere on website" (was 321 on 30 Dec). The Arabic 6 October page still said 318 in one answer.
+1 Jan 2027, owner: "We're 323 reviews" (322 on 31 Dec, 321 on 30 Dec). The Arabic 6 October page still said 318 in one answer.
 Prices themselves are unchanged and follow dental-prices.html."""
 import sys, re, pathlib
 
-REVIEWS = "322"
+REVIEWS = "323"
 root = pathlib.Path(sys.argv[1])
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
 from review_count import COUNT
